@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Lindsey Cosby · UX &amp; UI Design — Hardware HMIs, Explainable AI &amp; Local-First Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals base tuned to crisp off-white & deep forest-teal) */
+      --background: #fafcfb;
+      --surface-card: #ffffff;
+      --surface-container-low: #f1f6f5;
+      --surface-container: #e3eeec;
+      --surface-container-high: #d3e4e1;
+
+      /* Ink (clean slate typography) */
+      --on-surface: #18262b;
+      --on-surface-variant: #46575e;
+
+      /* Rules */
+      --outline: #798f94;
+      --outline-variant: #d3e0de;
+
+      /* Accents (deep forest-teal & forest green) */
+      --primary: #115e59;
+      --primary-hover: #0d4a46;
+      --on-primary: #ffffff;
+      --primary-container: #e1efed;
+      --on-primary-container: #0c4440;
+      --secondary: #1b5e3a;
+      --tertiary: #237449;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #115e59;
+      --data-2: #237449;
+      --data-3: #b86e00;
+      --data-4: #475569;
+      --data-context: #c2d1cf;
+
+      /* Hardware & UI screen preview tokens */
+      --walnut-dark: #4a2e1b;
+      --walnut-mid: #6e472b;
+      --walnut-light: #966744;
+      --walnut-highlight: #b8845c;
+      --console-bg: #121c20;
+      --console-surface: #1b2a30;
+      --console-border: #2c4149;
+      --console-text: #eef5f4;
+      --console-muted: #9bb1b5;
+      --console-teal: #2dd4bf;
+      --console-amber: #f59e0b;
+      --console-green: #34d399;
+      --console-red: #f87171;
+      --screen-warm: #fdfaf5;
+      --screen-cream: #f4efe6;
+
+      /* Semantic & Focus */
+      --positive: #237449;
+      --warning: #b86e00;
+      --focus: #115e59;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(24 38 43 / 0.05), 0 8px 20px rgb(24 38 43 / 0.06);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top bar signature */
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .container * { min-width: 0; }
+
+    /* Header navigation */
+    .site-header {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-block: var(--space-md);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-lg);
+    }
+
+    .nav-link {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-github:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.07;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.08rem;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .mono-url {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--on-primary-container);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: block;
+      width: 100%;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mono-url:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      padding: 0.65rem 1.15rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 13%, var(--surface-card));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="warn"] {
+      background: color-mix(in srgb, var(--warning) 13%, var(--surface-card));
+      color: var(--on-surface);
+    }
+
+    /* Hero section */
+    .hero-section {
+      padding-block: var(--space-2xl) var(--space-xl);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .resume-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .resume-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding-inline: var(--space-sm);
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    /* Top-right summary card */
+    .summary-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .summary-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .summary-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .summary-group-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-xs);
+    }
+
+    .summary-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .summary-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .summary-item:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .summary-item-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: block;
+    }
+
+    .summary-item-meta {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-item-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .summary-item-link {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .summary-item-link:hover .summary-item-name {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .summary-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .summary-action-link {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .summary-action-link:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .summary-action-link.is-primary {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .summary-action-link.is-primary:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Inline Resume Summary Panel */
+    .resume-drawer {
+      margin-top: var(--space-xl);
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: none;
+    }
+
+    .resume-drawer.is-open {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .resume-col h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .resume-col p, .resume-col ul {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    .resume-col ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section framing */
+    .section-block {
+      padding-block: var(--space-2xl);
+    }
+
+    .section-block.band-tint {
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* MVP Cards (3-column adaptive grid) */
+    .mvp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .status-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .status-card:hover {
+      box-shadow: var(--card-lift);
+      transform: translateY(-2px);
+    }
+
+    .status-card[data-status="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .card-subtitle {
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Card embedded mini previews */
+    .mvp-visual-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .spec-cell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .spec-cell-label {
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .spec-cell-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    .contact-strip a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-strip a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-placeholder {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      border-bottom: 1px dashed var(--outline);
+    }
+
+    .card-links-block {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .url-row-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .card-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Capstone Sandbox */
+    .capstone-shell {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .capstone-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .cap-tab {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .cap-tab:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .cap-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .capstone-panel {
+      display: none;
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .capstone-panel.is-active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .cap-inspector-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .cap-node-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .cap-node-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .cap-detail-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      font-size: 0.93rem;
+    }
+
+    /* Case Studies Grid */
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .cs-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .cs-kpi {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .cs-kpi-num {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    .cs-kpi-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .cs-chart-box {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .workflow-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .workflow-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .workflow-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Design Gallery / Rendered UI Screens */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    .screen-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgb(24 38 43 / 0.04);
+    }
+
+    .screen-card[hidden] {
+      display: none;
+    }
+
+    .screen-viewport {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .screen-meta {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1;
+    }
+
+    .screen-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .screen-caption {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .screen-links {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Rendered UI Mockup Components inside Gallery & Capstone */
+    .ui-frame-warm {
+      background: var(--screen-warm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+    }
+
+    .ui-frame-light {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.8rem;
+    }
+
+    .ui-frame-dark {
+      background: var(--console-bg);
+      border: 1px solid var(--console-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--console-text);
+      font-size: 0.8rem;
+    }
+
+    .ui-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .ui-frame-dark .ui-topbar {
+      border-bottom-color: var(--console-border);
+    }
+
+    .ui-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .ui-mini-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    .ui-frame-dark .ui-mini-pill {
+      background: var(--console-surface);
+      color: var(--console-teal);
+      border: 1px solid var(--console-border);
+    }
+
+    .ui-mini-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    .ui-frame-dark .ui-mini-card {
+      background: var(--console-surface);
+      border-color: var(--console-border);
+    }
+
+    .ui-cup-active {
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .audit-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-xs);
+      align-items: center;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--console-surface);
+      border: 1px solid var(--console-border);
+      font-size: 0.75rem;
+    }
+
+    .audit-time {
+      font-family: var(--font-mono);
+      color: var(--console-teal);
+      font-size: 0.7rem;
+    }
+
+    .audit-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: var(--rounded-full);
+      background: var(--console-bg);
+      color: var(--console-green);
+      border: 1px solid var(--console-border);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .cap-cta-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: var(--space-md);
+    }
+
+    .orbit-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .orbit-actions .btn {
+      padding-inline: 0.65rem;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .capstone-panel.is-active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .hero-section { padding-block: var(--space-xl) var(--space-lg); }
+      .section-block { padding-block: var(--space-xl); }
+      .spec-strip { grid-template-columns: 1fr; }
+      .cs-kpi-row { grid-template-columns: 1fr; }
+      .orbit-actions { grid-template-columns: 1fr; }
+    }
+
+    .lightbox-trigger {
+      display: block;
+      cursor: zoom-in;
+      border-radius: 6px;
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+      background: rgb(24 38 43 / 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-overlay[hidden] {
+      display: none;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: 0 24px 60px rgb(0 0 0 / 0.32);
+      overflow: hidden;
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .lightbox-close {
+      min-width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .lightbox-body {
+      flex: 1;
+      overflow: auto;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .lightbox-body img {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgb(24 38 43 / 0.14);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Lindsey Cosby · UX &amp; UI Design</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary sections">
+          <a href="#mvps" class="nav-link">Live MVPs</a>
+          <a href="#capstone" class="nav-link">Interactive Capstone</a>
+          <a href="#case-studies" class="nav-link">Case Studies</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#gallery" class="nav-link">View UI Screens</a>
+          <a href="#github-repos" class="nav-github" onclick="toggleGithubDrawer(true)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>https://github.com/licosby</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero & Top Summary Card -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <p class="kicker">UX &amp; UI Design · Human-Centered AI · Hardware HMIs</p>
+              <h1 class="display-title">Designing transparent interfaces for high-stakes hardware, clinical AI, and local-first systems.</h1>
+              <p class="lede">
+                Lindsey Cosby pairs physical ergonomics, accessible interface design, and empirical ML benchmarking so patients, clinicians, and households can inspect every decision without cloud surveillance or opaque black boxes.
+              </p>
+
+              <div class="hero-pillars">
+                <span class="chip" data-status="info">Hardware HMIs</span>
+                <span class="chip" data-status="info">Clinical &amp; Explainable AI</span>
+                <span class="chip">Local-First Privacy</span>
+                <span class="chip">WCAG AAA &amp; Quantitative Audits</span>
+              </div>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary" id="btn-github-drawer" aria-expanded="false" aria-controls="github-repos" onclick="toggleGithubDrawer()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  <span>GitHub: https://github.com/licosby</span>
+                </button>
+
+                <div class="resume-group" role="group" aria-label="Resume actions">
+                  <span class="resume-label">Resume</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-resume-summary" aria-expanded="false" aria-controls="resume-summary-drawer" onclick="toggleResumeSummary()">
+                    Open Summary
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="downloadResumePdf()">
+                    Download PDF
+                  </button>
+                </div>
+              </div>
+              <p id="pdf-status-msg" class="screen-caption" style="margin-top: var(--space-xs);" aria-live="polite"></p>
+              <div class="contact-strip" aria-label="Contact links">
+                <span><strong>Email:</strong> <a href="mailto:lindsey.cosby.ux@gmail.com">lindsey.cosby.ux@gmail.com</a></span>
+                <span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/lindsey-cosby-a41293458/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lindsey-cosby-a41293458 ↗</a></span>
+              </div>
+            </div>
+
+            <!-- Top-Right Summary Card: All 3 Live MVPs + All 3 Quantitative Case Studies -->
+            <aside class="summary-card" aria-label="Portfolio index of live MVPs and case studies">
+              <div class="summary-card-head">
+                <h2 class="summary-card-title">Portfolio Index · 6 Core Artifacts</h2>
+                <span class="chip">Ready for Review</span>
+              </div>
+
+              <p class="summary-group-label">Live Deployed MVPs (3)</p>
+              <ul class="summary-list">
+                <li>
+                  <a href="#mvp-dignitymeds" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">DignityMeds</span>
+                      <span class="summary-item-meta">Countertop Medication Station HMI</span>
+                    </span>
+                    <span class="summary-item-tag">Edge HMI</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#mvp-hcai" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">HCAI Compliance Assistant</span>
+                      <span class="summary-item-meta">Clinical &amp; Edge Governance</span>
+                    </span>
+                    <span class="summary-item-tag">Safe-AI</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#mvp-orbitpad" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">OrbitPad | Hestia OS</span>
+                      <span class="summary-item-meta">Air-Gapped Smart Home Console</span>
+                    </span>
+                    <span class="summary-item-tag">0 KB Cloud</span>
+                  </a>
+                </li>
+              </ul>
+
+              <p class="summary-group-label">Quantitative &amp; XAI Case Studies (3)</p>
+              <ul class="summary-list">
+                <li>
+                  <a href="#cs-pricing" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">CS 01 · Pricing With Proof</span>
+                      <span class="summary-item-meta">83 Regression Models · KNN Comps Explainer</span>
+                    </span>
+                    <span class="summary-item-tag">$59.5k RMSE</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#cs-stroke" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">CS 02 · Stroke Risk Triage</span>
+                      <span class="summary-item-meta">70,000 Records · Threshold τ Calibration</span>
+                    </span>
+                    <span class="summary-item-tag">1.0000 AUC</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#cs-texas" class="summary-item">
+                    <span>
+                      <span class="summary-item-name">CS 03 · Texas K–12 Equity Audit</span>
+                      <span class="summary-item-meta">2019–2024 Pre-Voucher · 1,200 Agencies</span>
+                    </span>
+                    <span class="summary-item-tag">+17 pts Math</span>
+                  </a>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <!-- Interactive GitHub Repositories Drawer -->
+          <div id="github-repos" class="resume-drawer" aria-label="GitHub Repositories Index">
+            <div class="card-top-row">
+              <div>
+                <p class="kicker" style="margin-bottom: 2px;">GitHub Profile · https://github.com/licosby</p>
+                <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.35rem; margin: 0;">LiCosby (licosby) — Public TypeScript Repositories</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleGithubDrawer(false)">Close Repositories</button>
+            </div>
+            <div class="resume-grid">
+              <div class="resume-col">
+                <h4>dignity_Meds</h4>
+                <p>Automatic medication dispenser HMI &amp; local edge CV prototype. <a href="https://github.com/licosby/dignity_Meds" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); color: var(--primary);">github.com/licosby/dignity_Meds ↗</a></p>
+              </div>
+              <div class="resume-col">
+                <h4>AI-Guide-for-Medical-Staff</h4>
+                <p>HCAI Compliance Assistant for safer treatment decisions &amp; edge governance. <a href="https://github.com/licosby/AI-Guide-for-Medical-Staff" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); color: var(--primary);">github.com/licosby/AI-Guide-for-Medical-Staff ↗</a></p>
+              </div>
+              <div class="resume-col">
+                <h4>OrbitPad &amp; Print_Sight</h4>
+                <p>Air-gapped smart-home console (<a href="https://github.com/licosby/OrbitPad" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); color: var(--primary);">licosby/OrbitPad ↗</a>) &amp; 3D pre-flight XAI analyzer (<a href="https://github.com/licosby/Print_Sight" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); color: var(--primary);">licosby/Print_Sight ↗</a>).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Resume Summary Drawer -->
+          <div id="resume-summary-drawer" class="resume-drawer" aria-label="Interactive Resume Summary">
+            <div class="card-top-row">
+              <div>
+                <p class="kicker" style="margin-bottom: 2px;">Executive Resume Summary</p>
+                <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.35rem; margin: 0;">Lindsey Cosby — UX/UI Designer &amp; Human-Centered AI Specialist</h2>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResumeSummary()">Close Summary</button>
+            </div>
+            <div class="resume-grid">
+              <div class="resume-col">
+                <h4>Focus &amp; Target Role</h4>
+                <p>Designing high-stakes hardware HMIs, clinical &amp; explainable AI interfaces, and accessible local-first systems. Seeking a <strong>UX/UI Design</strong> or <strong>Human-Centered AI internship</strong> leading to a full-time role.</p>
+              </div>
+              <div class="resume-col">
+                <h4>Design &amp; Engineering Stack</h4>
+                <ul>
+                  <li><strong>Prototyping &amp; Systems:</strong> Figma, WCAG AAA contrast, tactile &amp; hardware-software ergonomics</li>
+                  <li><strong>Data &amp; ML Audits:</strong> Python, scikit-learn, pandas, numpy, matplotlib (100×5-Fold CV)</li>
+                  <li><strong>Frontend Builds:</strong> HTML5/CSS3, React, TypeScript, Vite, Tailwind CSS</li>
+                </ul>
+              </div>
+              <div class="resume-col">
+                <h4>Selected Shipped Work</h4>
+                <ul>
+                  <li><strong>DignityMeds:</strong> Bent-walnut medication HMI, RAM-only edge CV, SMART on FHIR</li>
+                  <li><strong>HCAI Compliance Assistant:</strong> NIST AI RMF / ISO 42001 / TJC risk &amp; edge governance</li>
+                  <li><strong>OrbitPad | Hestia OS:</strong> Air-gapped 7-zone wall console, HearthNote plain-English audit log</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Live Deployed MVPs -->
+      <section id="mvps" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Live Deployed MVPs</p>
+              <h2 class="section-title">Three production web prototypes grounded in hardware ergonomics and zero-trust privacy.</h2>
+              <p class="lede">Each deployed MVP pairs a live Netlify build with a complete interactive case study documenting its industrial design, ethical boundaries, and verifiable user controls.</p>
+            </div>
+          </div>
+
+          <div class="mvp-grid">
+            <!-- MVP 1: DignityMeds -->
+            <article id="mvp-dignitymeds" class="status-card" data-status="ok">
+              <div class="card-top-row">
+                <span class="chip">Hardware HMI · Edge CV</span>
+                <span class="chip" data-status="info">WCAG AAA · 28pt+</span>
+              </div>
+              <div>
+                <h3 class="card-title">DignityMeds — Countertop Medication Station HMI</h3>
+                <p class="card-subtitle">Medication safety built for human dignity, not domestic surveillance. Pairs a bent-walnut appliance, downward RAM-only optical inspection, and a 10.1" touchscreen coach.</p>
+              </div>
+
+              <!-- Walnut Countertop Hardware Device Photo -->
+              <div class="mvp-visual-frame" aria-label="DignityMeds bent-walnut countertop hardware device photograph">
+                <a href="Images/Image.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution photo" onclick="return openLightbox(this);">
+                  <img src="Images/Image.png" alt="DignityMeds bent-walnut countertop medication dispenser with angled touchscreen, downward optical inspection brow, illuminated dispensing well, and clear medication cup" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: 6px; display: block;">
+                </a>
+              </div>
+
+              <div class="spec-strip">
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Carousel</span>
+                  <span class="spec-cell-val">28-Dose</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Backup</span>
+                  <span class="spec-cell-val">48h SQLite</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Privacy</span>
+                  <span class="spec-cell-val">RAM-Only</span>
+                </div>
+              </div>
+
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="https://dignity-meds.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live MVP ↗</a>
+                  <a href="DignityMeds.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- MVP 2: HCAI Compliance Assistant -->
+            <article id="mvp-hcai" class="status-card">
+              <div class="card-top-row">
+                <span class="chip" data-status="info">Clinical &amp; Edge AI</span>
+                <span class="chip">Zero-PHI · SIEM Ready</span>
+              </div>
+              <div>
+                <h3 class="card-title">HCAI Compliance Assistant</h3>
+                <p class="card-subtitle">Human-centered AI governance for bedside clinical decision support and isolated enterprise edge compute—bridging deterministic risk scoring with Safe-AI decision trees.</p>
+              </div>
+
+              <!-- HCAI Clinical Safety Dashboard Screenshot -->
+              <div class="mvp-visual-frame" aria-label="HCAI Compliance Assistant clinical safety dashboard screenshot">
+                <a href="Images/HCAI Compliance Assistant.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                  <img src="Images/HCAI Compliance Assistant.png" alt="HCAI Compliance Assistant clinical safety dashboard showing risk score 2.4, severity alerts, Treatment Plan Analyzer, Risk-to-Human Calculator, Explainability Viewer, and HP Wolf Edge Hardware Compliance Suite" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; border: 1px solid var(--outline-variant);">
+                </a>
+              </div>
+
+              <div class="spec-strip">
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Stack</span>
+                  <span class="spec-cell-val">React / TS</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Oversight</span>
+                  <span class="spec-cell-val">Human Loop</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">License</span>
+                  <span class="spec-cell-val">MIT</span>
+                </div>
+              </div>
+
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="https://hcaicompliantassistant.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live MVP ↗</a>
+                  <a href="HCAI_Compliance_Assistant_—_Portfolio_Landing_Page.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- MVP 3: OrbitPad | Hestia OS -->
+            <article id="mvp-orbitpad" class="status-card" data-status="ok">
+              <div class="card-top-row">
+                <span class="chip">Air-Gapped Console</span>
+                <span class="chip" data-status="info">0 KB Cloud</span>
+              </div>
+              <div>
+                <h3 class="card-title">OrbitPad | Hestia OS</h3>
+                <p class="card-subtitle">A local-first, privacy-by-design smart-home wall console and universal remote uniting physical optionality, 7 uniform room panels, LAN intercom, and HearthNote auditability.</p>
+              </div>
+
+              <!-- OrbitPad Home Console Screenshot -->
+              <div class="mvp-visual-frame" aria-label="OrbitPad Hestia OS all-home smart console screenshot">
+                <a href="Images/OrbitPad_Hestia OS_Home_Screen.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                  <img src="Images/OrbitPad_Hestia OS_Home_Screen.png" alt="OrbitPad Hestia OS all-home smart console showing 7 uniform room zones, privacy-shuttered cameras, doorbell NVR feed, power consumption chart, HVAC bounds, and local LAN room intercom" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; border: 1px solid var(--console-border);">
+                </a>
+              </div>
+
+              <div class="spec-strip">
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Panels</span>
+                  <span class="spec-cell-val">7 Zones</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Intercom</span>
+                  <span class="spec-cell-val">LAN PTT</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Audit</span>
+                  <span class="spec-cell-val">HearthNote</span>
+                </div>
+              </div>
+
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch Live MVP ↗</a>
+                  <a href="OrbitPad___Hestia_OS_—_Case_Study-2.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Capstone Sandbox (Includes OrbitPad | Hestia OS) -->
+      <section id="capstone" class="section-block band-tint">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Interactive Capstone Explorer</p>
+              <h2 class="section-title">Inspect the interactive architecture across all three deployed systems.</h2>
+              <p class="lede">Switch between DignityMeds, HCAI Compliance Assistant, and OrbitPad | Hestia OS to test hardware safety locks, governance presets, and local-first room controls.</p>
+            </div>
+          </div>
+
+          <div class="capstone-shell">
+            <div class="capstone-tabs" role="tablist" aria-label="Interactive capstone systems">
+              <button type="button" class="cap-tab" role="tab" id="tab-dignity" aria-selected="true" aria-controls="panel-dignity" onclick="switchCapstone('dignity')">
+                01 · DignityMeds HMI &amp; Hardware
+              </button>
+              <button type="button" class="cap-tab" role="tab" id="tab-hcai" aria-selected="false" aria-controls="panel-hcai" onclick="switchCapstone('hcai')">
+                02 · HCAI Compliance &amp; Edge AI
+              </button>
+              <button type="button" class="cap-tab" role="tab" id="tab-orbitpad" aria-selected="false" aria-controls="panel-orbitpad" onclick="switchCapstone('orbitpad')">
+                03 · OrbitPad | Hestia OS Console
+              </button>
+            </div>
+
+            <!-- Panel 1: DignityMeds -->
+            <div id="panel-dignity" class="capstone-panel is-active" role="tabpanel" aria-labelledby="tab-dignity">
+              <div>
+                <p class="kicker" style="margin-bottom: var(--space-xs);">Hardware Architecture Inspector</p>
+                <h3 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.25rem; margin: 0;">Select any DignityMeds subsystem to inspect its industrial and ethical role</h3>
+                <div class="cap-inspector-list">
+                  <button type="button" class="cap-node-btn" aria-pressed="true" onclick="selectDignityNode(this, 'walnut')">
+                    <span>Bent-Walnut Unibody &amp; Solenoid Carousel</span>
+                    <span class="chip">28-Dose</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectDignityNode(this, 'screen')">
+                    <span>10.1" Cantilevered Touchscreen (45° Tilt)</span>
+                    <span class="chip" data-status="info">28pt+ AAA</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectDignityNode(this, 'optical')">
+                    <span>Downward Optical Inspection Brow</span>
+                    <span class="chip">RAM-Only CV</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectDignityNode(this, 'well')">
+                    <span>Illuminated Dispensing Well &amp; Strain Scale</span>
+                    <span class="chip">Micro-gram</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectDignityNode(this, 'button')">
+                    <span>Tactile One-Touch Check-In Button</span>
+                    <span class="chip" data-status="info">Physical</span>
+                  </button>
+                </div>
+                <div id="dignity-node-detail" class="cap-detail-box">
+                  <strong>Bent-Walnut Unibody &amp; Solenoid Carousel:</strong> Designed to belong on a kitchen counter rather than an ICU. Conceals a stepper-driven 28-dose rotary hopper behind an electronic solenoid lock, backed by local SQLite storage and a 48-hour battery so Wi-Fi outages never block vital medicine.
+                </div>
+              </div>
+
+              <div>
+                <div class="ui-frame-warm" style="padding: var(--space-lg);">
+                  <div class="ui-topbar" style="border-bottom-color: var(--outline-variant);">
+                    <span id="dm-greeting">Good Morning, Eleanor</span>
+                    <div style="display: flex; gap: 4px;">
+                      <button type="button" class="filter-pill" style="min-height: 32px; padding: 2px 10px; font-size: 0.72rem;" aria-pressed="true" id="dm-lang-en" onclick="setDignityLang('en')">EN</button>
+                      <button type="button" class="filter-pill" style="min-height: 32px; padding: 2px 10px; font-size: 0.72rem;" aria-pressed="false" id="dm-lang-es" onclick="setDignityLang('es')">ES</button>
+                      <button type="button" class="filter-pill" style="min-height: 32px; padding: 2px 10px; font-size: 0.72rem;" aria-pressed="false" id="dm-lang-zh" onclick="setDignityLang('zh')">中文</button>
+                    </div>
+                  </div>
+                  <p id="dm-progress" style="margin: 0 0 var(--space-sm); font-weight: 700; color: var(--on-surface);">1 of 6 daily doses completed · Local Edge Mode (100% On-Device)</p>
+                  <div style="display: grid; gap: var(--space-sm);">
+                    <div class="ui-mini-card" style="display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                        <strong>7:00 AM · 1 med</strong>
+                        <div style="color: var(--on-surface-variant);">Levothyroxine 50mcg</div>
+                      </div>
+                      <span class="chip" id="dm-cup7-status">Taken</span>
+                    </div>
+                    <div class="ui-cup-active">
+                      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <strong id="dm-cup8-title">Next Scheduled Cup · 8:00 AM (3 meds)</strong>
+                        <span class="chip" data-status="info" id="dm-cup8-badge">Ready</span>
+                      </div>
+                      <ul style="margin: 0 0 var(--space-sm); padding-left: 1.2rem; color: var(--on-surface);">
+                        <li>Lisinopril 10mg</li>
+                        <li>Aspirin (Low-Dose) 81mg</li>
+                        <li>Vitamin D3 2000 IU</li>
+                      </ul>
+                      <button type="button" class="btn btn-primary btn-sm" id="dm-dispense-btn" onclick="simulateDispense()">Dispense 8:00 AM Cup</button>
+                    </div>
+                  </div>
+                  <p id="dm-edge-log" style="margin: var(--space-sm) 0 0; font-family: var(--font-mono); font-size: 0.74rem; color: var(--secondary);">
+                    Shutter closed · Zero cloud audio/video · SMART on FHIR local queue ready
+                  </p>
+                </div>
+                <div class="cap-cta-row">
+                  <a href="https://dignity-meds.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: HCAI Compliance Assistant -->
+            <div id="panel-hcai" class="capstone-panel" role="tabpanel" aria-labelledby="tab-hcai">
+              <div>
+                <p class="kicker" style="margin-bottom: var(--space-xs);">Enterprise &amp; Clinical Governance Switcher</p>
+                <h3 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.25rem; margin: 0;">Test deterministic safety bounds across clinical and edge hardware modes</h3>
+                <div class="cap-inspector-list">
+                  <button type="button" class="cap-node-btn" aria-pressed="true" onclick="selectHcaiMode(this, 'clinical')">
+                    <span>Standard Clinical &amp; Enterprise AI</span>
+                    <span class="chip">TJC · HIPAA</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectHcaiMode(this, 'wolf')">
+                    <span>HP Wolf Edge &amp; Endpoint AI</span>
+                    <span class="chip" data-status="info">NPU Isolation</span>
+                  </button>
+                  <button type="button" class="cap-node-btn" aria-pressed="false" onclick="selectHcaiMode(this, 'physical')">
+                    <span>High-Risk Physical Systems (3D Thermal)</span>
+                    <span class="chip" data-status="warn">Telemetry</span>
+                  </button>
+                </div>
+                <div id="hcai-mode-detail" class="cap-detail-box">
+                  <strong>Standard Clinical &amp; Enterprise AI:</strong> Evaluates synthetic zero-PHI treatment plans (`Anderson, John M. · MRN 1000213`) with deterministic severity flags (`1H · 2M · 1L`), FDA lookup links, and mandatory clinician-in-the-loop sign-off.
+                </div>
+              </div>
+
+              <div>
+                <div class="ui-frame-light" style="padding: var(--space-lg);">
+                  <div class="ui-topbar">
+                    <span id="hcai-sim-header">Clinical Decision Support · MRN 1000213</span>
+                    <span class="chip" id="hcai-sim-state">Compliant</span>
+                  </div>
+                  <div class="cs-kpi-row" style="margin-bottom: var(--space-sm);">
+                    <div class="cs-kpi">
+                      <span class="cs-kpi-num" id="hcai-sim-score">2.4</span>
+                      <span class="cs-kpi-label" id="hcai-sim-score-label">Low Risk Deterministic Score</span>
+                    </div>
+                    <div class="cs-kpi">
+                      <span class="cs-kpi-num" id="hcai-sim-alerts">1H · 2M · 1L</span>
+                      <span class="cs-kpi-label">Triggered Alert Profile</span>
+                    </div>
+                  </div>
+                  <div class="ui-mini-card" style="margin-bottom: var(--space-sm);">
+                    <span class="spec-cell-label">Active Governance Frameworks</span>
+                    <span id="hcai-sim-frameworks" style="font-weight: 700; color: var(--primary);">NIST AI RMF 1.0 · ISO/IEC 42001 · The Joint Commission (TJC)</span>
+                  </div>
+                  <div class="ui-mini-card">
+                    <span class="spec-cell-label">Audit &amp; Hardware Boundary</span>
+                    <span id="hcai-sim-audit" style="font-family: var(--font-mono); font-size: 0.76rem;">Zero-PHI synthetic record · Clinician verification enforced · SIEM JSON ready</span>
+                  </div>
+                </div>
+                <div class="cap-cta-row">
+                  <a href="https://hcaicompliantassistant.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: OrbitPad | Hestia OS -->
+            <div id="panel-orbitpad" class="capstone-panel" role="tabpanel" aria-labelledby="tab-orbitpad">
+              <div>
+                <p class="kicker" style="margin-bottom: var(--space-xs);">Air-Gapped 7-Zone Wall Console</p>
+                <h3 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.25rem; margin: 0;">Explore uniform room controls, manual overrides &amp; HearthNote logging</h3>
+                <div class="gallery-filters" style="margin-top: var(--space-md);">
+                  <button type="button" class="filter-pill" aria-pressed="true" onclick="selectOrbitZone(this, 'all')">All Home</button>
+                  <button type="button" class="filter-pill" aria-pressed="false" onclick="selectOrbitZone(this, 'livingroom')">Livingroom</button>
+                  <button type="button" class="filter-pill" aria-pressed="false" onclick="selectOrbitZone(this, 'bedrooms')">Bedrooms</button>
+                  <button type="button" class="filter-pill" aria-pressed="false" onclick="selectOrbitZone(this, 'library')">Library</button>
+                  <button type="button" class="filter-pill" aria-pressed="false" onclick="selectOrbitZone(this, 'bathroom')">Bathroom</button>
+                </div>
+                <div class="cap-detail-box" id="orbit-zone-detail">
+                  <strong>All Home Overview:</strong> Closed Home NVR active with 0 KB outbound cloud traffic. Bathrooms and Bedrooms remain permanently camera-free (non-visual sensors only), while every fixture yields immediately to physical wall switches.
+                </div>
+                <div class="orbit-actions">
+                  <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="triggerOrbitAction('Physical wall switch override')">Manual Override</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="triggerOrbitAction('Hold-to-Talk LAN Intercom ping')">Test LAN Intercom</button>
+                </div>
+              </div>
+
+              <div class="ui-frame-dark" style="padding: var(--space-lg);">
+                <div class="ui-topbar">
+                  <span id="orbit-panel-title">OrbitPad | Hestia OS · All Home</span>
+                  <span class="audit-badge" id="orbit-privacy-badge">0 Bath/Bed Cams</span>
+                </div>
+                <div class="spec-strip" style="margin-bottom: var(--space-sm);">
+                  <div class="ui-mini-card">
+                    <span class="spec-cell-label" style="color: var(--console-muted);">Network</span>
+                    <span class="spec-cell-val" style="color: var(--console-teal);">0 KB Cloud</span>
+                  </div>
+                  <div class="ui-mini-card">
+                    <span class="spec-cell-label" style="color: var(--console-muted);">Camera Feed</span>
+                    <span class="spec-cell-val" id="orbit-cam-status" style="color: var(--console-text);">Shutter Closed</span>
+                  </div>
+                  <div class="ui-mini-card">
+                    <span class="spec-cell-label" style="color: var(--console-muted);">Safety Bound</span>
+                    <span class="spec-cell-val" id="orbit-lock-status" style="color: var(--console-green);">HVAC 66–74°F</span>
+                  </div>
+                </div>
+                <p style="margin: 0 0 6px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--console-muted);">HEARTHNOTE PLAIN-ENGLISH AUDIT LOG</p>
+                <div id="orbit-audit-list" style="display: grid; gap: 6px;">
+                  <div class="audit-row">
+                    <span class="audit-time">08:42</span>
+                    <span>Home NVR flushed RAM-only porch clip (no cloud egress)</span>
+                    <span class="audit-badge">Auto-Flush</span>
+                  </div>
+                  <div class="audit-row">
+                    <span class="audit-time">08:19</span>
+                    <span>Bathroom panel: exterior deadbolt locked for privacy</span>
+                    <span class="audit-badge">Verified</span>
+                  </div>
+                  <div class="audit-row">
+                    <span class="audit-time">07:55</span>
+                    <span>Manual wall dimmer used in Livingroom (panel yielded)</span>
+                    <span class="audit-badge">Manual 1st</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Quantitative Data & XAI Case Studies -->
+      <section id="case-studies" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Quantitative Data &amp; XAI Case Studies</p>
+              <h2 class="section-title">Empirical model benchmarks and policy audits translated into transparent UX.</h2>
+              <p class="lede">Three rigorous Python and scikit-learn studies (83-model benchmarks and Urban Institute federal education records) connecting statistical evidence to real-world interface decisions.</p>
+            </div>
+          </div>
+
+          <div class="cs-grid">
+            <!-- Case Study 1: Pricing With Proof -->
+            <article id="cs-pricing" class="status-card">
+              <div class="card-top-row">
+                <span class="chip" data-status="info">Case Study 01 · Regression</span>
+                <span class="chip">83 Models · 100×5 CV</span>
+              </div>
+              <div>
+                <h3 class="card-title">Pricing With Proof</h3>
+                <p class="card-subtitle">Neighborhood Comps &amp; Price Explainer on California Housing (16,512 train / 4,128 test tracts). The highest-accuracy model, <strong>KNN(k=7, manhattan)</strong>, is also inherently explainable via 7 inspectable comparable tracts.</p>
+              </div>
+              <div class="cs-kpi-row">
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">$59,481.93</span>
+                  <span class="cs-kpi-label">Best CV RMSE · R² 0.7351</span>
+                </div>
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">−$4,539.05</span>
+                  <span class="cs-kpi-label">Gain vs. Best Random Forest</span>
+                </div>
+              </div>
+              <div class="cs-chart-box">
+                <svg viewBox="0 0 340 124" width="100%" role="img" aria-label="100x5-Fold CV RMSE comparison: KNN(k=7, manhattan) $59,482 outperforms Random Forest $64,021, MLP $65,314, Decision Tree $67,775, and Ridge $68,629">
+                  <text x="4" y="16" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">100×5-Fold CV Mean RMSE (lower is better)</text>
+                  <!-- KNN -->
+                  <text x="4" y="40" fill="var(--primary)" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700">KNN (k=7, L1)</text>
+                  <rect x="106" y="29" width="148" height="14" rx="3" fill="var(--primary)"/>
+                  <text x="260" y="40" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">$59,482</text>
+                  <!-- RF -->
+                  <text x="4" y="63" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="10.5">RandomForest</text>
+                  <rect x="106" y="52" width="160" height="14" rx="3" fill="var(--data-context)"/>
+                  <text x="272" y="63" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">$64,021</text>
+                  <!-- MLP -->
+                  <text x="4" y="86" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="10.5">MLP (100,50)</text>
+                  <rect x="106" y="75" width="164" height="14" rx="3" fill="var(--data-context)"/>
+                  <text x="276" y="86" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">$65,314</text>
+                  <!-- Ridge -->
+                  <text x="4" y="109" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="10.5">Ridge (α=5)</text>
+                  <rect x="106" y="98" width="172" height="14" rx="3" fill="var(--data-context)"/>
+                  <text x="284" y="109" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">$68,629</text>
+                </svg>
+              </div>
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="Case_Study_1__Pricing_With_Proof.html" class="btn btn-primary btn-sm">View Case Study</a>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="cs1-brief" onclick="toggleCaseBrief(this, 'cs1-brief')">View Summary</button>
+                </div>
+                <div id="cs1-brief" class="cap-detail-box" hidden style="margin-top: 0;">
+                  <strong>Protocol &amp; Synthesis:</strong> 12 standardized numeric predictors (SimpleImputer + StandardScaler), 80/20 split, and 100×5-Fold CV. All 12 KNN configs ranked #1–#12 overall; <strong>KNN(k=7, manhattan)</strong> reached $58,928.52 TT RMSE and $59,481.93 CV RMSE, exposing exact L1 feature deltas across 7 comparable tracts.
+                </div>
+              </div>
+            </article>
+
+            <!-- Case Study 2: Stroke Risk Triage -->
+            <article id="cs-stroke" class="status-card">
+              <div class="card-top-row">
+                <span class="chip" data-status="info">Case Study 02 · Classification</span>
+                <span class="chip">70,000 Records · 83 Models</span>
+              </div>
+              <div>
+                <h3 class="card-title">Stroke Risk Triage</h3>
+                <p class="card-subtitle">Leakage-free clinical decision support across Age + 15 binary symptoms (56,000 train / 14,000 test). Pairs symptom-level attribution with tunable threshold (τ) controls to balance recall against alert fatigue.</p>
+              </div>
+              <div class="cs-kpi-row">
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">1.0000</span>
+                  <span class="cs-kpi-label">Linear CV Accuracy &amp; AUC</span>
+                </div>
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">0.9463</span>
+                  <span class="cs-kpi-label">KNN(k=7, L2) CV Recall</span>
+                </div>
+              </div>
+              <div class="cs-chart-box">
+                <svg viewBox="0 0 340 124" width="100%" role="img" aria-label="14,000 test cohort outcome for KNN(k=7, euclidean): 8,578 true positives detected, 511 missed at-risk false negatives, and 758 excess alerts false positives">
+                  <text x="4" y="16" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">Held-Out Test Cohort Impact (n = 14,000 · KNN k=7)</text>
+                  <!-- TP -->
+                  <text x="4" y="42" fill="var(--secondary)" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700">Detected (TP)</text>
+                  <rect x="114" y="30" width="168" height="16" rx="3" fill="var(--tertiary)"/>
+                  <text x="288" y="42" fill="var(--secondary)" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">8,578</text>
+                  <!-- FP -->
+                  <text x="4" y="71" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="10.5">Excess Alerts (FP)</text>
+                  <rect x="114" y="59" width="26" height="16" rx="3" fill="var(--warning)"/>
+                  <text x="147" y="71" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="10">758 (Prec 0.9188)</text>
+                  <!-- FN -->
+                  <text x="4" y="100" fill="var(--error)" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700">Missed Risk (FN)</text>
+                  <rect x="114" y="88" width="18" height="16" rx="3" fill="var(--error)"/>
+                  <text x="139" y="100" fill="var(--error)" font-family="IBM Plex Mono, monospace" font-size="10">511 (Rec 0.9438)</text>
+                </svg>
+              </div>
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="Case_Study_2__Stroke_Risk_Triage.html" class="btn btn-primary btn-sm">View Case Study</a>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="cs2-brief" onclick="toggleCaseBrief(this, 'cs2-brief')">View Summary</button>
+                </div>
+                <div id="cs2-brief" class="cap-detail-box" hidden style="margin-top: 0;">
+                  <strong>Protocol &amp; Clinical UX:</strong> Dropped continuous Stroke Risk (%) to prevent target leakage, training across 83 classifiers (100×5-fold stratified CV). LogisticRegression held 1.0000 CV Acc &amp; AUC; KNN(k=7, euclidean) achieved 0.9064 CV Acc and 0.9463 CV Recall. Tunable threshold τ lets teams balance missed risk against alert fatigue.
+                </div>
+              </div>
+            </article>
+
+            <!-- Case Study 3: Texas K-12 Equity Audit -->
+            <article id="cs-texas" class="status-card" data-status="ok">
+              <div class="card-top-row">
+                <span class="chip" data-status="info">Case Study 03 · Equity Audit</span>
+                <span class="chip">1,200 Agencies · 2019–2024</span>
+              </div>
+              <div>
+                <h3 class="card-title">Texas K–12 Resource Allocation &amp; Equity Audit (2019–2024)</h3>
+                <p class="card-subtitle">Pre-voucher baseline comparing 1,020 regular school districts against 180 charter agencies via Urban Institute per-pupil finance &amp; EDFacts math proficiency medians.</p>
+              </div>
+              <div class="cs-kpi-row">
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">+$1,686</span>
+                  <span class="cs-kpi-label">Median Instruction Gap / Pupil</span>
+                </div>
+                <div class="cs-kpi">
+                  <span class="cs-kpi-num">+17 pts</span>
+                  <span class="cs-kpi-label">Math Median (38% vs. 21%)</span>
+                </div>
+              </div>
+              <div class="cs-chart-box">
+                <svg viewBox="0 0 340 124" width="100%" role="img" aria-label="Texas math proficiency IQR and within-group spending correlation: Regular districts 28 to 48 percent IQR, median 38 percent, r = -0.09; Charter agencies 12 to 32 percent IQR, median 21 percent, r = -0.28">
+                  <text x="4" y="16" fill="var(--on-surface)" font-family="Figtree, sans-serif" font-size="11" font-weight="700">Math Proficiency IQR &amp; Spending Trend (r)</text>
+                  <!-- Scale grid -->
+                  <line x1="106" y1="104" x2="320" y2="104" stroke="var(--outline-variant)" stroke-width="1"/>
+                  <text x="106" y="118" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">0%</text>
+                  <text x="206" y="118" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">50%</text>
+                  <text x="297" y="118" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9">100%</text>
+                  <!-- Regular -->
+                  <text x="4" y="47" fill="var(--primary)" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700">Regular (1,017)</text>
+                  <rect x="166" y="34" width="43" height="16" rx="3" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+                  <line x1="187" y1="31" x2="187" y2="53" stroke="var(--primary)" stroke-width="2.5"/>
+                  <text x="216" y="46" fill="var(--primary)" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">Med 38% · r=−0.09</text>
+                  <!-- Charter -->
+                  <text x="4" y="80" fill="var(--on-surface-variant)" font-family="Figtree, sans-serif" font-size="10.5" font-weight="700">Charter (173)</text>
+                  <rect x="132" y="67" width="43" height="16" rx="3" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+                  <line x1="151" y1="64" x2="151" y2="86" stroke="var(--on-surface)" stroke-width="2.5"/>
+                  <text x="182" y="79" fill="var(--on-surface-variant)" font-family="IBM Plex Mono, monospace" font-size="9.5">Med 21% · r=−0.28</text>
+                </svg>
+              </div>
+              <div class="card-links-block">
+                <div class="card-action-row">
+                  <a href="Case_Study_3__Texas_K–12_Resource_Allocation___Equity_Audi.html" class="btn btn-primary btn-sm">View Case Study</a>
+                  <button type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="cs3-brief" onclick="toggleCaseBrief(this, 'cs3-brief')">View Summary</button>
+                </div>
+                <div id="cs3-brief" class="cap-detail-box" hidden style="margin-top: 0;">
+                  <strong>Protocol &amp; Policy Limits:</strong> Normalized Urban Institute Education Data Portal budgets per pupil using medians &amp; IQRs. Regular districts (n=1,017) outspent charters (n=173) by $4,315 total ($14,115 vs $9,800) and +$1,686 instruction ($7,018 vs $5,332) with +17 pts math median, while flat/negative slopes (r=−0.09, r=−0.28) show funding alone requires classroom investment.
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: About Lindsey Cosby -->
+      <section id="about" class="section-block band-tint">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <p class="kicker">About</p>
+              <h2 class="section-title">Bridging accessible interaction design, Python ML audits, and local-first engineering.</h2>
+              <p class="lede">
+                Lindsey Cosby designs <strong>local-first hardware HMIs</strong>, <strong>clinical and explainable AI tools</strong>, and <strong>accessible interfaces</strong> built around human autonomy rather than opaque automation or cloud surveillance.
+              </p>
+              <p class="lede">
+                Her work is anchored in verifiable evidence—whether surfacing 7 inspectable neighborhood comps on a housing estimate, giving ICU nurses tunable threshold (τ) controls, or ensuring a medication appliance works offline for 48 hours without recording room audio or video.
+              </p>
+              <div class="status-card" data-status="ok" style="margin-top: var(--space-lg);">
+                <span class="kicker" style="margin-bottom: 2px;">Current Goal</span>
+                <p style="margin: 0; font-weight: 700; color: var(--on-surface);">
+                  Seeking a UX/UI Design or Human-Centered AI internship leading to a full-time role.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-card">
+              <p class="kicker">End-to-End Workflow</p>
+              <ul class="workflow-list">
+                <li class="workflow-item">
+                  <span class="step-badge">01</span>
+                  <div>
+                    <strong>Figma Prototyping &amp; Accessibility</strong>
+                    <p class="screen-caption">High-contrast WCAG AAA typography, ergonomic touch targets, physical-digital state mapping, and participatory stakeholder co-design.</p>
+                  </div>
+                </li>
+                <li class="workflow-item">
+                  <span class="step-badge">02</span>
+                  <div>
+                    <strong>Python Data &amp; ML Analysis</strong>
+                    <p class="screen-caption">Leakage-free pipelines, 100×5-Fold CV benchmarking, and equity audits in <span style="font-family: var(--font-mono);">scikit-learn</span>, <span style="font-family: var(--font-mono);">pandas</span>, <span style="font-family: var(--font-mono);">numpy</span>, and <span style="font-family: var(--font-mono);">matplotlib</span>.</p>
+                  </div>
+                </li>
+                <li class="workflow-item">
+                  <span class="step-badge">03</span>
+                  <div>
+                    <strong>HTML &amp; AI-Assisted React / Tailwind</strong>
+                    <p class="screen-caption">Translating static prototypes into responsive semantic HTML, TypeScript, Vite, React, and Tailwind CSS builds deployed with GitHub Actions CI and Netlify.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Design Gallery / View UI Screens -->
+      <section id="gallery" class="section-block">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Design Gallery · Secondary Deep-Dive Screens</p>
+              <h2 class="section-title">Explore additional workflow screens beyond each project's main overview.</h2>
+              <p class="lede">Two secondary workflow screens per MVP, arranged in rows of three — Row 1 highlights active care, risk scoring, and privacy controls; Row 2 highlights EHR records, explainability, and local audit trails. Click any screenshot for full resolution.</p>
+            </div>
+
+            <div class="gallery-filters" role="group" aria-label="Filter UI screens by project">
+              <button type="button" class="filter-pill" aria-pressed="true" onclick="filterGallery(this, 'all')">All Screens (6)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" onclick="filterGallery(this, 'dignity')">DignityMeds (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" onclick="filterGallery(this, 'hcai')">HCAI Compliance (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" onclick="filterGallery(this, 'orbitpad')">OrbitPad | Hestia OS (2)</button>
+            </div>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- Row 1, Col 1: DignityMeds — Active Care Workflow -->
+            <article class="screen-card" data-project="dignity">
+              <div class="screen-viewport">
+                <div class="ui-frame-warm">
+                  <div class="ui-topbar">
+                    <span>DignityMeds · Active Workflow</span>
+                    <span class="ui-mini-pill">EN · ES · 中文</span>
+                  </div>
+                  <a href="Images/DignityMeds — Countertop Medication Station HMI_Dispense.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/DignityMeds — Countertop Medication Station HMI_Dispense.png" alt="DignityMeds dispense interface showing 8:00 AM grouped medication cup with Lisinopril, Aspirin, and Vitamin D3, Skip-Risk Assessment Critical banner, trilingual toggle, and Local Edge Mode status" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block;">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">DignityMeds · Grouped Cup Dispense Coach</h3>
+                <p class="screen-caption">One-cup morning regimen with Skip-Risk Assessment, plain-language rationale ("Why Take Lisinopril"), PRN countdown lock, and trilingual controls.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://dignity-meds.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="DignityMeds.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 1, Col 2: HCAI — Active Risk Scoring -->
+            <article class="screen-card" data-project="hcai">
+              <div class="screen-viewport">
+                <div class="ui-frame-light">
+                  <div class="ui-topbar">
+                    <span>HCAI · Active Risk Scoring</span>
+                    <span class="ui-mini-pill">MRN 1000234</span>
+                  </div>
+                  <a href="Images/HCAI Compliance Assistant_risk.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/HCAI Compliance Assistant_risk.png" alt="HCAI Compliance Assistant Risk Calculator screen showing composite risk score 12/100, key risk drivers bar breakdown, detailed risk factors table, 6-month risk trend, and risk mitigation opportunities" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; border: 1px solid var(--outline-variant);">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">HCAI Compliance · Risk-to-Human Calculator</h3>
+                <p class="screen-caption">Weighted driver breakdown, clinical evidence table, 6-month risk trend, and actionable mitigation priorities before clinician sign-off.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://hcaicompliantassistant.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="HCAI_Compliance_Assistant_—_Portfolio_Landing_Page.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 1, Col 3: OrbitPad — Active Privacy-Zone Control -->
+            <article class="screen-card" data-project="orbitpad">
+              <div class="screen-viewport">
+                <div class="ui-frame-dark">
+                  <div class="ui-topbar">
+                    <span>OrbitPad · Privacy-Zone Control</span>
+                    <span class="audit-badge">No Cameras</span>
+                  </div>
+                  <a href="Images/OrbitPad | Hestia OS_Bathroom.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/OrbitPad | Hestia OS_Bathroom.png" alt="OrbitPad Hestia OS Bathroom privacy-zone wall panel showing no cameras enforced, non-visual moisture and pressure sensors, hygiene alerts, radiant heat HVAC, and whole-home water main auto-shutoff" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; border: 1px solid var(--console-border);">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">OrbitPad · Privacy-Zone Bathroom Panel</h3>
+                <p class="screen-caption">Enforces zero-camera policy with non-visual moisture/pressure sensing, hygiene status tracking, HVAC bounds, and water-main auto-shutoff diagnostics.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="OrbitPad___Hestia_OS_—_Case_Study-2.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 2, Col 1: DignityMeds — Records & EHR Triage -->
+            <article class="screen-card" data-project="dignity">
+              <div class="screen-viewport">
+                <div class="ui-frame-warm">
+                  <div class="ui-topbar">
+                    <span>DignityMeds · Records &amp; Triage</span>
+                    <span class="ui-mini-pill">SMART on FHIR</span>
+                  </div>
+                  <a href="Images/DignityMeds — Countertop Medication Station HMI_Inventory..png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/DignityMeds — Countertop Medication Station HMI_Inventory..png" alt="DignityMeds Prescription Inventory and Clinical Health Records screen showing stock-urgency triage list, Epic MyChart sync badge, prescriber verification, and 1-tap refill dispatch" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block;">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">DignityMeds · Inventory &amp; EHR Refill Triage</h3>
+                <p class="screen-caption">Stock-urgency triage list paired with Epic MyChart FHIR sync, prescriber safety rules, and 1-tap pharmacy refill dispatch.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://dignity-meds.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="DignityMeds.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 2, Col 2: HCAI — Explainability & Proof -->
+            <article class="screen-card" data-project="hcai">
+              <div class="screen-viewport">
+                <div class="ui-frame-light">
+                  <div class="ui-topbar">
+                    <span>HCAI · Explainability &amp; Proof</span>
+                    <span class="chip" data-status="info" style="font-size: 0.65rem; padding: 1px 8px;">Audit Grade IV</span>
+                  </div>
+                  <a href="Images/HCAI Compliance Assistant_Explainability.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/HCAI Compliance Assistant_Explainability.png" alt="HCAI Compliance Assistant Explainability Viewer showing triggered factors, Uncontrolled Hypertension factor deep-dive, calculation rule, step-by-step reasoning timeline, 2023 ACC/AHA guideline citation, and 78% model confidence ring" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 6px; display: block; border: 1px solid var(--outline-variant);">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">HCAI Compliance · Explainability Viewer</h3>
+                <p class="screen-caption">Breaks down triggered risk factors into transparent rule logic, step-by-step reasoning timelines, ACC/AHA citations, and a 78% confidence ring.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://hcaicompliantassistant.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="HCAI_Compliance_Assistant_—_Portfolio_Landing_Page.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Row 2, Col 3: OrbitPad — Audit Trail -->
+            <article class="screen-card" data-project="orbitpad">
+              <div class="screen-viewport">
+                <div class="ui-frame-dark">
+                  <div class="ui-topbar">
+                    <span>OrbitPad · Audit Trail</span>
+                    <span class="audit-badge">0 KB Cloud</span>
+                  </div>
+                  <a href="Images/OrbitPad | Hestia OS — audit log.png" class="lightbox-trigger" target="_blank" rel="noopener noreferrer" title="View full-resolution screenshot" onclick="return openLightbox(this);">
+                    <img src="Images/OrbitPad | Hestia OS — audit log.png" alt="OrbitPad Hestia OS HearthNote Audit Log modal showing searchable plain-English local event records with severity filters, status actions, and CSV/JSON export" style="width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; border-radius: 6px; display: block; border: 1px solid var(--console-border);">
+                  </a>
+                </div>
+              </div>
+              <div class="screen-meta">
+                <h3 class="screen-title">OrbitPad · HearthNote Local Audit Log</h3>
+                <p class="screen-caption">Searchable, filterable plain-English event ledger with severity badges, room filters, dismissal history, and local CSV/JSON export.</p>
+                <div class="screen-links">
+                  <div class="card-action-row">
+                    <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Launch MVP ↗</a>
+                    <a href="OrbitPad___Hestia_OS_—_Case_Study-2.html" class="btn btn-secondary btn-sm">View Case Study</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>Lindsey Cosby · UX &amp; UI Design Portfolio</strong>
+          <span style="margin-inline: 8px;" aria-hidden="true">·</span>
+          <span>Hardware HMIs, Clinical/Explainable AI &amp; Local-First Systems</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+          <a href="mailto:lindsey.cosby.ux@gmail.com" style="color: var(--primary); font-family: var(--font-mono); font-weight: 600; text-decoration: none;">Email: lindsey.cosby.ux@gmail.com</a>
+          <a href="https://www.linkedin.com/in/lindsey-cosby-a41293458/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-family: var(--font-mono); font-weight: 600; text-decoration: none;">LinkedIn: linkedin.com/in/lindsey-cosby-a41293458 ↗</a>
+          <a href="https://github.com/licosby" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-family: var(--font-mono); font-weight: 600; text-decoration: none;">GitHub: github.com/licosby ↗</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const DIGNITY_NODES = {
+      walnut: `<strong>Bent-Walnut Unibody &amp; Solenoid Carousel:</strong> Designed to belong on a kitchen counter rather than an ICU. Conceals a stepper-driven 28-dose rotary hopper behind an electronic solenoid lock, backed by local SQLite storage and a 48-hour battery so Wi-Fi outages never block vital medicine.`,
+      screen: `<strong>10.1" Cantilevered Touchscreen (45° Tilt):</strong> Ergonomically angled display featuring 28pt+ WCAG AAA typography, zero nested menus, and trilingual support (EN / ES / 中文) synchronized via SMART on FHIR.`,
+      optical: `<strong>Downward Optical Inspection Brow:</strong> Physical sliding shutter paired with volatile RAM-only edge computer vision—frames are flushed immediately after cup verification and the sensor physically cannot view faces or living spaces.`,
+      well: `<strong>Illuminated Dispensing Well &amp; Strain Scale:</strong> Soft LED tray equipped with a micro-gram strain gauge that confirms physical cup pickup before advancing the daily adherence log.`,
+      button: `<strong>Tactile One-Touch Check-In Button:</strong> Physical backlit chassis control allowing effortless refill confirmation or caregiver check-in without navigating complex touchscreen menus.`
+    };
+
+    const DIGNITY_LANG = {
+      en: { greeting: `Good Morning, Eleanor`, progress: `1 of 6 daily doses completed · Local Edge Mode (100% On-Device)`, cupTitle: `Next Scheduled Cup · 8:00 AM (3 meds)`, btn: `Dispense 8:00 AM Cup` },
+      es: { greeting: `Buenos Días, Eleanor`, progress: `1 de 6 dosis diarias completadas · Modo Local (100% Privado)`, cupTitle: `Próximo Vaso · 8:00 AM (3 medicamentos)`, btn: `Dispensar Vaso de 8:00 AM` },
+      zh: { greeting: `早安，Eleanor`, progress: `今日已完成 1/6 次服药 · 本地边缘隐私模式`, cupTitle: `下一次定时药杯 · 8:00 AM (3 种药物)`, btn: `分配 8:00 AM 药杯` }
+    };
+
+    const HCAI_MODES = {
+      clinical: {
+        header: `Clinical Decision Support · MRN 1000213`,
+        state: `Compliant`,
+        score: `2.4`,
+        scoreLabel: `Low Risk Deterministic Score`,
+        alerts: `1H · 2M · 1L`,
+        frameworks: `NIST AI RMF 1.0 · ISO/IEC 42001 · The Joint Commission (TJC)`,
+        audit: `Zero-PHI synthetic record · Clinician verification enforced · SIEM JSON ready`,
+        detail: `<strong>Standard Clinical &amp; Enterprise AI:</strong> Evaluates synthetic zero-PHI treatment plans (Anderson, John M. · MRN 1000213) with deterministic severity flags (1H · 2M · 1L), FDA lookup links, and mandatory clinician-in-the-loop sign-off.`
+      },
+      wolf: {
+        header: `HP Wolf Edge &amp; Endpoint AI Suite`,
+        state: `Attested`,
+        score: `1.8`,
+        scoreLabel: `Isolated NPU Confidence Risk`,
+        alerts: `0H · 1M · 2L`,
+        frameworks: `HP Wolf Security · NIST AI RMF 1.0 · Zero-Trust Endpoint`,
+        audit: `NPU hardware isolation verified · Firmware attestation passed · SIEM export active`,
+        detail: `<strong>HP Wolf Edge &amp; Endpoint AI:</strong> Isolates clinical inference inside local NPU enclaves with cryptographic firmware attestation and zero outbound telemetry, outputting signed SIEM audit packages.`
+      },
+      physical: {
+        header: `High-Risk Physical Systems · 3D Telemetry`,
+        state: `Guarded`,
+        score: `4.6`,
+        scoreLabel: `Thermal &amp; Structural Bound`,
+        alerts: `2H · 1M · 0L`,
+        frameworks: `ISO/IEC 42001 · HCAI Safety Guardrails · Print_Sight Telemetry`,
+        audit: `Nozzle thermal threshold monitored · >45° overhang alert gated · Operator override required`,
+        detail: `<strong>High-Risk Physical Systems (3D Thermal Telemetry):</strong> Bridges STL overhang pre-flight inspection and thermal telemetry bounds with mandatory human operator sign-off before physical actuation.`
+      }
+    };
+
+    const ORBIT_ZONES = {
+      all: {
+        title: `OrbitPad | Hestia OS · All Home`,
+        privacy: `0 Bath/Bed Cams`,
+        cam: `Shutter Closed`,
+        lock: `HVAC 66–74°F`,
+        detail: `<strong>All Home Overview:</strong> Closed Home NVR active with 0 KB outbound cloud traffic. Bathrooms and Bedrooms remain permanently camera-free (non-visual sensors only), while every fixture yields immediately to physical wall switches.`
+      },
+      livingroom: {
+        title: `OrbitPad | Hestia OS · Livingroom`,
+        privacy: `LAN NVR Only`,
+        cam: `Local Feed Ready`,
+        lock: `Dimmer Yielded`,
+        detail: `<strong>Livingroom Panel:</strong> Supports room-switchable local LAN NVR monitoring with physical privacy shutter control, local media remote, and automatic yield whenever residents adjust the wall dimmer.`
+      },
+      bedrooms: {
+        title: `OrbitPad | Hestia OS · Bedrooms`,
+        privacy: `0 Cameras Enforced`,
+        cam: `No Camera Hardware`,
+        lock: `Sleep 67°F`,
+        detail: `<strong>Bedrooms Panel:</strong> Permanently camera-free by hardware &amp; OS policy—uses non-visual occupancy and temperature sensors only, with identical wall-to-wall LAN intercom access.`
+      },
+      library: {
+        title: `OrbitPad | Hestia OS · Library`,
+        privacy: `0 KB Cloud`,
+        cam: `Non-Visual Only`,
+        lock: `Task Lights On`,
+        detail: `<strong>Library Panel:</strong> Uniform 7-zone navigation with instant mechanical switch override logging in HearthNote and local Hold-to-Talk PTT intercom to Kitchen or Bedrooms.`
+      },
+      bathroom: {
+        title: `OrbitPad | Hestia OS · Bathroom`,
+        privacy: `0 Cameras Enforced`,
+        cam: `No Camera Hardware`,
+        lock: `Ext. Lock Access`,
+        detail: `<strong>Bathroom Panel:</strong> Permanently camera-free, with intentional exterior deadbolt lock/unlock control right on the panel so occupants can secure exterior doors while bathing or let arriving family members in.`
+      }
+    };
+
+    let currentLang = 'en';
+    let cupDispensed = false;
+
+    function toggleResumeSummary() {
+      const drawer = document.getElementById('resume-summary-drawer');
+      const btn = document.getElementById('btn-resume-summary');
+      if (!drawer || !btn) return;
+      const isOpen = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      btn.textContent = isOpen ? 'Close Summary' : 'Open Summary';
+    }
+
+    function toggleGithubDrawer(forceOpen) {
+      const drawer = document.getElementById('github-repos');
+      const btn = document.getElementById('btn-github-drawer');
+      if (!drawer) return;
+      const isOpen = (typeof forceOpen === 'boolean')
+        ? (forceOpen ? (drawer.classList.add('is-open'), true) : (drawer.classList.remove('is-open'), false))
+        : drawer.classList.toggle('is-open');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function toggleCaseBrief(btn, briefId) {
+      const el = document.getElementById(briefId);
+      if (!el || !btn) return;
+      const willShow = el.hasAttribute('hidden');
+      if (willShow) {
+        el.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Hide Summary';
+      } else {
+        el.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'View Summary';
+      }
+    }
+
+    function focusGallery(project) {
+      const pill = document.querySelector('.gallery-filters .filter-pill[onclick*="\'' + project + '\'"]');
+      if (pill) filterGallery(pill, project);
+    }
+
+    function buildResumePdfBlob() {
+      const lines = [
+        'LINDSEY COSBY — UX & UI DESIGNER',
+        'Human-Centered AI, Hardware HMIs & Local-First Systems',
+        'Email: lindsey.cosby.ux@gmail.com | GitHub: https://github.com/licosby',
+        'LinkedIn: https://www.linkedin.com/in/lindsey-cosby-a41293458/',
+        '',
+        'TARGET ROLE',
+        'UX/UI Design or Human-Centered AI Internship leading to Full-Time Role',
+        '',
+        'LIVE DEPLOYED MVPS',
+        '- DignityMeds (dignity-meds.netlify.app): Bent-walnut medication station HMI,',
+        '  10.1" WCAG AAA touchscreen, downward RAM-only optical inspection, SMART on FHIR.',
+        '- HCAI Compliance Assistant (hcaicompliantassistant.netlify.app): Deterministic risk',
+        '  scoring, Safe-AI Decision Tree, NIST AI RMF / ISO 42001 / TJC & HP Wolf Edge AI.',
+        '- OrbitPad | Hestia OS (hestiaos.netlify.app): Air-gapped 0 KB cloud smart-home wall',
+        '  console, 7 uniform room panels, LAN PTT intercom, HearthNote audit log.',
+        '',
+        'QUANTITATIVE DATA & XAI CASE STUDIES',
+        '- Pricing With Proof: 83 regression configs (100x5 CV); KNN(k=7, manhattan)',
+        '  achieved $59,481.93 CV RMSE (R2 0.7351) with 7 inspectable neighborhood comps.',
+        '- Stroke Risk Triage: 70,000 records, 83 classifiers; 1.0000 Linear CV AUC and',
+        '  KNN(k=7, euclidean) 0.9463 CV Recall with threshold (tau) alert-fatigue UI.',
+        '- Texas K-12 Equity Audit (2019-2024): 1,020 districts vs 180 charter agencies;',
+        '  +$1,686/pupil instruction gap, +17 pts math median, r=-0.09 / r=-0.28 slopes.',
+        '',
+        'WORKFLOW & TOOLKIT',
+        'Figma prototyping | Python (scikit-learn, pandas, numpy, matplotlib) |',
+        'HTML5, CSS3, React, TypeScript, Vite, Tailwind CSS | WCAG AAA & Zero-PHI Design'
+      ];
+
+      function escPdf(s) {
+        return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      }
+
+      let stream = 'BT\n/F1 15 Tf\n54 745 Td\n(' + escPdf(lines[0]) + ') Tj\n/F1 10 Tf\n0 -18 Td\n';
+      for (let i = 1; i < lines.length; i++) {
+        stream += '(' + escPdf(lines[i]) + ') Tj\n0 -14 Td\n';
+      }
+      stream += 'ET';
+
+      const objects = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
+        '4 0 obj\n<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream\nendobj\n',
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      for (let i = 0; i < objects.length; i++) {
+        offsets.push(pdf.length);
+        pdf += objects[i];
+      }
+      const xrefPos = pdf.length;
+      pdf += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n';
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+      return new Blob([pdf], { type: 'application/pdf' });
+    }
+
+    function downloadResumePdf() {
+      const statusEl = document.getElementById('pdf-status-msg');
+      try {
+        const blob = buildResumePdfBlob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Lindsey_Cosby_Resume.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        if (statusEl) statusEl.textContent = `Downloaded Lindsey_Cosby_Resume.pdf (single-page formatted summary).`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `PDF download unavailable in this viewer; use Open Summary to view all credentials inline.`;
+      }
+    }
+
+    function switchCapstone(key) {
+      const tabs = ['dignity', 'hcai', 'orbitpad'];
+      tabs.forEach(function (t) {
+        const tabBtn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        const active = (t === key);
+        if (tabBtn) tabBtn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panel) panel.classList.toggle('is-active', active);
+      });
+    }
+
+    function selectDignityNode(btn, nodeKey) {
+      const panel = document.getElementById('panel-dignity');
+      if (panel) {
+        panel.querySelectorAll('.cap-node-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      const detail = document.getElementById('dignity-node-detail');
+      if (detail && DIGNITY_NODES[nodeKey]) {
+        detail.innerHTML = DIGNITY_NODES[nodeKey];
+      }
+    }
+
+    function setDignityLang(lang) {
+      currentLang = lang;
+      ['en', 'es', 'zh'].forEach(function (code) {
+        const b = document.getElementById('dm-lang-' + code);
+        if (b) b.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
+      });
+      const copy = DIGNITY_LANG[lang] || DIGNITY_LANG.en;
+      const g = document.getElementById('dm-greeting');
+      const p = document.getElementById('dm-progress');
+      const c = document.getElementById('dm-cup8-title');
+      const btn = document.getElementById('dm-dispense-btn');
+      if (g) g.textContent = copy.greeting;
+      if (p) p.textContent = cupDispensed ? `2 of 6 daily doses completed · Local Edge Mode` : copy.progress;
+      if (c) c.textContent = copy.cupTitle;
+      if (btn && !cupDispensed) btn.textContent = copy.btn;
+    }
+
+    function simulateDispense() {
+      const badge = document.getElementById('dm-cup8-badge');
+      const btn = document.getElementById('dm-dispense-btn');
+      const log = document.getElementById('dm-edge-log');
+      const p = document.getElementById('dm-progress');
+      cupDispensed = !cupDispensed;
+      if (cupDispensed) {
+        if (badge) { badge.textContent = 'Dispensed'; badge.setAttribute('data-status', 'ok'); }
+        if (btn) btn.textContent = 'Reset 8:00 AM Cup';
+        if (p) p.textContent = `2 of 6 daily doses completed · Local Edge Mode (100% On-Device)`;
+        if (log) log.textContent = `Cup verified by micro-gram strain scale · RAM frame flushed · SQLite logged`;
+      } else {
+        if (badge) { badge.textContent = 'Ready'; badge.setAttribute('data-status', 'info'); }
+        if (p) p.textContent = (DIGNITY_LANG[currentLang] || DIGNITY_LANG.en).progress;
+        if (btn) btn.textContent = (DIGNITY_LANG[currentLang] || DIGNITY_LANG.en).btn;
+        if (log) log.textContent = `Shutter closed · Zero cloud audio/video · SMART on FHIR local queue ready`;
+      }
+    }
+
+    function selectHcaiMode(btn, modeKey) {
+      const panel = document.getElementById('panel-hcai');
+      if (panel) {
+        panel.querySelectorAll('.cap-node-btn').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      const data = HCAI_MODES[modeKey];
+      if (!data) return;
+      const map = {
+        'hcai-sim-header': data.header,
+        'hcai-sim-state': data.state,
+        'hcai-sim-score': data.score,
+        'hcai-sim-score-label': data.scoreLabel,
+        'hcai-sim-alerts': data.alerts,
+        'hcai-sim-frameworks': data.frameworks,
+        'hcai-sim-audit': data.audit
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+      const detail = document.getElementById('hcai-mode-detail');
+      if (detail) detail.innerHTML = data.detail;
+    }
+
+    function selectOrbitZone(btn, zoneKey) {
+      const panel = document.getElementById('panel-orbitpad');
+      if (panel) {
+        panel.querySelectorAll('.filter-pill').forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      const z = ORBIT_ZONES[zoneKey];
+      if (!z) return;
+      const t = document.getElementById('orbit-panel-title');
+      const p = document.getElementById('orbit-privacy-badge');
+      const c = document.getElementById('orbit-cam-status');
+      const l = document.getElementById('orbit-lock-status');
+      const d = document.getElementById('orbit-zone-detail');
+      if (t) t.textContent = z.title;
+      if (p) p.textContent = z.privacy;
+      if (c) c.textContent = z.cam;
+      if (l) l.textContent = z.lock;
+      if (d) d.innerHTML = z.detail;
+    }
+
+    function triggerOrbitAction(label) {
+      const list = document.getElementById('orbit-audit-list');
+      if (!list) return;
+      const row = document.createElement('div');
+      row.className = 'audit-row';
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      row.innerHTML = `<span class="audit-time">${hh}:${mm}</span><span>${label} logged locally</span><span class="audit-badge">0 KB Cloud</span>`;
+      list.insertBefore(row, list.firstChild);
+      while (list.children.length > 3) {
+        list.removeChild(list.lastChild);
+      }
+    }
+
+    function filterGallery(btn, project) {
+      const group = btn ? btn.parentElement : null;
+      if (group) {
+        group.querySelectorAll('.filter-pill').forEach(function (p) {
+          p.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btn) btn.setAttribute('aria-pressed', 'true');
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      grid.querySelectorAll('.screen-card').forEach(function (card) {
+        const match = (project === 'all' || card.getAttribute('data-project') === project);
+        card.hidden = !match;
+      });
+    }
+
+    let lastLightboxTrigger = null;
+
+    function openLightbox(triggerEl) {
+      const modal = document.getElementById('img-lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+      const closeBtn = document.getElementById('lightbox-close-btn');
+      if (!modal || !imgEl || !triggerEl) return true;
+      const thumb = triggerEl.querySelector('img');
+      if (!thumb) return true;
+
+      lastLightboxTrigger = triggerEl;
+      imgEl.src = triggerEl.getAttribute('href') || thumb.getAttribute('src');
+      imgEl.alt = thumb.getAttribute('alt') || 'Full-resolution screenshot';
+      const card = triggerEl.closest('article');
+      const heading = card ? card.querySelector('h3') : null;
+      if (titleEl) titleEl.textContent = heading ? heading.textContent : 'Full-Resolution Preview';
+
+      modal.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+      return false;
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('img-lightbox');
+      const imgEl = document.getElementById('lightbox-img');
+      if (!modal || modal.hasAttribute('hidden')) return;
+      modal.setAttribute('hidden', '');
+      if (imgEl) imgEl.removeAttribute('src');
+      document.body.style.overflow = '';
+      if (lastLightboxTrigger) {
+        lastLightboxTrigger.focus();
+        lastLightboxTrigger = null;
+      }
+    }
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+  <!-- Full-Resolution Screenshot Lightbox Modal -->
+  <div id="img-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden onclick="if (event.target === this) closeLightbox();">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <h3 id="lightbox-title" class="lightbox-title">Full-Resolution Preview</h3>
+        <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close preview" onclick="closeLightbox()">
+          Close ✕
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" alt="Full-resolution screenshot preview">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

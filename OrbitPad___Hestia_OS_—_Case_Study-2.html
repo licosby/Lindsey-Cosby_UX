@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>OrbitPad | Hestia OS — Local-First Smart Home Console Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white editorial paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-dark: #182026;
+      --surface-dark-elevated: #222c34;
+      --on-dark: #f4f2ec;
+      --on-dark-muted: #b4bec4;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+      --outline-dark: #38444e;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-hover: #2d3035;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b4b;
+      --positive-bg: #e4f2eb;
+      --warning: #8a5600;
+      --warning-bg: #fbf0d9;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-2xs: 0.1875rem;
+      --space-xs: 0.25rem;
+      --space-3xs: 0.375rem;
+      --space-sm: 0.5rem;
+      --space-md-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 0.125rem;
+      --pill-radius: 999px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --btn-border: 1px solid var(--outline-button);
+      --shadow-card: 0 1px 2px var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.07em;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Editorial Masthead */
+    .site-header {
+      border-bottom: var(--card-border);
+      background-color: var(--surface-container-low);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-sm) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      letter-spacing: var(--heading-tracking);
+    }
+    .brand-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    /* Main Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section & Dossier Treatments */
+    .case-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.06;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.24;
+    }
+    .standfirst {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.38;
+    }
+    .prose {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+    }
+    .prose strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Buttons & Links */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-accent {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-accent:hover {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--btn-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-danger {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger:hover {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md-sm);
+      font-size: 0.875rem;
+    }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .snapshot-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-sm);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .snapshot-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .snapshot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-xs) 0;
+      border-bottom: var(--card-border);
+      font-size: 0.875rem;
+    }
+    .snapshot-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .snapshot-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .snapshot-val {
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: right;
+    }
+
+    /* 4-Column Key Pillars Strip */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+    .figure-card .caption {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* 3-Column Rationale Cards */
+    .rationale-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .rationale-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .rationale-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Interactive Console Section */
+    .console-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .console-shell {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .console-topbar {
+      background-color: var(--surface-dark);
+      color: var(--on-dark);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-dark);
+    }
+    .console-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .console-brand {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-dark);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-chip--local {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-chip--manual {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-chip--privacy {
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .status-chip--warn {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+    .console-topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .console-toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-dark);
+      background-color: var(--surface-dark-elevated);
+      color: var(--on-dark);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .console-toggle-btn:hover {
+      background-color: var(--secondary);
+    }
+    .console-toggle-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    /* Identical Whole-Home Room Navigation Strip */
+    .room-tabs-bar {
+      background-color: var(--surface-container);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .room-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md-sm);
+      border-radius: var(--rounded);
+      border: var(--btn-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .room-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+    .room-tab[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Console Main Two-Column Interior */
+    .console-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 0;
+    }
+    .console-main-pane {
+      padding: var(--space-md) var(--space-lg);
+      border-right: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .console-side-pane {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .room-header-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .room-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Manual Controls Grid inside Console */
+    .control-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .control-panel {
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .control-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .control-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .protocol-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background-color: var(--tag-bg);
+      padding: var(--space-2xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .switch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .pill-switch {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md-sm);
+      border-radius: var(--rounded);
+      border: var(--btn-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-switch[aria-pressed="true"] {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Camera Viewport / Non-Visual Telemetry Box */
+    .viewport-box {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .viewport-frame {
+      background-color: var(--surface-dark);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-sm);
+      color: var(--on-dark);
+    }
+    .viewport-svg {
+      width: 100%;
+      height: 165px;
+      display: block;
+    }
+    .viewport-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Camera-free telemetry grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-metric {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .telemetry-metric .metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Intentional Lock Confirmation Box */
+    .lock-confirm-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Optional AI Suggestion Strip */
+    .ai-assist-bar {
+      background-color: var(--secondary-soft);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Right Console Pane: Intercom & Live HearthNote */
+    .side-module {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md-sm);
+      border: var(--btn-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .intercom-banner {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .hearthnote-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .hearthnote-item {
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hearthnote-item--alert {
+      border-left-color: var(--warning);
+    }
+    .hearthnote-item--intercom {
+      border-left-color: var(--positive);
+    }
+    .hearthnote-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hearthnote-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* HearthNote & Privacy Section */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .code-vs-plain {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .raw-payload {
+      background-color: var(--surface-dark);
+      color: var(--on-dark-muted);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+    }
+    .plain-translation {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--positive);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Spatial Trust Table */
+    .table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.875rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: var(--space-md-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background-color: var(--surface-container);
+    }
+    tbody td {
+      padding: var(--space-md-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      color: var(--on-surface-variant);
+      vertical-align: top;
+    }
+    tbody td strong {
+      color: var(--on-surface);
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Ecosystem Grid */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .ecosystem-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ecosystem-card h3 {
+      font-size: 1.0625rem;
+    }
+    .ecosystem-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.48;
+    }
+
+    /* Interactive Architecture Schematic */
+    .arch-panel {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .arch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .arch-svg-wrap {
+      min-height: 260px;
+      background-color: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .arch-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .arch-detail-card {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .arch-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    /* Footer Synthesis */
+    .footer-band {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Container Query Adaptation for Console */
+    @container (max-width: 780px) {
+      .console-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .console-main-pane {
+        border-right: none;
+        border-bottom: var(--card-border);
+      }
+    }
+    @container (max-width: 520px) {
+      .control-cards-grid,
+      .telemetry-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .console-workspace,
+      .split-grid,
+      .arch-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .console-main-pane {
+        border-right: none;
+        border-bottom: var(--card-border);
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rationale-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .header-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .pillars-grid,
+      .control-cards-grid,
+      .telemetry-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .console-main-pane,
+      .console-side-pane,
+      .arch-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#overview" class="brand-lockup">
+        <span class="brand-title">OrbitPad | Hestia OS</span>
+        <span class="brand-badge">Case Study</span>
+      </a>
+      <nav class="top-nav" aria-label="Case study sections">
+        <a href="Index.html" class="nav-link" style="font-weight: 700;">← Back to Portfolio</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#rationale" class="nav-link">Design Rationale</a>
+        <a href="#console" class="nav-link">Interactive Console</a>
+        <a href="#hearthnote" class="nav-link">HearthNote &amp; Privacy</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#takeaways" class="nav-link">Takeaways</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- 1. HERO / OVERVIEW -->
+    <section id="overview" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Case Study · Human-Centered Smart Home UX</span>
+        <span class="dossier-meta">Local-First Wall Console · Explainable Activity Logs · Multi-Protocol LAN</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>OrbitPad | Hestia <em>OS</em></h1>
+          <p class="standfirst">Air-Gapped Whole-Home Wall Console, Plain-English Auditability &amp; Manual-First Control</p>
+          <p class="prose">
+            Smart homes routinely force households to juggle fragmented cloud apps, hidden automation triggers, and intrusive cameras. <strong>OrbitPad | Hestia OS</strong> replaces cloud dependency with identical wall-mounted panels across every room—pairing <strong>manual-controls-first optionality</strong>, wall-to-wall Room Intercom, camera-free Bathroom telemetry, and <strong>HearthNote</strong> plain-English audit logs.
+          </p>
+          <div class="cta-row">
+            <a href="#console" class="btn btn-secondary">Explore Interactive Console</a>
+            <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live Working MVP <span aria-hidden="true">↗</span></a>
+            <a href="#architecture" class="btn btn-secondary">Inspect Architecture</a>
+          </div>
+        </div>
+
+        <aside class="snapshot-card" aria-label="System Snapshot">
+          <div class="snapshot-header">
+            <span class="mono-label">System Snapshot</span>
+            <span class="status-chip status-chip--local">LAN-First · Air-Gapped Ready</span>
+          </div>
+          <ul class="snapshot-list">
+            <li class="snapshot-row">
+              <span class="snapshot-key">Hardware Footprint</span>
+              <span class="snapshot-val">Identical Whole-Home Wall Panels</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Control Priority</span>
+              <span class="snapshot-val">Manual-First · Optional In-Browser AI</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Communication</span>
+              <span class="snapshot-val">Wall-to-Wall Room Intercom</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Privacy Boundaries</span>
+              <span class="snapshot-val">Camera-Free Bathroom &amp; Closet Telemetry</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Security Pattern</span>
+              <span class="snapshot-val">Intentional Exterior Lock Confirmation</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Connected Brands</span>
+              <span class="snapshot-val">Hue · Govee · ONVIF/RTSP · Matter · Zigbee 3.0</span>
+            </li>
+            <li class="snapshot-row">
+              <span class="snapshot-key">Explainability (XAI)</span>
+              <span class="snapshot-val">HearthNote Plain-English Audit Log</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · Control Model</span>
+          <div class="value">Manual-First</div>
+          <p class="caption">Deterministic tactile controls never wait on cloud servers or mandatory AI inference.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 · Spatial UI</span>
+          <div class="value">Identical Panels</div>
+          <p class="caption">One consistent room interface on every wall, unified by instant Room Intercom.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 · Privacy Ethics</span>
+          <div class="value">Camera-Free Zones</div>
+          <p class="caption">Non-visual Bathroom &amp; enclosed-closet microclimate sensing plus intentional lock gates.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">04 · Explainability</span>
+          <div class="value">HearthNote Log</div>
+          <p class="caption">Every manual tap, sensor alert, and optional rule translated into plain English.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HUMAN-CENTERED DESIGN RATIONALE -->
+    <section id="rationale" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Human-Centered AI Rationale</span>
+        <span class="dossier-meta">Designing Domestic Interfaces That Earn Long-Term Household Trust</span>
+      </div>
+      <h2>Why Domestic Control Fails When Cloud Intelligence Comes First</h2>
+      <p class="standfirst">Every design choice in OrbitPad addresses a real friction point in multi-person households.</p>
+
+      <div class="rationale-grid">
+        <article class="rationale-card">
+          <span class="index-num">01 / Control Optionality</span>
+          <h3>Manual-Controls-First Optionality</h3>
+          <p>
+            Guests, elders, and tired residents should never have to guess a wake word to turn on a kitchen light. OrbitPad places direct manual sliders, dimmers, and climate controls at top level. Optional in-browser AI suggestions remain strictly advisory and instantly overrideable.
+          </p>
+        </article>
+        <article class="rationale-card">
+          <span class="index-num">02 / Privacy &amp; Spatial Consistency</span>
+          <h3>Identical Panels, Camera-Free Telemetry &amp; Intentional Locks</h3>
+          <p>
+            Every room panel renders the exact same spatial layout with built-in wall-to-wall Room Intercom. Bathrooms strictly forbid cameras—relying on non-visual humidity, VOC, and leak telemetry—enclosed closets track microclimate dew points, and exterior deadbolts require deliberate confirmation.
+          </p>
+        </article>
+        <article class="rationale-card">
+          <span class="index-num">03 / XAI Translation</span>
+          <h3>HearthNote Plain-English Auditability</h3>
+          <p>
+            Opaque automation erodes domestic trust when lights shift or fans spin up unexpectedly. <strong>HearthNote</strong> records every local state transition in plain English—naming the room panel, physical trigger or sensor threshold, and local protocol—so any household member can audit what happened.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CONSOLE PROTOTYPE -->
+    <section id="console" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Interactive Product Concept</span>
+        <span class="dossier-meta">Test Identical Room Panels · Intercom · Microclimate · Intentional Locks · HearthNote</span>
+      </div>
+
+      <div class="console-header-bar">
+        <div>
+          <h2>OrbitPad Wall Console &amp; Room Switcher</h2>
+          <p class="standfirst">Select any room to inspect manual-first controls, privacy boundaries, and real-time HearthNote logging.</p>
+        </div>
+        <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Open Live MVP (hestiaos.netlify.app) <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="console-shell" id="orbitpad-console">
+        <div class="console-topbar">
+          <div class="console-identity">
+            <span class="console-brand">OrbitPad Wall Unit · Hallway North</span>
+            <span class="status-chip status-chip--local">Local LAN Active</span>
+            <span id="mode-status-badge" class="status-chip status-chip--manual">Manual-First Mode</span>
+          </div>
+          <div class="console-topbar-controls">
+            <button type="button" id="btn-ai-optional" class="console-toggle-btn" aria-pressed="false" onclick="toggleOptionalAi()">
+              In-Browser AI Assist: Off (Manual-Only)
+            </button>
+          </div>
+        </div>
+
+        <div class="room-tabs-bar" role="tablist" aria-label="Whole-Home Room Switcher">
+          <button type="button" role="tab" class="room-tab" data-room="all" aria-selected="true" onclick="selectRoom('all')">All Home</button>
+          <button type="button" role="tab" class="room-tab" data-room="living" aria-selected="false" onclick="selectRoom('living')">Living Room</button>
+          <button type="button" role="tab" class="room-tab" data-room="kitchen" aria-selected="false" onclick="selectRoom('kitchen')">Kitchen</button>
+          <button type="button" role="tab" class="room-tab" data-room="library" aria-selected="false" onclick="selectRoom('library')">Library</button>
+          <button type="button" role="tab" class="room-tab" data-room="bedrooms" aria-selected="false" onclick="selectRoom('bedrooms')">Bedrooms</button>
+          <button type="button" role="tab" class="room-tab" data-room="closet" aria-selected="false" onclick="selectRoom('closet')">Enclosed Closet</button>
+          <button type="button" role="tab" class="room-tab" data-room="bathroom" aria-selected="false" onclick="selectRoom('bathroom')">Bathroom (Camera-Free)</button>
+          <button type="button" role="tab" class="room-tab" data-room="entry" aria-selected="false" onclick="selectRoom('entry')">Front Entry &amp; Lock</button>
+        </div>
+
+        <div class="console-workspace">
+          <!-- LEFT / MAIN ROOM PANEL -->
+          <div class="console-main-pane" id="console-main-pane">
+            <!-- Dynamically rendered by selectRoom() -->
+          </div>
+
+          <!-- RIGHT RAIL: WALL-TO-WALL INTERCOM & LIVE HEARTHNOTE -->
+          <aside class="console-side-pane" aria-label="Room Intercom and HearthNote Audit Log">
+            <div class="side-module">
+              <div class="control-panel-head">
+                <span class="control-title">Wall-to-Wall Room Intercom</span>
+                <span class="protocol-tag">Local LAN Audio</span>
+              </div>
+              <div>
+                <label for="intercom-target" class="field-label">Target Wall Panel</label>
+                <select id="intercom-target" class="select-input">
+                  <option value="All Home Panels">All Home Panels (Whole-Home Chime)</option>
+                  <option value="Kitchen Wall Panel">Kitchen Wall Panel</option>
+                  <option value="Living Room Wall Panel">Living Room Wall Panel</option>
+                  <option value="Library Wall Panel">Library Wall Panel</option>
+                  <option value="Primary Bedroom Panel">Primary Bedroom Panel</option>
+                </select>
+              </div>
+              <div class="switch-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="sendIntercom('Dinner is ready at the kitchen island')">Announce: Dinner Ready</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="sendIntercom('Delivery confirmed at front porch')">Announce: Porch Delivery</button>
+                <button type="button" id="btn-live-ptt" class="btn btn-primary btn-sm" onclick="toggleIntercomStream()">Start Two-Way Intercom</button>
+              </div>
+              <div id="intercom-status-banner" class="intercom-banner" aria-live="polite">
+                Standby: Ready for instant wall-to-wall voice relay over local LAN.
+              </div>
+            </div>
+
+            <div class="side-module">
+              <div class="control-panel-head">
+                <span class="control-title">HearthNote Plain-English Audit Log</span>
+                <span class="mono-label" id="hearthnote-count">4 Events</span>
+              </div>
+              <div class="switch-row" role="group" aria-label="Filter HearthNote events">
+                <button type="button" class="pill-switch" data-log-filter="all" aria-pressed="true" onclick="filterHearthNote('all')">All</button>
+                <button type="button" class="pill-switch" data-log-filter="manual" aria-pressed="false" onclick="filterHearthNote('manual')">Manual</button>
+                <button type="button" class="pill-switch" data-log-filter="telemetry" aria-pressed="false" onclick="filterHearthNote('telemetry')">Telemetry</button>
+                <button type="button" class="pill-switch" data-log-filter="security" aria-pressed="false" onclick="filterHearthNote('security')">Intercom &amp; Lock</button>
+              </div>
+              <ul id="hearthnote-feed" class="hearthnote-list" aria-live="polite">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HEARTHNOTE & PRIVACY BOUNDARIES -->
+    <section id="hearthnote" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Explainability &amp; Spatial Privacy</span>
+        <span class="dossier-meta">HearthNote Translation · Non-Visual Bathroom Telemetry · Microclimate Protection</span>
+      </div>
+      <h2>HearthNote Auditability &amp; Camera-Free Spatial Ethics</h2>
+      <p class="standfirst">Translating machine protocol payloads into household proof—while keeping cameras strictly out of private zones.</p>
+
+      <div class="split-grid">
+        <div class="aside-box">
+          <div>
+            <span class="mono-label">Interactive XAI Translator</span>
+            <h3>How HearthNote Explains Local Events</h3>
+          </div>
+          <div class="scenario-tabs" role="group" aria-label="HearthNote translation scenarios">
+            <button type="button" class="pill-switch" data-scenario="manual" aria-pressed="true" onclick="selectHearthScenario('manual')">Manual Override</button>
+            <button type="button" class="pill-switch" data-scenario="closet" aria-pressed="false" onclick="selectHearthScenario('closet')">Closet Microclimate</button>
+            <button type="button" class="pill-switch" data-scenario="lock" aria-pressed="false" onclick="selectHearthScenario('lock')">Intentional Lock</button>
+            <button type="button" class="pill-switch" data-scenario="ai" aria-pressed="false" onclick="selectHearthScenario('ai')">Optional AI Assist</button>
+          </div>
+          <div id="hearth-scenario-output" class="code-vs-plain">
+            <!-- Populated by selectHearthScenario() -->
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Home Zone</th>
+                <th>Visual Feed Policy</th>
+                <th>Non-Visual &amp; Microclimate Telemetry</th>
+                <th>Control &amp; Access Guardrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Living Room &amp; Kitchen</strong></td>
+                <td>Optional LAN camera switchable from any wall panel (illustrated stand-in in prototype)</td>
+                <td>Ambient lux, temperature, CO₂, Hue &amp; Govee local state</td>
+                <td>Manual dimmers &amp; physical-style scene toggles first</td>
+              </tr>
+              <tr>
+                <td><strong>Enclosed Closets</strong></td>
+                <td><strong>No cameras</strong> — enclosed storage privacy</td>
+                <td>Zigbee 3.0 RH%, temperature, dew-point &amp; mold-risk index</td>
+                <td>Local fan/damper prompt logged to HearthNote on threshold</td>
+              </tr>
+              <tr>
+                <td><strong>Bathrooms</strong></td>
+                <td><strong>Strictly camera-free</strong> at hardware &amp; UI level</td>
+                <td>Non-visual humidity, VOC, floor leak probe &amp; mmWave presence</td>
+                <td>Auto exhaust boost only when humidity exceeds manual baseline</td>
+              </tr>
+              <tr>
+                <td><strong>Exterior Entry &amp; Porch</strong></td>
+                <td>Cloud-free ONVIF / RTSP doorbell stream on local subnet</td>
+                <td>Door contact state, lock bolt telemetry &amp; porch chime</td>
+                <td><strong>Intentional lock confirmation</strong> prevents accidental unlock</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONNECTED ECOSYSTEM & ARCHITECTURE -->
+    <section id="architecture" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Architecture &amp; Interoperability</span>
+        <span class="dossier-meta">Zero Vendor Cloud Lock-In · Multi-Protocol Local LAN Stack</span>
+      </div>
+      <h2>Multi-Brand Local Connected Ecosystem</h2>
+      <p class="standfirst">OrbitPad bridges consumer smart-home ecosystems directly inside the home network—so core controls, intercom, and camera switching keep working even if the internet goes down.</p>
+
+      <div class="ecosystem-grid">
+        <article class="ecosystem-card">
+          <span class="protocol-tag">Zigbee 3.0 / LAN Bridge</span>
+          <h3>Philips Hue</h3>
+          <p>Local bridge communication delivers sub-100ms dimming, circadian warmth, and wall-switch state sync without cloud round-trips.</p>
+        </article>
+        <article class="ecosystem-card">
+          <span class="protocol-tag">Local LAN UDP / Matter</span>
+          <h3>Govee</h3>
+          <p>Direct LAN API control unifies accent strips and ambient lighting alongside primary fixtures inside one consistent room panel.</p>
+        </article>
+        <article class="ecosystem-card">
+          <span class="protocol-tag">ONVIF / RTSP Local</span>
+          <h3>Cloud-Free Doorbells</h3>
+          <p>Streams porch video and chime events strictly across the home subnet—eliminating third-party video subscriptions or relay servers.</p>
+        </article>
+        <article class="ecosystem-card">
+          <span class="protocol-tag">IPv6 Thread Mesh</span>
+          <h3>Matter-over-Thread</h3>
+          <p>Local border-router commissioning ensures multi-vendor plugs, locks, and sensors interoperate under one deterministic state model.</p>
+        </article>
+        <article class="ecosystem-card">
+          <span class="protocol-tag">Low-Power Local Mesh</span>
+          <h3>Zigbee 3.0 Sensors</h3>
+          <p>Powers long-life enclosed-closet microclimate probes, bathroom humidity/leak sensors, and physical tactile wall switches.</p>
+        </article>
+      </div>
+
+      <div class="arch-panel">
+        <div class="control-panel-head">
+          <div>
+            <h3>Interactive Local-First Signal Architecture</h3>
+            <p class="prose">Select any architectural layer below to trace how manual input, optional AI, local protocols, and HearthNote interact inside an air-gapped home LAN.</p>
+          </div>
+          <div class="scenario-tabs" role="group" aria-label="Architecture layers">
+            <button type="button" class="pill-switch" data-arch="ui" aria-pressed="true" onclick="selectArchLayer('ui')">01 · Wall Panel UI</button>
+            <button type="button" class="pill-switch" data-arch="arbiter" aria-pressed="false" onclick="selectArchLayer('arbiter')">02 · Manual Arbiter</button>
+            <button type="button" class="pill-switch" data-arch="adapters" aria-pressed="false" onclick="selectArchLayer('adapters')">03 · Local Adapters</button>
+            <button type="button" class="pill-switch" data-arch="ledger" aria-pressed="false" onclick="selectArchLayer('ledger')">04 · HearthNote Log</button>
+          </div>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-svg-wrap">
+            <svg viewBox="0 0 640 280" role="img" aria-label="OrbitPad local-first architecture flow diagram">
+              <rect x="12" y="14" width="616" height="252" rx="8" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+              <text x="28" y="38" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)">AIR-GAPPED HOME LAN BOUNDARY (ZERO MANDATORY CLOUD)</text>
+
+              <!-- Layer 1: Identical Wall Panels -->
+              <g id="arch-node-ui" class="arch-node" onclick="selectArchLayer('ui')">
+                <rect id="arch-box-ui" x="28" y="58" width="134" height="184" rx="6" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+                <text x="42" y="84" font-family="Geist Mono, monospace" font-size="10" fill="var(--primary-container)">01 · WALL UI</text>
+                <text x="42" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary)">Identical</text>
+                <text x="42" y="124" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-primary)">Room Panels</text>
+                <text x="42" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--secondary-soft)">• Manual Controls</text>
+                <text x="42" y="170" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--secondary-soft)">• Room Intercom</text>
+                <text x="42" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--secondary-soft)">• Lock Confirm</text>
+                <text x="42" y="206" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--secondary-soft)">• LAN Cam Slot</text>
+              </g>
+
+              <!-- Arrow 1 -> 2 -->
+              <line x1="162" y1="150" x2="188" y2="150" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="188,145 198,150 188,155" fill="var(--outline)"/>
+
+              <!-- Layer 2: Manual-First Arbiter -->
+              <g id="arch-node-arbiter" class="arch-node" onclick="selectArchLayer('arbiter')">
+                <rect id="arch-box-arbiter" x="198" y="58" width="134" height="184" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="212" y="84" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">02 · ARBITER</text>
+                <text x="212" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">Manual-First</text>
+                <text x="212" y="124" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)">State Engine</text>
+                <text x="212" y="152" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Tap Priority</text>
+                <text x="212" y="170" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Opt-In Local AI</text>
+                <text x="212" y="188" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Privacy Rules</text>
+                <text x="212" y="206" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">• Dew-Point Guard</text>
+              </g>
+
+              <!-- Arrow 2 -> 3 -->
+              <line x1="332" y1="115" x2="358" y2="115" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="358,110 368,115 358,120" fill="var(--outline)"/>
+              <!-- Arrow 2 -> 4 -->
+              <line x1="332" y1="196" x2="358" y2="196" stroke="var(--outline)" stroke-width="2"/>
+              <polygon points="358,191 368,196 358,201" fill="var(--outline)"/>
+
+              <!-- Layer 3: Local Protocol Adapters -->
+              <g id="arch-node-adapters" class="arch-node" onclick="selectArchLayer('adapters')">
+                <rect id="arch-box-adapters" x="368" y="58" width="242" height="94" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="382" y="82" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">03 · LOCAL PROTOCOL ADAPTERS</text>
+                <text x="382" y="104" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Hue · Govee LAN · Matter/Thread</text>
+                <text x="382" y="124" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Zigbee 3.0 Sensors · ONVIF / RTSP Feeds</text>
+                <text x="382" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Non-Visual Bathroom &amp; Closet Telemetry</text>
+              </g>
+
+              <!-- Layer 4: HearthNote Audit Ledger -->
+              <g id="arch-node-ledger" class="arch-node" onclick="selectArchLayer('ledger')">
+                <rect id="arch-box-ledger" x="368" y="164" width="242" height="78" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="382" y="188" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">04 · HEARTHNOTE XAI LEDGER</text>
+                <text x="382" y="210" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="var(--on-surface)">Plain-English Event Log</text>
+                <text x="382" y="228" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--on-surface-variant)">Human-readable actor, rule &amp; timestamp</text>
+              </g>
+            </svg>
+          </div>
+
+          <div id="arch-detail-card" class="arch-detail-card">
+            <!-- Populated by selectArchLayer() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TAKEAWAYS & FOOTER -->
+    <section id="takeaways" class="case-section">
+      <div class="dossier-bar">
+        <span class="dossier-pill">Case Study Synthesis</span>
+        <span class="dossier-meta">Human-Centered IoT · Local Resilience · Recruiter Summary</span>
+      </div>
+      <h2>Three Design Principles Carried Into Hestia OS</h2>
+      <div class="rationale-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · Predictability</span>
+          <div class="value">Manual-First Wins</div>
+          <p class="caption">When physical-style controls respond instantaneously on local LAN, optional AI becomes a welcome assistant rather than a frustrating gatekeeper.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 · Boundaries</span>
+          <div class="value">Privacy by Room</div>
+          <p class="caption">Camera-free Bathroom telemetry, enclosed-closet microclimate monitoring, and intentional exterior lock confirmation respect how people actually live.</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 · Proof</span>
+          <div class="value">HearthNote Trust</div>
+          <p class="caption">Surfacing plain-English explanations for every light, fan, intercom chime, and lock event turns smart-home automation into inspectable household evidence.</p>
+        </div>
+      </div>
+
+      <footer class="footer-band">
+        <div>
+          <span class="mono-label">OrbitPad | Hestia OS · Interactive Portfolio Case Study</span>
+          <p class="prose">Explore the live working application or jump back to the interactive console prototype above.</p>
+        </div>
+        <div class="cta-row">
+          <a href="Index.html" class="btn btn-secondary">← Back to Portfolio</a>
+          <a href="#overview" class="btn btn-secondary">Back to Top</a>
+          <a href="#console" class="btn btn-secondary">Interactive Console</a>
+          <a href="https://hestiaos.netlify.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Launch Live Working MVP <span aria-hidden="true">↗</span></a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const consoleState = {
+      currentRoom: `all`,
+      aiAssist: false,
+      activeCamFeed: `front`,
+      logFilter: `all`,
+      intercomLive: false,
+      lockPending: false,
+      rooms: {
+        all: {
+          title: `All Home Overview`,
+          subtitle: `Unified whole-home summary synchronized across every OrbitPad wall panel.`,
+          lightName: `Whole-Home Ambient Brightness`,
+          lightProtocol: `Hue + Govee LAN`,
+          lightLevel: 68,
+          lightOn: true,
+          climateTarget: 71,
+          climateCurrent: 71,
+          humidity: 46,
+          hasCamera: true,
+          aiTip: `Dusk detected locally at 18:14 — lower hallway brightness to 55% or keep manual 68%.`
+        },
+        living: {
+          title: `Living Room`,
+          subtitle: `Philips Hue recessed array, Govee bias strip, and local media audio zone.`,
+          lightName: `Hue Ceiling + Govee Bias Strip`,
+          lightProtocol: `Zigbee 3.0 + Govee LAN`,
+          lightLevel: 72,
+          lightOn: true,
+          climateTarget: 72,
+          climateCurrent: 72,
+          humidity: 45,
+          hasCamera: true,
+          aiTip: `Media playback active — dim Govee bias lighting to 35% for glare-free viewing.`
+        },
+        kitchen: {
+          title: `Kitchen`,
+          subtitle: `Task lighting, range hood ventilation, and quick whole-home Intercom reach.`,
+          lightName: `Under-Cabinet & Island Pendants`,
+          lightProtocol: `Matter-over-Thread`,
+          lightLevel: 85,
+          lightOn: true,
+          climateTarget: 70,
+          climateCurrent: 71,
+          humidity: 49,
+          hasCamera: true,
+          aiTip: `Cooking humidity rising (+4% RH) — increase range hood ventilation to Medium.`
+        },
+        library: {
+          title: `Library`,
+          subtitle: `Quiet reading lamps, acoustic focus mode, and consistent desk microclimate.`,
+          lightName: `Warm Reading Lamps (2700K)`,
+          lightProtocol: `Philips Hue Local`,
+          lightLevel: 60,
+          lightOn: true,
+          climateTarget: 70,
+          climateCurrent: 70,
+          humidity: 44,
+          hasCamera: false,
+          aiTip: `Quiet study mode active — hold Intercom chimes to visual banner only.`
+        },
+        bedrooms: {
+          title: `Bedrooms`,
+          subtitle: `Circadian dimming, blackout shade presets, and night-safe manual switches.`,
+          lightName: `Primary Suite & Guest Lamps`,
+          lightProtocol: `Matter-over-Thread`,
+          lightLevel: 40,
+          lightOn: true,
+          climateTarget: 68,
+          climateCurrent: 69,
+          humidity: 47,
+          hasCamera: false,
+          aiTip: `Pre-sleep window — step bedside Hue warmth to 2200K while preserving wall toggle.`
+        },
+        closet: {
+          title: `Enclosed Closet Microclimate`,
+          subtitle: `Camera-free enclosed cedar & linen storage with dew-point & mold-risk sensing.`,
+          lightName: `Closet Entry Strip`,
+          lightProtocol: `Zigbee 3.0 Switch`,
+          lightLevel: 50,
+          lightOn: false,
+          climateTarget: 69,
+          climateCurrent: 68,
+          humidity: 58,
+          hasCamera: false,
+          closetDamperOpen: false,
+          aiTip: `Closet RH reached 58% — open passive louver damper for 20 minutes to prevent dampness.`
+        },
+        bathroom: {
+          title: `Bathroom (Camera-Free Zone)`,
+          subtitle: `Strictly zero cameras — non-visual humidity, VOC, presence, and floor leak telemetry only.`,
+          lightName: `Vanity & Shower Task Light`,
+          lightProtocol: `Zigbee 3.0 Local`,
+          lightLevel: 75,
+          lightOn: true,
+          climateTarget: 72,
+          climateCurrent: 73,
+          humidity: 61,
+          exhaustFan: `Medium`,
+          leakStatus: `Dry (0.00 mL)`,
+          vocStatus: `Clean (110 ppb)`,
+          hasCamera: false,
+          aiTip: `Post-shower RH at 61% — run quiet exhaust fan until humidity drops below 52%.`
+        },
+        entry: {
+          title: `Front Entry & Exterior Lock`,
+          subtitle: `Cloud-free ONVIF/RTSP doorbell feed and intentional exterior deadbolt confirmation.`,
+          lightName: `Porch Sconce & Foyer`,
+          lightProtocol: `Matter-over-Thread`,
+          lightLevel: 80,
+          lightOn: true,
+          climateTarget: 70,
+          climateCurrent: 70,
+          humidity: 46,
+          doorLocked: true,
+          hasCamera: true,
+          aiTip: `Porch motion cleared — keep exterior deadbolt locked unless intentionally confirmed.`
+        }
+      },
+      hearthLogs: [
+        {
+          id: 1,
+          time: `18:16`,
+          category: `manual`,
+          room: `Living Room`,
+          text: `You manually set Hue Ceiling + Govee Bias Strip to 72% from the Hallway North panel (local LAN, 0 cloud calls).`
+        },
+        {
+          id: 2,
+          time: `18:12`,
+          category: `telemetry`,
+          room: `Enclosed Closet`,
+          text: `Zigbee 3.0 microclimate probe reported 58% RH in Enclosed Closet (dew point 52°F). Mold-risk watch flagged without cameras.`
+        },
+        {
+          id: 3,
+          time: `18:05`,
+          category: `security`,
+          room: `Front Entry`,
+          text: `ONVIF/RTSP doorbell chime rang on local subnet; exterior deadbolt remained locked pending intentional confirmation.`
+        },
+        {
+          id: 4,
+          time: `17:58`,
+          category: `telemetry`,
+          room: `Bathroom`,
+          text: `Camera-free bathroom telemetry recorded 61% RH and Dry floor leak sensor; vanity light remained under manual wall control.`
+        }
+      ]
+    };
+
+    const cameraFeedMeta = {
+      front: {
+        label: `Front Porch Doorbell · ONVIF/RTSP Local Stream`,
+        detail: `192.168.1.44 · 1080p LAN · Zero Cloud Relay`,
+        sceneLabel: `PORCH & WALKWAY`
+      },
+      living: {
+        label: `Living Room Overview · Local LAN Camera`,
+        detail: `192.168.1.51 · Switchable on Demand`,
+        sceneLabel: `LIVING ROOM HEARTH`
+      },
+      kitchen: {
+        label: `Kitchen Island View · Local LAN Camera`,
+        detail: `192.168.1.53 · Switchable on Demand`,
+        sceneLabel: `KITCHEN & ISLAND`
+      }
+    };
+
+    const hearthScenarios = {
+      manual: {
+        raw: `{"topic":"zigbee2mqtt/living_hue_group/set","payload":{"brightness":184,"transition":0.4},"origin":"panel_hall_north","auth":"local_lan"}`,
+        actor: `Manual Tap · Hallway North Panel`,
+        summary: `You dimmed the Living Room Philips Hue lights to 72% directly from the wall panel. Manual input took immediate priority over scheduled evening scenes.`,
+        protocol: `Zigbee 3.0 Local Bridge · 14 ms`
+      },
+      closet: {
+        raw: `{"sensor":"closet_linen_th02","rh_pct":64,"temp_f":68.2,"dew_margin_f":4.1,"action":"suggest_damper","camera":false}`,
+        actor: `Enclosed Closet Microclimate Probe`,
+        summary: `Linen Closet humidity rose to 64% (within 4.1°F of dew point). HearthNote recommends opening the circulation damper to prevent mustiness—zero optical sensors used.`,
+        protocol: `Zigbee 3.0 Telemetry · Air-Gapped`
+      },
+      lock: {
+        raw: `{"device":"front_deadbolt_thread","intent":"unlock_requested","confirmation":"two_step_hold","result":"UNLOCKED","caller":"foyer_panel"}`,
+        actor: `Intentional Entry Confirmation · Foyer Panel`,
+        summary: `Front exterior deadbolt was unlocked after a deliberate two-step confirmation on the Foyer wall panel. Accidental single taps and unconfirmed voice requests are blocked.`,
+        protocol: `Matter-over-Thread Local`
+      },
+      ai: {
+        raw: `{"engine":"in_browser_tfjs_optional","suggestion":"bathroom_exhaust_med","reason":"rh_61_pct_after_shower","status":"ACCEPTED_BY_USER"}`,
+        actor: `Optional In-Browser AI · User Approved`,
+        summary: `Because Bathroom humidity reached 61% while non-visual presence cleared, the optional local assistant offered to run the exhaust fan for 15 minutes—and you approved it.`,
+        protocol: `In-Browser AI + Local LAN`
+      }
+    };
+
+    const archLayers = {
+      ui: {
+        badge: `01 · Identical Whole-Home Panels`,
+        title: `Consistent Wall Surface Across Every Room`,
+        body: `Every OrbitPad wall display runs the exact same interface structure: manual lighting and climate controls on top, wall-to-wall Room Intercom in the side rail, and room-appropriate visual or non-visual telemetry. Guests and family members never learn different apps per brand.`,
+        bullets: [
+          `Manual dimmers & climate sliders work on first tap`,
+          `Wall-to-wall Intercom relays voice directly across LAN panels`,
+          `Switchable local camera viewport (stand-in in prototype) strictly omitted from Bathrooms & Closets`
+        ]
+      },
+      arbiter: {
+        badge: `02 · Manual-First State Arbiter`,
+        title: `Deterministic Manual Control + Optional AI`,
+        body: `The state arbiter guarantees that manual wall inputs always win immediately. Optional in-browser AI runs locally inside the console to surface helpful suggestions (such as closet dampness alerts or circadian dimming) without ever locking out manual overrides.`,
+        bullets: [
+          `Zero cloud dependency for switching, dimming, or climate setpoints`,
+          `Intentional two-step confirmation gate on exterior door locks`,
+          `Closet dew-point and Bathroom humidity rules stay inspectable`
+        ]
+      },
+      adapters: {
+        badge: `03 · Multi-Brand Local Protocol Adapters`,
+        title: `Hue, Govee, ONVIF/RTSP, Matter & Zigbee 3.0`,
+        body: `Instead of forcing a household into one brand, OrbitPad normalizes Philips Hue, Govee LAN devices, cloud-free ONVIF/RTSP doorbells, Matter-over-Thread hardware, and Zigbee 3.0 microclimate sensors behind one local abstraction layer.`,
+        bullets: [
+          `Works uninterrupted even when WAN internet is disconnected`,
+          `ONVIF/RTSP doorbell video never leaves the local subnet`,
+          `Low-power Zigbee 3.0 probes monitor enclosed closets & bathrooms`
+        ]
+      },
+      ledger: {
+        badge: `04 · HearthNote Plain-English Ledger`,
+        title: `Every Event Translated Into Household Proof`,
+        body: `Every manual tap, sensor threshold, intercom announcement, and intentional lock confirmation is written to HearthNote in plain English—giving families clear answers without reading developer logs.`,
+        bullets: [
+          `Names the exact panel, sensor, or optional assistant that acted`,
+          `Filterable by Manual, Telemetry, or Intercom & Security`,
+          `Builds long-term domestic trust through transparent auditability`
+        ]
+      }
+    };
+
+    function getCurrentTimeStamp() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, `0`);
+      const mm = String(now.getMinutes()).padStart(2, `0`);
+      return `${hh}:${mm}`;
+    }
+
+    function addHearthLog(category, room, text) {
+      consoleState.hearthLogs.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        time: getCurrentTimeStamp(),
+        category: category,
+        room: room,
+        text: text
+      });
+      if (consoleState.hearthLogs.length > 18) {
+        consoleState.hearthLogs.pop();
+      }
+      renderHearthNoteFeed();
+    }
+
+    function selectRoom(roomKey) {
+      if (!consoleState.rooms[roomKey]) return;
+      consoleState.currentRoom = roomKey;
+      consoleState.lockPending = false;
+      const tabs = document.querySelectorAll(`.room-tab`);
+      tabs.forEach(function (tab) {
+        const isSelected = tab.getAttribute(`data-room`) === roomKey;
+        tab.setAttribute(`aria-selected`, isSelected ? `true` : `false`);
+      });
+      renderConsoleMainPane();
+    }
+
+    function toggleOptionalAi() {
+      consoleState.aiAssist = !consoleState.aiAssist;
+      const btn = document.getElementById(`btn-ai-optional`);
+      const badge = document.getElementById(`mode-status-badge`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, consoleState.aiAssist ? `true` : `false`);
+        btn.textContent = consoleState.aiAssist
+          ? `In-Browser AI Assist: On (Advisory Only)`
+          : `In-Browser AI Assist: Off (Manual-Only)`;
+      }
+      if (badge) {
+        badge.textContent = consoleState.aiAssist
+          ? `Manual-First + Advisory AI`
+          : `Manual-First Mode`;
+      }
+      addHearthLog(
+        `manual`,
+        consoleState.rooms[consoleState.currentRoom].title,
+        consoleState.aiAssist
+          ? `Enabled optional in-browser AI suggestions (advisory only; manual controls remain primary).`
+          : `Switched console back to strict Manual-Only mode with AI suggestions hidden.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function updateLightLevel(val) {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      const num = parseInt(val, 10);
+      room.lightLevel = num;
+      room.lightOn = num > 0;
+      const readEl = document.getElementById(`light-readout`);
+      if (readEl) readEl.textContent = `${num}%`;
+    }
+
+    function commitLightLevel(val) {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      addHearthLog(
+        `manual`,
+        room.title,
+        `Manual slider adjusted ${room.lightName} to ${val}% via ${room.lightProtocol}.`
+      );
+    }
+
+    function toggleRoomLight() {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      room.lightOn = !room.lightOn;
+      if (room.lightOn && room.lightLevel === 0) room.lightLevel = 65;
+      addHearthLog(
+        `manual`,
+        room.title,
+        `Manual switch turned ${room.lightName} ${room.lightOn ? `ON (${room.lightLevel}%)` : `OFF`} locally.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function updateClimateTarget(val) {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      room.climateTarget = parseInt(val, 10);
+      const readEl = document.getElementById(`climate-readout`);
+      if (readEl) readEl.textContent = `${room.climateTarget}°F`;
+    }
+
+    function commitClimateTarget(val) {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      addHearthLog(
+        `manual`,
+        room.title,
+        `Manual climate setpoint changed to ${val}°F (current room temp ${room.climateCurrent}°F).`
+      );
+    }
+
+    function updateClosetHumidity(val) {
+      const closet = consoleState.rooms.closet;
+      closet.humidity = parseInt(val, 10);
+      const readEl = document.getElementById(`closet-rh-readout`);
+      if (readEl) readEl.textContent = `${closet.humidity}% RH`;
+      const riskEl = document.getElementById(`closet-risk-readout`);
+      if (riskEl) {
+        riskEl.textContent = closet.humidity >= 60 ? `Elevated Watch` : closet.humidity >= 55 ? `Moderate` : `Healthy Dry`;
+      }
+    }
+
+    function commitClosetHumidity(val) {
+      const rh = parseInt(val, 10);
+      addHearthLog(
+        `telemetry`,
+        `Enclosed Closet`,
+        rh >= 60
+          ? `Closet microclimate probe reached ${rh}% RH — mold-risk watch triggered (non-visual Zigbee 3.0 sensor).`
+          : `Closet microclimate probe stabilized at ${rh}% RH (within safe cedar & linen range).`
+      );
+    }
+
+    function toggleClosetDamper() {
+      const closet = consoleState.rooms.closet;
+      closet.closetDamperOpen = !closet.closetDamperOpen;
+      addHearthLog(
+        `manual`,
+        `Enclosed Closet`,
+        closet.closetDamperOpen
+          ? `Manually opened closet air-circulation damper to lower relative humidity (${closet.humidity}% RH).`
+          : `Closed closet circulation damper after manual check.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function setBathroomFan(speed) {
+      const bath = consoleState.rooms.bathroom;
+      bath.exhaustFan = speed;
+      addHearthLog(
+        `manual`,
+        `Bathroom (Camera-Free)`,
+        `Set bathroom exhaust fan to ${speed} via local non-visual panel (humidity ${bath.humidity}% RH).`
+      );
+      renderConsoleMainPane();
+    }
+
+    function switchCameraFeed(feedKey) {
+      if (!cameraFeedMeta[feedKey]) return;
+      consoleState.activeCamFeed = feedKey;
+      addHearthLog(
+        `telemetry`,
+        consoleState.rooms[consoleState.currentRoom].title,
+        `Switched illustrated LAN camera viewport to ${cameraFeedMeta[feedKey].label}.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function requestLockAction() {
+      const entry = consoleState.rooms.entry;
+      if (!entry.doorLocked) {
+        entry.doorLocked = true;
+        consoleState.lockPending = false;
+        addHearthLog(
+          `security`,
+          `Front Entry`,
+          `Exterior deadbolt manually re-locked from console (Matter-over-Thread local command).`
+        );
+        renderConsoleMainPane();
+        return;
+      }
+      consoleState.lockPending = true;
+      renderConsoleMainPane();
+    }
+
+    function confirmIntentionalUnlock() {
+      const entry = consoleState.rooms.entry;
+      entry.doorLocked = false;
+      consoleState.lockPending = false;
+      addHearthLog(
+        `security`,
+        `Front Entry`,
+        `Intentional two-step confirmation completed — Front Exterior Deadbolt UNLOCKED locally.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function cancelIntentionalUnlock() {
+      consoleState.lockPending = false;
+      addHearthLog(
+        `security`,
+        `Front Entry`,
+        `Pending exterior deadbolt unlock canceled; front door remained securely locked.`
+      );
+      renderConsoleMainPane();
+    }
+
+    function acceptAiSuggestion() {
+      const room = consoleState.rooms[consoleState.currentRoom];
+      if (!room) return;
+      addHearthLog(
+        `manual`,
+        room.title,
+        `User accepted optional in-browser AI suggestion: "${room.aiTip}"`
+      );
+      const banner = document.getElementById(`ai-assist-status`);
+      if (banner) {
+        banner.textContent = `Applied with user approval — manual controls remain unlocked.`;
+      }
+    }
+
+    function sendIntercom(message) {
+      const selectEl = document.getElementById(`intercom-target`);
+      const target = selectEl ? selectEl.value : `All Home Panels`;
+      const banner = document.getElementById(`intercom-status-banner`);
+      if (banner) {
+        banner.textContent = `Relayed to ${target}: "${message}" (Local LAN Chime)`;
+      }
+      addHearthLog(
+        `security`,
+        target,
+        `Wall-to-wall Room Intercom relayed "${message}" to ${target} over home LAN.`
+      );
+    }
+
+    function toggleIntercomStream() {
+      consoleState.intercomLive = !consoleState.intercomLive;
+      const selectEl = document.getElementById(`intercom-target`);
+      const target = selectEl ? selectEl.value : `All Home Panels`;
+      const btn = document.getElementById(`btn-live-ptt`);
+      const banner = document.getElementById(`intercom-status-banner`);
+      if (btn) {
+        btn.textContent = consoleState.intercomLive ? `End Two-Way Intercom` : `Start Two-Way Intercom`;
+      }
+      if (banner) {
+        banner.textContent = consoleState.intercomLive
+          ? `Live LAN Audio Active with ${target} (Wall-to-Wall Full Duplex).`
+          : `Standby: Ready for instant wall-to-wall voice relay over local LAN.`;
+      }
+      addHearthLog(
+        `security`,
+        target,
+        consoleState.intercomLive
+          ? `Opened wall-to-wall Room Intercom audio link with ${target}.`
+          : `Ended wall-to-wall Room Intercom session with ${target}.`
+      );
+    }
+
+    function filterHearthNote(filterKey) {
+      consoleState.logFilter = filterKey;
+      const btns = document.querySelectorAll(`[data-log-filter]`);
+      btns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-log-filter`) === filterKey ? `true` : `false`);
+      });
+      renderHearthNoteFeed();
+    }
+
+    function renderHearthNoteFeed() {
+      const listEl = document.getElementById(`hearthnote-feed`);
+      const countEl = document.getElementById(`hearthnote-count`);
+      if (!listEl) return;
+
+      const filtered = consoleState.hearthLogs.filter(function (item) {
+        if (consoleState.logFilter === `all`) return true;
+        return item.category === consoleState.logFilter;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} Event${filtered.length === 1 ? `` : `s`}`;
+      }
+
+      listEl.innerHTML = filtered
+        .map(function (item) {
+          const modClass = item.category === `telemetry`
+            ? `hearthnote-item--alert`
+            : item.category === `security`
+              ? `hearthnote-item--intercom`
+              : ``;
+          return `
+            <li class="hearthnote-item ${modClass}">
+              <div class="hearthnote-meta">
+                <span>${item.room}</span>
+                <span>${item.time} · ${item.category.toUpperCase()}</span>
+              </div>
+              <p class="hearthnote-text">${item.text}</p>
+            </li>
+          `;
+        })
+        .join(``);
+    }
+
+    function renderCameraViewportSvg(feedKey) {
+      const meta = cameraFeedMeta[feedKey] || cameraFeedMeta.front;
+      return `
+        <div class="viewport-box">
+          <div class="control-panel-head">
+            <span class="control-title">Switchable Local Camera Viewport</span>
+            <div class="switch-row">
+              <button type="button" class="pill-switch" aria-pressed="${feedKey === `front`}" onclick="switchCameraFeed('front')">Porch Doorbell</button>
+              <button type="button" class="pill-switch" aria-pressed="${feedKey === `living`}" onclick="switchCameraFeed('living')">Living Room</button>
+              <button type="button" class="pill-switch" aria-pressed="${feedKey === `kitchen`}" onclick="switchCameraFeed('kitchen')">Kitchen</button>
+            </div>
+          </div>
+          <div class="viewport-frame">
+            <div class="hearthnote-meta" style="color: var(--on-dark-muted);">
+              <span>${meta.label}</span>
+              <span>${meta.detail}</span>
+            </div>
+            <svg class="viewport-svg" viewBox="0 0 520 165" role="img" aria-label="Illustrated stand-in camera viewport for ${meta.sceneLabel}">
+              <rect x="0" y="0" width="520" height="165" fill="var(--surface-dark)"/>
+              <rect x="18" y="16" width="484" height="133" rx="4" fill="var(--surface-dark-elevated)" stroke="var(--outline-dark)" stroke-width="1.5"/>
+              <!-- Architectural room perspective wireframe -->
+              <polygon points="18,149 120,104 400,104 502,149" fill="var(--surface-dark)" stroke="var(--outline-dark)" stroke-width="1"/>
+              <rect x="120" y="28" width="280" height="76" fill="none" stroke="var(--outline-dark)" stroke-width="1.2"/>
+              <line x1="18" y1="16" x2="120" y2="28" stroke="var(--outline-dark)" stroke-width="1"/>
+              <line x1="502" y1="16" x2="400" y2="28" stroke="var(--outline-dark)" stroke-width="1"/>
+              <!-- Architectural focal feature -->
+              <rect x="218" y="42" width="84" height="62" rx="2" fill="var(--secondary)" stroke="var(--primary-container)" stroke-width="1.2"/>
+              <circle cx="290" cy="74" r="3" fill="var(--primary-container)"/>
+              <text x="260" y="130" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-dark)">${meta.sceneLabel} · ILLUSTRATED STAND-IN</text>
+              <text x="32" y="34" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-dark-muted)">RTSP/ONVIF LAN FEED</text>
+            </svg>
+          </div>
+          <p class="viewport-note">
+            <strong>Production Feed Note:</strong> This illustrated architectural viewport is a stand-in for a live, room-switchable local LAN camera feed (ONVIF/RTSP) in production—streamed directly inside the home network with zero cloud relay.
+          </p>
+        </div>
+      `;
+    }
+
+    function renderConsoleMainPane() {
+      const container = document.getElementById(`console-main-pane`);
+      if (!container) return;
+
+      const key = consoleState.currentRoom;
+      const room = consoleState.rooms[key];
+      if (!room) return;
+
+      let specialSectionHtml = ``;
+      if (key === `bathroom`) {
+        specialSectionHtml = `
+          <div class="viewport-box">
+            <div class="control-panel-head">
+              <span class="control-title">Camera-Free Non-Visual Bathroom Telemetry</span>
+              <span class="status-chip status-chip--privacy">Zero Optical Sensors</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-metric">
+                <span class="mono-label">Relative Humidity (Zigbee 3.0)</span>
+                <div class="metric-val">${room.humidity}% RH</div>
+              </div>
+              <div class="telemetry-metric">
+                <span class="mono-label">Floor Moisture / Leak Probe</span>
+                <div class="metric-val">${room.leakStatus}</div>
+              </div>
+              <div class="telemetry-metric">
+                <span class="mono-label">Air Quality / VOC</span>
+                <div class="metric-val">${room.vocStatus}</div>
+              </div>
+              <div class="telemetry-metric">
+                <span class="mono-label">Exhaust Fan Control</span>
+                <div class="switch-row" style="margin-top: var(--space-xs);">
+                  <button type="button" class="pill-switch" aria-pressed="${room.exhaustFan === `Off`}" onclick="setBathroomFan('Off')">Off</button>
+                  <button type="button" class="pill-switch" aria-pressed="${room.exhaustFan === `Medium`}" onclick="setBathroomFan('Medium')">Med</button>
+                  <button type="button" class="pill-switch" aria-pressed="${room.exhaustFan === `Boost`}" onclick="setBathroomFan('Boost')">Boost</button>
+                </div>
+              </div>
+            </div>
+            <p class="viewport-note">
+              <strong>Camera-Free Privacy Guarantee:</strong> Bathrooms strictly exclude camera hardware and video tiles at both the OS and UI layers, relying exclusively on non-visual environmental telemetry.
+            </p>
+          </div>
+        `;
+      } else if (key === `closet`) {
+        const riskLabel = room.humidity >= 60 ? `Elevated Watch` : room.humidity >= 55 ? `Moderate` : `Healthy Dry`;
+        specialSectionHtml = `
+          <div class="viewport-box">
+            <div class="control-panel-head">
+              <span class="control-title">Enclosed-Closet Microclimate Sensing</span>
+              <span class="status-chip status-chip--warn">Camera-Free Storage Zone</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="telemetry-metric">
+                <span class="mono-label">Closet Humidity</span>
+                <div class="metric-val" id="closet-rh-readout">${room.humidity}% RH</div>
+              </div>
+              <div class="telemetry-metric">
+                <span class="mono-label">Mold-Risk Index</span>
+                <div class="metric-val" id="closet-risk-readout">${riskLabel}</div>
+              </div>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="closet-rh-slider">Simulate Enclosed-Closet Humidity</label>
+                <span class="mono-label">Threshold Alert ≥ 60% RH</span>
+              </div>
+              <input id="closet-rh-slider" type="range" min="35" max="75" value="${room.humidity}" oninput="updateClosetHumidity(this.value)" onchange="commitClosetHumidity(this.value)">
+            </div>
+            <div class="switch-row">
+              <button type="button" class="pill-switch" aria-pressed="${room.closetDamperOpen}" onclick="toggleClosetDamper()">
+                ${room.closetDamperOpen ? `Passive Circulation Damper: Open` : `Passive Circulation Damper: Closed`}
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (key === `entry`) {
+        specialSectionHtml = `
+          <div class="lock-confirm-box">
+            <div class="control-panel-head">
+              <div>
+                <span class="control-title">Intentional Exterior Door Lock Access</span>
+                <p class="prose">Front Entry Deadbolt · Matter-over-Thread Local</p>
+              </div>
+              <span class="status-chip ${room.doorLocked ? `status-chip--local` : `status-chip--warn`}">
+                ${room.doorLocked ? `Deadbolt Locked` : `Deadbolt Unlocked`}
+              </span>
+            </div>
+            ${consoleState.lockPending
+              ? `
+                <div class="intercom-banner">
+                  <strong>Confirm Intentional Unlock:</strong> Are you intentionally unlocking the exterior Front Entry deadbolt?
+                </div>
+                <div class="switch-row">
+                  <button type="button" class="btn btn-danger btn-sm" onclick="confirmIntentionalUnlock()">Confirm Intentional Unlock</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="cancelIntentionalUnlock()">Cancel — Keep Locked</button>
+                </div>
+              `
+              : `
+                <div class="switch-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="requestLockAction()">
+                    ${room.doorLocked ? `Request Exterior Unlock (2-Step)` : `Re-Lock Exterior Deadbolt`}
+                  </button>
+                </div>
+              `
+            }
+          </div>
+          ${renderCameraViewportSvg(consoleState.activeCamFeed)}
+        `;
+      } else if (room.hasCamera) {
+        specialSectionHtml = renderCameraViewportSvg(consoleState.activeCamFeed);
+      } else {
+        specialSectionHtml = `
+          <div class="viewport-box">
+            <div class="control-panel-head">
+              <span class="control-title">Quiet Zone · Non-Visual Occupancy &amp; Comfort</span>
+              <span class="status-chip status-chip--privacy">No Active Camera in Zone</span>
+            </div>
+            <p class="viewport-note">
+              This room defaults to non-visual climate and lighting telemetry. You can still switch to the Porch Doorbell or Common Area LAN feed from the <strong>All Home</strong>, <strong>Living Room</strong>, <strong>Kitchen</strong>, or <strong>Front Entry</strong> panels.
+            </p>
+          </div>
+        `;
+      }
+
+      const aiHtml = consoleState.aiAssist
+        ? `
+          <div class="ai-assist-bar">
+            <div>
+              <span class="mono-label">Optional In-Browser AI Suggestion</span>
+              <p class="hearthnote-text" id="ai-assist-status">${room.aiTip}</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="acceptAiSuggestion()">Apply Suggestion</button>
+          </div>
+        `
+        : ``;
+
+      container.innerHTML = `
+        <div class="room-header-strip">
+          <div>
+            <h3>${room.title}</h3>
+            <p class="prose">${room.subtitle}</p>
+          </div>
+          <div class="room-meta-pills">
+            <span class="status-chip status-chip--local">${room.climateCurrent}°F</span>
+            <span class="status-chip status-chip--privacy">${room.humidity}% RH</span>
+          </div>
+        </div>
+
+        <div class="control-cards-grid">
+          <div class="control-panel">
+            <div class="control-panel-head">
+              <span class="control-title">${room.lightName}</span>
+              <span class="protocol-tag">${room.lightProtocol}</span>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="room-light-slider">Manual Brightness</label>
+                <span id="light-readout" class="mono-label">${room.lightLevel}%</span>
+              </div>
+              <input id="room-light-slider" type="range" min="0" max="100" value="${room.lightLevel}" oninput="updateLightLevel(this.value)" onchange="commitLightLevel(this.value)">
+            </div>
+            <div class="switch-row">
+              <button type="button" class="pill-switch" aria-pressed="${room.lightOn}" onclick="toggleRoomLight()">
+                ${room.lightOn ? `Manual Power: ON` : `Manual Power: OFF`}
+              </button>
+            </div>
+          </div>
+
+          <div class="control-panel">
+            <div class="control-panel-head">
+              <span class="control-title">Local Zone Thermostat</span>
+              <span class="protocol-tag">Manual Setpoint</span>
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="room-climate-slider">Target Temperature</label>
+                <span id="climate-readout" class="mono-label">${room.climateTarget}°F</span>
+              </div>
+              <input id="room-climate-slider" type="range" min="62" max="78" value="${room.climateTarget}" oninput="updateClimateTarget(this.value)" onchange="commitClimateTarget(this.value)">
+            </div>
+            <p class="prose">Current sensor reading: <strong>${room.climateCurrent}°F</strong> · <strong>${room.humidity}% RH</strong></p>
+          </div>
+        </div>
+
+        ${aiHtml}
+        ${specialSectionHtml}
+      `;
+    }
+
+    function selectHearthScenario(scenarioKey) {
+      const data = hearthScenarios[scenarioKey];
+      if (!data) return;
+      const btns = document.querySelectorAll(`[data-scenario]`);
+      btns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-scenario`) === scenarioKey ? `true` : `false`);
+      });
+      const out = document.getElementById(`hearth-scenario-output`);
+      if (!out) return;
+      out.innerHTML = `
+        <div>
+          <span class="mono-label">Raw Local Protocol Payload (Hidden From Residents)</span>
+          <div class="raw-payload">${data.raw}</div>
+        </div>
+        <div class="plain-translation">
+          <div class="hearthnote-meta">
+            <span>${data.actor}</span>
+            <span>${data.protocol}</span>
+          </div>
+          <p class="hearthnote-text"><strong>HearthNote Entry:</strong> ${data.summary}</p>
+        </div>
+      `;
+    }
+
+    function selectArchLayer(layerKey) {
+      const layer = archLayers[layerKey];
+      if (!layer) return;
+      const btns = document.querySelectorAll(`[data-arch]`);
+      btns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-arch`) === layerKey ? `true` : `false`);
+      });
+
+      const nodeIds = [`ui`, `arbiter`, `adapters`, `ledger`];
+      nodeIds.forEach(function (id) {
+        const box = document.getElementById(`arch-box-${id}`);
+        if (!box) return;
+        if (id === layerKey) {
+          box.setAttribute(`fill`, `var(--secondary)`);
+          box.setAttribute(`stroke-width`, `2.5`);
+        } else {
+          box.setAttribute(`fill`, `var(--surface-container-low)`);
+          box.setAttribute(`stroke-width`, `1.5`);
+        }
+        const group = document.getElementById(`arch-node-${id}`);
+        if (group) {
+          const texts = group.querySelectorAll(`text`);
+          texts.forEach(function (t, idx) {
+            if (id === layerKey) {
+              t.setAttribute(`fill`, idx === 0 ? `var(--primary-container)` : `var(--on-primary)`);
+            } else {
+              t.setAttribute(`fill`, idx === 0 ? `var(--secondary)` : idx <= 2 ? `var(--on-surface)` : `var(--on-surface-variant)`);
+            }
+          });
+        }
+      });
+
+      const detail = document.getElementById(`arch-detail-card`);
+      if (!detail) return;
+      const bulletList = layer.bullets
+        .map(function (b) { return `<li>${b}</li>`; })
+        .join(``);
+      detail.innerHTML = `
+        <span class="index-num">${layer.badge}</span>
+        <h3>${layer.title}</h3>
+        <p class="prose">${layer.body}</p>
+        <ul style="margin: 0; padding-left: 1.25rem; color: var(--on-surface-variant); font-size: 0.875rem;">
+          ${bulletList}
+        </ul>
+      `;
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderConsoleMainPane();
+      renderHearthNoteFeed();
+      selectHearthScenario(`manual`);
+      selectArchLayer(`ui`);
+    });
+  </script>
+</body>
+</html>

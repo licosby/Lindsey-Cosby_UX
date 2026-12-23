@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Texas K–12 Resource Allocation &amp; Equity Audit (2019–2024)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Palette adapted from Image 11.jpg: airy off-white, light cream, burgundy, dusty rose, sage, deep charcoal */
+      --background: #fcfaf7;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5efe9;
+      --surface-container-high: #ebe1d8;
+
+      --on-surface: #221f22;
+      --on-surface-variant: #575054;
+
+      --outline: #6b2135;
+      --outline-variant: #e3d8cf;
+
+      --primary: #6b2135;
+      --on-primary: #fcfaf7;
+      --primary-container: #f3e2e6;
+      --on-primary-container: #521627;
+
+      --secondary: #8c4455;
+      --secondary-soft: #c98d9b;
+      --secondary-tint: #f8ecef;
+
+      --tertiary: #3f5e4d;
+      --sage-soft: #7b9987;
+      --sage-tint: #eaf0ec;
+
+      --error: #9e2a2b;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #6b2135;
+      --data-2: #b86b7d;
+      --data-3: #5b7c69;
+      --data-context: #d6cbc2;
+
+      /* Typography */
+      --font-headline: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 0.375rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --subtle-shadow: 0 1px 3px rgba(34, 31, 34, 0.04);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.07em;
+
+      /* 3. Shared tokens */
+      --positive: #3f5e4d;
+      --warning: #8a5a19;
+      --focus: #6b2135;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.5rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: static;
+      display: inline-block;
+      margin: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      width: auto;
+      height: auto;
+    }
+
+    /* Top Navigation Bar */
+    .site-header {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .brand-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: var(--space-sm);
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-links a:hover {
+      background-color: var(--surface-container);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .hero-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 58ch;
+    }
+    .hero-prose {
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+
+    /* Portfolio / Hiring Context Strip */
+    .context-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .context-item-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .context-item-val {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Audit Snapshot Card */
+    .snapshot-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--subtle-shadow);
+    }
+    .snapshot-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .snapshot-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .snapshot-list {
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .snapshot-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .snapshot-list strong {
+      color: var(--primary);
+    }
+
+    /* Headline KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      box-shadow: var(--subtle-shadow);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--primary);
+    }
+    .kpi-value.is-sage { color: var(--tertiary); }
+    .kpi-value.is-rose { color: var(--secondary); }
+    .kpi-note {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Section Headers (Briefing Dossier Bar adapted to Palette) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+    }
+    .section-scope {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Overview Split */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+    .prose-stack p {
+      margin: 0;
+    }
+    .formula-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .formula-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+    .formula-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 0;
+    }
+    .formula-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .formula-row {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .formula-name {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .formula-code {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      color: var(--primary);
+      word-break: break-word;
+    }
+
+    /* Methods Interactive Pipeline */
+    .pipeline-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .pipeline-tab {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-body);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pipeline-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary-soft);
+    }
+    .pipeline-tab[aria-selected="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 3px 0 0 var(--primary);
+    }
+    .pipeline-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .pipeline-step-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .pipeline-step-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .pipeline-detail {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      box-shadow: var(--subtle-shadow);
+    }
+    .detail-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .code-block {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      overflow-x: auto;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Figures & Interactive Charts */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--subtle-shadow);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .figure-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1.22;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .figure-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .chart-wrap {
+      min-height: 310px;
+      width: 100%;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .swatch-regular { background-color: var(--data-1); }
+    .swatch-charter { background-color: var(--data-2); }
+    .swatch-sage { background-color: var(--data-3); }
+
+    .figure-aside {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .aside-stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .aside-stat-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .aside-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .aside-stat-val.is-rose { color: var(--secondary); }
+    .aside-stat-val.is-sage { color: var(--tertiary); }
+    .aside-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .aside-text {
+      font-size: 0.9375rem;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .figure-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Summary Table */
+    .table-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--subtle-shadow);
+      overflow-x: auto;
+    }
+    .table-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0 0 var(--space-md) 0;
+    }
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.audit-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      text-align: left;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.audit-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    table.audit-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .td-metric { font-weight: 600; color: var(--on-surface); }
+    .td-reg { font-family: var(--font-label); font-weight: 600; color: var(--primary); }
+    .td-char { font-family: var(--font-label); font-weight: 500; color: var(--secondary); }
+
+    /* Ethical Reflection */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .ethics-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      box-shadow: var(--subtle-shadow);
+    }
+    .ethics-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .ethics-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.22;
+      margin: 0;
+    }
+    .ethics-subblock {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .ethics-subblock h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .ethics-subblock p, .ethics-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .takeaway-banner {
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-soft);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .takeaway-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+    }
+    .takeaway-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .takeaway-banner p {
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+
+    /* Domain Applications */
+    .domain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .domain-tab {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .domain-tab:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .domain-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .domain-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      box-shadow: var(--subtle-shadow);
+    }
+    .signal-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .signal-item {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .signal-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .signal-col {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      padding: var(--space-xl) var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .footer-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Interactive SVG helpers */
+    .svg-gridline {
+      stroke: var(--data-context);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .svg-baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1.25;
+    }
+    .svg-axis-text {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-value-text {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+    .svg-bar-reg { fill: var(--data-1); transition: opacity var(--dur-short) var(--ease-out); }
+    .svg-bar-char { fill: var(--data-2); transition: opacity var(--dur-short) var(--ease-out); }
+    .svg-bar-dim { opacity: 0.22; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .overview-grid,
+      .pipeline-detail,
+      .figure-body,
+      .domain-panel {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .header-inner {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .brand-meta {
+        display: block;
+        margin-left: 0;
+        margin-top: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <a class="brand-title" href="#overview">Texas K–12 Equity Audit</a>
+        <span class="brand-meta">2019–2024 Pre-Voucher Baseline</span>
+      </div>
+      <nav class="nav-links" aria-label="Case study navigation">
+        <a href="Index.html" style="font-weight: 700;">← Back to Portfolio</a>
+        <a href="#overview">Overview</a>
+        <a href="#methods">Methods</a>
+        <a href="#findings">Findings</a>
+        <a href="#ethics">Ethics</a>
+        <a href="#applications">Applications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-grid">
+
+    <!-- HERO -->
+    <section aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-heading" class="hero-title">Texas K–12 Resource Allocation and <em>Equity</em> Audit</h1>
+          <p class="hero-deck">Comparing per-pupil spending and math proficiency across 1,020 regular local school districts and 180 charter agencies before Texas’s statewide voucher rollout.</p>
+          <p class="hero-prose">If policymakers relied on 2019–2024 trends to justify expanding school-choice funding and statewide vouchers, the public deserves a clear accounting of what those numbers actually show. By normalizing federal district budgets on a per-pupil basis and pairing them with math proficiency outcomes, this audit tests whether existing school-choice models delivered equal resources or stronger academic results.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#findings">Explore Key Findings</a>
+            <a class="btn btn-secondary" href="#ethics">Read Ethical Reflection</a>
+          </div>
+          <div class="context-strip" aria-label="Case study focus">
+            <div>
+              <span class="context-item-label">Focus Areas</span>
+              <span class="context-item-val">UI/UX · XAI · HCI · HCAI</span>
+            </div>
+            <div>
+              <span class="context-item-label">Pipeline</span>
+              <span class="context-item-val">Python · Pandas · Equity Audit</span>
+            </div>
+            <div>
+              <span class="context-item-label">Primary Source</span>
+              <span class="context-item-val">Urban Institute Education Data Portal</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="snapshot-card" aria-labelledby="snapshot-heading">
+          <p class="snapshot-kicker">Audit Snapshot</p>
+          <h2 id="snapshot-heading" class="snapshot-title">Why 2019–2024 Matters</h2>
+          <p class="aside-text">This dataset captures Texas public education immediately prior to the statewide voucher program. It serves as an empirical baseline comparing Texas’s two primary public providers:</p>
+          <ul class="snapshot-list">
+            <li><strong>Regular Local School Districts:</strong> 1,020 agencies in finance records (1,017 with reported math proficiency).</li>
+            <li><strong>Charter Agencies:</strong> 180 agencies in finance records (173 with reported math proficiency).</li>
+            <li><strong>Core Source:</strong> Urban Institute Education Data Portal combining federal finance, enrollment, poverty, and proficiency files.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HEADLINE KPIS -->
+    <section aria-label="Headline audit metrics">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">01 · Total Spending Gap</span>
+          <span class="kpi-value">$4,315</span>
+          <span class="kpi-note">More per student at regular districts ($14,115 vs. $9,800 median)</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">02 · Instruction Gap</span>
+          <span class="kpi-value is-sage">+$1,686</span>
+          <span class="kpi-note">32% higher median classroom spending ($7,018 vs. $5,332)</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">03 · Math Proficiency Lead</span>
+          <span class="kpi-value">+17 pts</span>
+          <span class="kpi-note">Regular median 38.0% vs. 21.0% for charter agencies</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">04 · Spending vs. Scores</span>
+          <span class="kpi-value is-rose">r = −0.09</span>
+          <span class="kpi-note">Flat-to-negative within-group trend (−0.28 for charters)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="section-block" aria-labelledby="overview-heading">
+      <div class="section-bar">
+        <span class="section-kicker">Overview</span>
+        <span class="section-scope">Problem Framing &amp; Normalization</span>
+      </div>
+      <h2 id="overview-heading" class="section-heading">Raw district budgets mislead; fair comparisons require per-pupil normalization.</h2>
+      <div class="overview-grid">
+        <div class="prose-stack">
+          <p>Comparing total dollar expenditures directly across Texas school systems distorts the picture from the start. Large urban school districts naturally spend far more total dollars than small rural communities simply because they serve tens of thousands more students.</p>
+          <p>To evaluate whether public funding and academic opportunities are distributed equitably across communities of vastly different sizes, every spending category must be divided by student enrollment. Pairing normalized per-pupil budgets with math proficiency distributions isolates how resources and outcomes differ between traditional local districts and charter agencies.</p>
+          <p>Because school finance distributions contain extreme high-spending outliers—such as small districts with unique capital outlays—relying on arithmetic averages can skew typical conditions. This audit uses <strong>medians</strong> and <strong>interquartile ranges (IQR)</strong> throughout so typical district realities stay front and center.</p>
+        </div>
+
+        <aside class="formula-panel" aria-labelledby="norm-heading">
+          <span class="formula-kicker">Normalization Model</span>
+          <h3 id="norm-heading" class="formula-title">Engineered Per-Pupil Ratios</h3>
+          <p class="aside-text">Each expenditure stream is normalized against district enrollment before comparing provider types:</p>
+          <div class="formula-list">
+            <div class="formula-row">
+              <span class="formula-name">Instructional / Pupil</span>
+              <code class="formula-code">exp_current_instruction_total ÷ enrollment</code>
+            </div>
+            <div class="formula-row">
+              <span class="formula-name">Support Services / Pupil</span>
+              <code class="formula-code">exp_current_supp_serve_total ÷ enrollment</code>
+            </div>
+            <div class="formula-row">
+              <span class="formula-name">Total Spending / Pupil</span>
+              <code class="formula-code">exp_total ÷ enrollment</code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- METHODS -->
+    <section id="methods" class="section-block" aria-labelledby="methods-heading">
+      <div class="section-bar">
+        <span class="section-kicker">Methods</span>
+        <span class="section-scope">Data Cleaning, Feature Engineering &amp; Visual Design</span>
+      </div>
+      <h2 id="methods-heading" class="section-heading">Three-stage Python pipeline: cleaning suppressed federal codes into robust distributions.</h2>
+      <p class="section-lead">Select any stage below to inspect the exact data-preparation decision and Python/Pandas logic used to prepare the 2019–2024 Texas district records.</p>
+
+      <div class="pipeline-tabs" role="tablist" aria-label="Data pipeline stages">
+        <button type="button" class="pipeline-tab" role="tab" id="tab-stage-1" aria-selected="true" onclick="selectPipelineStage(1)">
+          <span class="pipeline-step-num">Step 01</span>
+          <span class="pipeline-step-title">Clean &amp; Handle Suppression</span>
+          <span class="pipeline-step-desc">Convert federal codes (−1, −2, −3) to true NaN values.</span>
+        </button>
+        <button type="button" class="pipeline-tab" role="tab" id="tab-stage-2" aria-selected="false" onclick="selectPipelineStage(2)">
+          <span class="pipeline-step-num">Step 02</span>
+          <span class="pipeline-step-title">Normalize &amp; Engineer Ratios</span>
+          <span class="pipeline-step-desc">Compute per-pupil spending &amp; special-population shares.</span>
+        </button>
+        <button type="button" class="pipeline-tab" role="tab" id="tab-stage-3" aria-selected="false" onclick="selectPipelineStage(3)">
+          <span class="pipeline-step-num">Step 03</span>
+          <span class="pipeline-step-title">Compare Medians &amp; Trends</span>
+          <span class="pipeline-step-desc">Filter providers and evaluate IQR &amp; correlation slopes.</span>
+        </button>
+      </div>
+
+      <div id="pipeline-detail-panel" class="pipeline-detail" role="tabpanel" aria-labelledby="tab-stage-1">
+        <div>
+          <span id="stage-tag" class="detail-tag">Data Integrity</span>
+          <h3 id="stage-title" class="detail-title">Preventing federal privacy codes from skewing numeric metrics</h3>
+          <p id="stage-body" class="aside-text">Federal education datasets encode missing, not-applicable, and privacy-suppressed values as negative integers (−1, −2, and −3). Leaving those codes intact would artificially drag down district averages or corrupt per-pupil divisions. In Pandas, irrelevant columns were dropped, field names standardized, numeric columns cast properly, and all suppression codes replaced with true null values (NaN).</p>
+        </div>
+        <pre id="stage-code" class="code-block"># Replace federal suppression codes with true NaN
+df = df.replace([-1, -2, -3], np.nan)
+
+# Cast financial &amp; outcome columns to numeric
+numeric_cols = [
+  'exp_current_instruction_total',
+  'exp_current_supp_serve_total',
+  'math_test_pct_prof_midpt',
+  'enrollment'
+]
+df[numeric_cols] = df[numeric_cols].apply(pd.to_numeric, errors='coerce')</pre>
+      </div>
+    </section>
+
+    <!-- KEY FINDINGS -->
+    <section id="findings" class="section-block" aria-labelledby="findings-heading">
+      <div class="section-bar">
+        <span class="section-kicker">Key Findings</span>
+        <span class="section-scope">Per-Pupil Spending, Math Distributions &amp; Outcomes</span>
+      </div>
+      <h2 id="findings-heading" class="section-heading">Regular local districts outspend charters by $4,315 per pupil and lead by 17 points in math.</h2>
+      <p class="section-lead">Three targeted visualizations examine resource allocation, academic outcomes, and the relationship between classroom investment and achievement across Texas’s two primary public education providers.</p>
+
+      <!-- FIGURE 01 -->
+      <article class="figure-card" aria-labelledby="fig1-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Figure 01 · Resource Allocation</span>
+            <h3 id="fig1-title" class="figure-title">Median Per-Pupil Spending by Category: Regular Districts vs. Charter Agencies</h3>
+            <p class="figure-subtitle">Texas 2019–2024 baseline · Regular Local Districts (n = 1,020) vs. Charter Agencies (n = 180)</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter spending category">
+            <button type="button" class="filter-btn" id="fig1-btn-all" aria-pressed="true" onclick="selectSpendingCategory('all')">All Categories</button>
+            <button type="button" class="filter-btn" id="fig1-btn-inst" aria-pressed="false" onclick="selectSpendingCategory('instruction')">Instruction</button>
+            <button type="button" class="filter-btn" id="fig1-btn-supp" aria-pressed="false" onclick="selectSpendingCategory('support')">Support</button>
+            <button type="button" class="filter-btn" id="fig1-btn-tot" aria-pressed="false" onclick="selectSpendingCategory('total')">Total</button>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch swatch-regular"></span> Regular Local School Districts (n = 1,020)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-charter"></span> Charter Agencies (n = 180)</span>
+        </div>
+
+        <div class="figure-body">
+          <div class="chart-wrap">
+            <svg class="chart-svg" viewBox="0 0 600 290" role="img" aria-label="Grouped bar chart comparing median per-pupil spending between regular districts and charter agencies across classroom instruction, support services, and total expenditures.">
+              <!-- Y-axis gridlines: $0 at y=240, $16,000 at y=30 (scale: 210px = $16,000 -> 13.125px per $1,000) -->
+              <line class="svg-baseline" x1="64" y1="240" x2="575" y2="240"></line>
+              <text class="svg-axis-text" x="56" y="244" text-anchor="end">$0</text>
+
+              <line class="svg-gridline" x1="64" y1="187.5" x2="575" y2="187.5"></line>
+              <text class="svg-axis-text" x="56" y="191.5" text-anchor="end">$4,000</text>
+
+              <line class="svg-gridline" x1="64" y1="135" x2="575" y2="135"></line>
+              <text class="svg-axis-text" x="56" y="139" text-anchor="end">$8,000</text>
+
+              <line class="svg-gridline" x1="64" y1="82.5" x2="575" y2="82.5"></line>
+              <text class="svg-axis-text" x="56" y="86.5" text-anchor="end">$12,000</text>
+
+              <line class="svg-gridline" x1="64" y1="30" x2="575" y2="30"></line>
+              <text class="svg-axis-text" x="56" y="34" text-anchor="end">$16,000</text>
+
+              <!-- Classroom Instruction: $7,018 (y=147.9, h=92.1) vs $5,332 (y=170.0, h=70.0) -->
+              <g id="fig1-grp-instruction" style="cursor:pointer;" onclick="selectSpendingCategory('instruction')">
+                <rect class="svg-bar-reg" x="105" y="147.9" width="46" height="92.1" rx="3"></rect>
+                <text class="svg-value-text" x="128" y="140" text-anchor="middle">$7,018</text>
+                <rect class="svg-bar-char" x="157" y="170.0" width="46" height="70.0" rx="3"></rect>
+                <text class="svg-value-text" x="180" y="162" text-anchor="middle">$5,332</text>
+                <text class="svg-axis-text" x="154" y="262" text-anchor="middle">Classroom Instruction</text>
+              </g>
+
+              <!-- Support Services: $4,248 (y=184.2, h=55.8) vs $3,790 (y=190.3, h=49.7) -->
+              <g id="fig1-grp-support" style="cursor:pointer;" onclick="selectSpendingCategory('support')">
+                <rect class="svg-bar-reg" x="268" y="184.2" width="46" height="55.8" rx="3"></rect>
+                <text class="svg-value-text" x="291" y="176" text-anchor="middle">$4,248</text>
+                <rect class="svg-bar-char" x="320" y="190.3" width="46" height="49.7" rx="3"></rect>
+                <text class="svg-value-text" x="343" y="182" text-anchor="middle">$3,790</text>
+                <text class="svg-axis-text" x="317" y="262" text-anchor="middle">Support Services</text>
+              </g>
+
+              <!-- Total Expenditures: $14,115 (y=54.7, h=185.3) vs $9,800 (y=111.4, h=128.6) -->
+              <g id="fig1-grp-total" style="cursor:pointer;" onclick="selectSpendingCategory('total')">
+                <rect class="svg-bar-reg" x="431" y="54.7" width="46" height="185.3" rx="3"></rect>
+                <text class="svg-value-text" x="454" y="46" text-anchor="middle">$14,115</text>
+                <rect class="svg-bar-char" x="483" y="111.4" width="46" height="128.6" rx="3"></rect>
+                <text class="svg-value-text" x="506" y="103" text-anchor="middle">$9,800</text>
+                <text class="svg-axis-text" x="480" y="262" text-anchor="middle">Total Expenditures</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="figure-aside" aria-live="polite">
+            <div class="aside-stat-row">
+              <div>
+                <span class="aside-stat-label">Regular Median</span>
+                <span id="fig1-reg-val" class="aside-stat-val">$14,115</span>
+              </div>
+              <div>
+                <span class="aside-stat-label">Charter Median</span>
+                <span id="fig1-char-val" class="aside-stat-val is-rose">$9,800</span>
+              </div>
+              <div>
+                <span class="aside-stat-label">District Advantage</span>
+                <span id="fig1-diff-val" class="aside-stat-val is-sage">+$4,315</span>
+              </div>
+            </div>
+            <h4 id="fig1-aside-title" class="aside-heading">Funding does not simply “follow the student” equally</h4>
+            <p id="fig1-aside-text" class="aside-text">Even after adjusting for enrollment size, regular local school districts spend substantially more per student in every measured category—+$1,686 more on classroom instruction (+32%), +$458 more on support services, and +$4,315 more overall. Click any category bar to inspect its breakdown.</p>
+          </div>
+        </div>
+        <p class="figure-source">Source: Urban Institute Education Data Portal (Texas K–12 Finance &amp; Enrollment, 2019–2024). Medians used to limit outlier distortion.</p>
+      </article>
+
+      <!-- FIGURE 02 -->
+      <article class="figure-card" aria-labelledby="fig2-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Figure 02 · Academic Outcomes</span>
+            <h3 id="fig2-title" class="figure-title">Distribution of District Math Proficiency Rates (%)</h3>
+            <p class="figure-subtitle">Full distribution shape, medians, and interquartile ranges · Regular Districts (n = 1,017) vs. Charter Agencies (n = 173)</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Focus math distribution group">
+            <button type="button" class="filter-btn" id="fig2-btn-both" aria-pressed="true" onclick="selectMathView('both')">Compare Both</button>
+            <button type="button" class="filter-btn" id="fig2-btn-reg" aria-pressed="false" onclick="selectMathView('regular')">Regular IQR (28–48%)</button>
+            <button type="button" class="filter-btn" id="fig2-btn-char" aria-pressed="false" onclick="selectMathView('charter')">Charter IQR (12–32%)</button>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch swatch-regular"></span> Regular Districts · Median 38.0%</span>
+          <span class="legend-item"><span class="legend-swatch swatch-charter"></span> Charter Agencies · Median 21.0%</span>
+          <span class="legend-item"><span class="legend-swatch swatch-sage"></span> 50% Benchmark &amp; 17-Point Advantage</span>
+        </div>
+
+        <div class="figure-body">
+          <div class="chart-wrap">
+            <svg class="chart-svg" viewBox="0 0 600 290" role="img" aria-label="Interquartile range and median comparison of district math proficiency rates showing regular districts at 38.0% median (IQR 28% to 48%) versus charter agencies at 21.0% median (IQR 12% to 32%).">
+              <!-- Y-axis: 0% at y=240, 100% at y=30 (2.1px per 1%) -->
+              <line class="svg-baseline" x1="64" y1="240" x2="565" y2="240"></line>
+              <text class="svg-axis-text" x="56" y="244" text-anchor="end">0%</text>
+
+              <line class="svg-gridline" x1="64" y1="198" x2="565" y2="198"></line>
+              <text class="svg-axis-text" x="56" y="202" text-anchor="end">20%</text>
+
+              <line class="svg-gridline" x1="64" y1="156" x2="565" y2="156"></line>
+              <text class="svg-axis-text" x="56" y="160" text-anchor="end">40%</text>
+
+              <!-- 50% Benchmark at y=135 -->
+              <line x1="64" y1="135" x2="565" y2="135" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <text class="svg-axis-text" x="565" y="128" text-anchor="end" style="fill: var(--tertiary); font-weight: 600;">50% benchmark</text>
+
+              <line class="svg-gridline" x1="64" y1="114" x2="565" y2="114"></line>
+              <text class="svg-axis-text" x="56" y="118" text-anchor="end">60%</text>
+
+              <line class="svg-gridline" x1="64" y1="72" x2="565" y2="72"></line>
+              <text class="svg-axis-text" x="56" y="76" text-anchor="end">80%</text>
+
+              <line class="svg-gridline" x1="64" y1="30" x2="565" y2="30"></line>
+              <text class="svg-axis-text" x="56" y="34" text-anchor="end">100%</text>
+
+              <!-- Regular Districts IQR Box: Q3=48% (y=139.2), Median=38% (y=160.2), Q1=28% (y=181.2) -->
+              <g id="fig2-grp-regular">
+                <rect x="135" y="139.2" width="110" height="42.0" rx="4" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2"></rect>
+                <line x1="135" y1="160.2" x2="245" y2="160.2" stroke="var(--data-1)" stroke-width="3"></line>
+                <text class="svg-axis-text" x="125" y="143" text-anchor="end">Q3: 48%</text>
+                <text class="svg-value-text" x="190" y="154" text-anchor="middle" style="fill: var(--primary);">38.0% median</text>
+                <text class="svg-axis-text" x="125" y="185" text-anchor="end">Q1: 28%</text>
+                <text class="svg-axis-text" x="190" y="264" text-anchor="middle">Regular Districts (n = 1,017)</text>
+              </g>
+
+              <!-- Charter Agencies IQR Box: Q3=32% (y=172.8), Median=21% (y=195.9), Q1=12% (y=214.8) -->
+              <g id="fig2-grp-charter">
+                <rect x="355" y="172.8" width="110" height="42.0" rx="4" fill="var(--secondary-tint)" stroke="var(--data-2)" stroke-width="2"></rect>
+                <line x1="355" y1="195.9" x2="465" y2="195.9" stroke="var(--data-2)" stroke-width="3"></line>
+                <text class="svg-axis-text" x="475" y="176" text-anchor="start">Q3: 32%</text>
+                <text class="svg-value-text" x="410" y="190" text-anchor="middle" style="fill: var(--secondary);">21.0% median</text>
+                <text class="svg-axis-text" x="475" y="218" text-anchor="start">Q1: 12%</text>
+                <text class="svg-axis-text" x="410" y="264" text-anchor="middle">Charter Agencies (n = 173)</text>
+              </g>
+
+              <!-- 17-Point Median Gap Bracket -->
+              <g id="fig2-gap-bracket">
+                <line x1="255" y1="160.2" x2="345" y2="160.2" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="3 2"></line>
+                <line x1="255" y1="195.9" x2="345" y2="195.9" stroke="var(--data-3)" stroke-width="1" stroke-dasharray="3 2"></line>
+                <line x1="300" y1="160.2" x2="300" y2="195.9" stroke="var(--data-3)" stroke-width="2"></line>
+                <text class="svg-axis-text" x="300" y="151" text-anchor="middle" style="fill: var(--tertiary); font-weight: 600;">+17 pts</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="figure-aside" aria-live="polite">
+            <div class="aside-stat-row">
+              <div>
+                <span class="aside-stat-label">Regular Median</span>
+                <span class="aside-stat-val">38.0%</span>
+              </div>
+              <div>
+                <span class="aside-stat-label">Charter Median</span>
+                <span class="aside-stat-val is-rose">21.0%</span>
+              </div>
+              <div>
+                <span class="aside-stat-label">Advantage</span>
+                <span class="aside-stat-val is-sage">+17 pts</span>
+              </div>
+            </div>
+            <h4 id="fig2-aside-title" class="aside-heading">Challenging the charter outperformance narrative</h4>
+            <p id="fig2-aside-text" class="aside-text">Regular local districts achieve a 38.0% median math proficiency rate (IQR: 28%–48%), sitting 17 percentage points above the 21.0% median for charter agencies (IQR: 12%–32%). Most charter agencies cluster near the lower end of the scale—under 40%. Still, a 38% public-district median shows substantial room to grow in math across Texas.</p>
+          </div>
+        </div>
+        <p class="figure-source">Source: Urban Institute Education Data Portal (EDFacts Math Proficiency Midpoint, 2019–2024). Shaded boxes mark interquartile ranges (25th–75th percentiles).</p>
+      </article>
+
+      <!-- FIGURE 03 -->
+      <article class="figure-card" aria-labelledby="fig3-title">
+        <div class="figure-header">
+          <div>
+            <span class="figure-kicker">Figure 03 · Investment vs. Achievement</span>
+            <h3 id="fig3-title" class="figure-title">Instructional Spending per Pupil vs. Math Proficiency Trendlines</h3>
+            <p class="figure-subtitle">Audited medians, IQR cluster bands, and linear correlation slopes · Regular (r = −0.09) vs. Charter (r = −0.28)</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter provider trendlines">
+            <button type="button" class="filter-btn" id="fig3-btn-both" aria-pressed="true" onclick="selectTrendProvider('both')">Both Providers</button>
+            <button type="button" class="filter-btn" id="fig3-btn-reg" aria-pressed="false" onclick="selectTrendProvider('regular')">Regular (r = −0.09)</button>
+            <button type="button" class="filter-btn" id="fig3-btn-char" aria-pressed="false" onclick="selectTrendProvider('charter')">Charter (r = −0.28)</button>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch swatch-regular"></span> Regular Districts · r = −0.09 (flat)</span>
+          <span class="legend-item"><span class="legend-swatch swatch-charter"></span> Charter Agencies · r = −0.28 (negative)</span>
+        </div>
+
+        <div class="figure-body">
+          <div class="chart-wrap">
+            <svg class="chart-svg" viewBox="0 0 600 290" role="img" aria-label="Trendline and IQR cluster diagram showing audited median coordinates ($7,018, 38%) with r = -0.09 for regular districts and ($5,332, 21%) with r = -0.28 for charter agencies.">
+              <!-- Y-axis: 0% at y=240, 80% at y=40 (2.5px per 1%) -->
+              <!-- X-axis: $3k at x=80, $11k at x=560 (60px per $1k) -->
+              <line class="svg-baseline" x1="80" y1="240" x2="560" y2="240"></line>
+              <text class="svg-axis-text" x="72" y="244" text-anchor="end">0%</text>
+
+              <line class="svg-gridline" x1="80" y1="190" x2="560" y2="190"></line>
+              <text class="svg-axis-text" x="72" y="194" text-anchor="end">20%</text>
+
+              <line class="svg-gridline" x1="80" y1="140" x2="560" y2="140"></line>
+              <text class="svg-axis-text" x="72" y="144" text-anchor="end">40%</text>
+
+              <line class="svg-gridline" x1="80" y1="90" x2="560" y2="90"></line>
+              <text class="svg-axis-text" x="72" y="94" text-anchor="end">60%</text>
+
+              <line class="svg-gridline" x1="80" y1="40" x2="560" y2="40"></line>
+              <text class="svg-axis-text" x="72" y="44" text-anchor="end">80%</text>
+
+              <!-- X ticks -->
+              <text class="svg-axis-text" x="80" y="262" text-anchor="middle">$3k</text>
+              <text class="svg-axis-text" x="200" y="262" text-anchor="middle">$5k</text>
+              <text class="svg-axis-text" x="320" y="262" text-anchor="middle">$7k</text>
+              <text class="svg-axis-text" x="440" y="262" text-anchor="middle">$9k</text>
+              <text class="svg-axis-text" x="560" y="262" text-anchor="middle">$11k</text>
+              <text class="svg-axis-text" x="320" y="282" text-anchor="middle">Instructional Spending per Pupil (Median Reference)</text>
+
+              <!-- Regular Band (IQR 28%-48% -> y=170 to y=120) & Trendline through ($7,018 -> x=321.1, 38% -> y=145) -->
+              <g id="fig3-grp-regular">
+                <rect x="80" y="120" width="480" height="50" fill="var(--primary-container)" opacity="0.55"></rect>
+                <line x1="170" y1="138" x2="500" y2="153" stroke="var(--data-1)" stroke-width="3"></line>
+                <circle cx="321.1" cy="145" r="6" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text class="svg-value-text" x="334" y="133" style="fill: var(--primary);">r = −0.09 (flat)</text>
+                <text class="svg-axis-text" x="92" y="114" style="fill: var(--primary);">Regular IQR: 28%–48% · Median ($7,018, 38%)</text>
+              </g>
+
+              <!-- Charter Band (IQR 12%-32% -> y=210 to y=160) & Trendline through ($5,332 -> x=219.9, 21% -> y=187.5) -->
+              <g id="fig3-grp-charter">
+                <rect x="80" y="160" width="480" height="50" fill="var(--secondary-tint)" opacity="0.65"></rect>
+                <line x1="115" y1="167" x2="410" y2="225" stroke="var(--data-2)" stroke-width="3"></line>
+                <circle cx="219.9" cy="187.5" r="6" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text class="svg-value-text" x="234" y="205" style="fill: var(--secondary);">r = −0.28 (negative)</text>
+                <text class="svg-axis-text" x="92" y="227" style="fill: var(--secondary);">Charter IQR: 12%–32% · Median ($5,332, 21%)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="figure-aside" aria-live="polite">
+            <div class="aside-stat-row">
+              <div>
+                <span class="aside-stat-label">Regular Slope</span>
+                <span class="aside-stat-val">r = −0.09</span>
+              </div>
+              <div>
+                <span class="aside-stat-label">Charter Slope</span>
+                <span class="aside-stat-val is-rose">r = −0.28</span>
+              </div>
+            </div>
+            <h4 id="fig3-aside-title" class="aside-heading">Higher spending alone does not automatically raise scores</h4>
+            <p id="fig3-aside-text" class="aside-text">Regular districts cluster higher in both instructional spending (median $7,018) and math proficiency (IQR 28%–48%), whereas most charter agencies fall below 40% with a $5,332 median. Yet within each group, the flat-to-negative slopes (r = −0.09 and r = −0.28) prove that simply adding instructional dollars without auditing how funds reach classrooms does not guarantee higher math proficiency.</p>
+          </div>
+        </div>
+        <p class="figure-source">Note: Displays audited medians, IQR proficiency bands, and reported Pearson trendlines (r = −0.09, n = 1,017 regular; r = −0.28, n = 173 charter) from the visual analysis without fabricating unrecorded district coordinates.</p>
+      </article>
+
+      <!-- SUMMARY AUDIT TABLE -->
+      <div class="table-card">
+        <h3 class="table-title">Summary Audit Comparison Table (2019–2024 Pre-Voucher Baseline)</h3>
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Regular Local School Districts</th>
+              <th scope="col">Charter Agencies</th>
+              <th scope="col">Difference / Audit Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-metric">Instructional Spending per Pupil (Median)</td>
+              <td class="td-reg">$7,018</td>
+              <td class="td-char">$5,332</td>
+              <td>Regular districts spend $1,686 more per student (32% higher)</td>
+            </tr>
+            <tr>
+              <td class="td-metric">Support Services per Pupil (Median)</td>
+              <td class="td-reg">$4,248</td>
+              <td class="td-char">$3,790</td>
+              <td>Regular districts spend $458 more per student</td>
+            </tr>
+            <tr>
+              <td class="td-metric">Total Spending per Pupil (Median)</td>
+              <td class="td-reg">$14,115</td>
+              <td class="td-char">$9,800</td>
+              <td>Regular districts spend $4,315 more per student overall</td>
+            </tr>
+            <tr>
+              <td class="td-metric">Math Proficiency Rate (Median)</td>
+              <td class="td-reg">38.0% (IQR: 28%–48%)</td>
+              <td class="td-char">21.0% (IQR: 12%–32%)</td>
+              <td><strong>17 percentage-point</strong> advantage for regular districts</td>
+            </tr>
+            <tr>
+              <td class="td-metric">Instructional Spending vs. Math Trend</td>
+              <td class="td-reg">r = −0.09 (flat)</td>
+              <td class="td-char">r = −0.28 (negative)</td>
+              <td>Higher spending alone does not guarantee higher math scores</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ETHICAL REFLECTION -->
+    <section id="ethics" class="section-block" aria-labelledby="ethics-heading">
+      <div class="section-bar">
+        <span class="section-kicker">Ethical Reflection</span>
+        <span class="section-scope">Data Bias, Limitations &amp; Responsible Use</span>
+      </div>
+      <h2 id="ethics-heading" class="section-heading">Plainspoken limits: what the federal dataset hides and what dollars alone cannot prove.</h2>
+      <p class="section-lead">Responsible data work means being honest about blind spots in federal reporting, resisting oversimplified cause-and-effect stories, and keeping real classrooms and students at the center of policy conclusions.</p>
+
+      <div class="ethics-grid">
+        <article class="ethics-card">
+          <span class="ethics-kicker">01 · Data Limitations</span>
+          <h3 class="ethics-title">Where Federal Records Go Silent</h3>
+          <div class="ethics-subblock">
+            <h4>Hidden Small &amp; Rural Communities</h4>
+            <p>Federal privacy rules (−3 codes) suppress test scores and demographics for smaller districts, making it easy for policymakers to overlook rural communities simply because their numbers are hidden.</p>
+          </div>
+          <div class="ethics-subblock">
+            <h4>Missing Charter Poverty Benchmarks</h4>
+            <p>Federal SAIPE poverty rates are tracked only for geographic local districts—not charter agencies—blocking a direct federal poverty comparison between the two providers.</p>
+          </div>
+          <div class="ethics-subblock">
+            <h4>Lumped Building Costs</h4>
+            <p>Federal finance categories group construction and capital outlays together, meaning the numbers cannot separate spending on a science lab from spending on a football stadium.</p>
+          </div>
+        </article>
+
+        <article class="ethics-card">
+          <span class="ethics-kicker">02 · Causation Boundaries</span>
+          <h3 class="ethics-title">What These Numbers Do Not Prove</h3>
+          <p>It is tempting to assume charter math scores would automatically catch up if charters simply spent as much per pupil as regular districts. Yet the flat-to-negative within-group trends (r = −0.09 and r = −0.28) show spending more alone is not a magic switch. What the numbers do prove is that charter agencies spend less per student and their math scores are lower.</p>
+          <p>Firsthand family experience in public education—including a sister who taught math and science, a father teaching a healthcare career and technical course, and aunts who taught language arts—shows what spreadsheets miss: teacher certification standards, state curriculum guidelines, and whether a campus prioritizes core academics over sports, drama, or acting.</p>
+        </article>
+
+        <article class="ethics-card">
+          <span class="ethics-kicker">03 · Responsible Use</span>
+          <h3 class="ethics-title">Supporting Schools Instead of Labeling Them</h3>
+          <p>District proficiency data can easily be misused to stamp under-resourced schools as “failing” instead of delivering the funding, classroom tools, and instructional support they actually need.</p>
+          <p>Because these 2019–2024 figures come from before Texas’s voucher program began, using pre-voucher numbers where existing charter alternatives trailed regular public schools by 17 percentage points to justify expanding school-choice vouchers seriously misleads the public. Before shifting dollars outward, Texas needs a thorough equity audit that checks unmeasured gaps like teacher credentials and academic priorities.</p>
+        </article>
+      </div>
+
+      <aside class="takeaway-banner" aria-labelledby="takeaway-heading">
+        <span class="takeaway-kicker">Practical Takeaway</span>
+        <h3 id="takeaway-heading" class="takeaway-title">Reinvesting Directly in Classroom Instruction &amp; Learning Tools</h3>
+        <p>If an honest Texas equity audit cannot validate stronger outcomes from voucher expansion, public dollars belong back in public classrooms—boosting per-pupil spending on core academics and upgrading teaching technology such as assisted tutors, guided tutors, and homework helpers rather than prioritizing extracurricular overhead. Targeted classroom investment is how we level the playing field and lift student math proficiency.</p>
+      </aside>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section id="applications" class="section-block" aria-labelledby="applications-heading">
+      <div class="section-bar">
+        <span class="section-kicker">Applications</span>
+        <span class="section-scope">Policy, EdTech Strategy, Grantmaking &amp; Civic Reporting</span>
+      </div>
+      <h2 id="applications-heading" class="section-heading">How this K–12 data architecture transfers across four applied domains.</h2>
+      <p class="section-lead">Select a domain lens to see how the exact columns in this Urban Institute Texas dataset drive real-world decisions.</p>
+
+      <div class="domain-tabs" role="tablist" aria-label="Applied domain lenses">
+        <button type="button" class="domain-tab" id="dom-btn-1" role="tab" aria-selected="true" onclick="selectDomain(1)">Education Policy &amp; Audits</button>
+        <button type="button" class="domain-tab" id="dom-btn-2" role="tab" aria-selected="false" onclick="selectDomain(2)">EdTech &amp; R&amp;D Strategy</button>
+        <button type="button" class="domain-tab" id="dom-btn-3" role="tab" aria-selected="false" onclick="selectDomain(3)">Grantmaking &amp; Nonprofits</button>
+        <button type="button" class="domain-tab" id="dom-btn-4" role="tab" aria-selected="false" onclick="selectDomain(4)">Civic Data Journalism</button>
+      </div>
+
+      <div id="domain-panel" class="domain-panel" role="tabpanel" aria-labelledby="dom-btn-1">
+        <div>
+          <span id="dom-kicker" class="detail-tag">Domain 01 · Education Policy</span>
+          <h3 id="dom-title" class="detail-title">Benchmarking classroom dollars vs. overhead across districts</h3>
+          <p id="dom-body" class="aside-text">State education agencies, school boards, and superintendents use per-pupil instructional versus support and capital ratios to evaluate whether public funds reach the classroom—and to flag districts where higher spending is not translating into math proficiency or graduation gains.</p>
+        </div>
+        <div class="signal-box">
+          <span class="aside-stat-label">Key Dataset Signals</span>
+          <div id="dom-signals">
+            <div class="signal-item">
+              <span class="signal-col">exp_current_instruction_total ÷ enrollment</span>
+              Core classroom investment per student.
+            </div>
+            <div class="signal-item">
+              <span class="signal-col">exp_current_supp_serve_total ÷ enrollment</span>
+              Student &amp; administrative support capacity.
+            </div>
+            <div class="signal-item">
+              <span class="signal-col">math_test_pct_prof_midpt</span>
+              District-level math achievement benchmark.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Texas K–12 Resource Allocation &amp; Equity Audit · 2019–2024 Pre-Voucher Baseline</span>
+      <span class="footer-source">Primary Data Source: Urban Institute Education Data Portal (educationdata.urban.org/data-explorer) — Texas K–12 Finance, Enrollment, SAIPE Poverty &amp; EDFacts Proficiency</span>
+      <a href="Index.html" style="font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap;">← Back to Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    const PIPELINE_STAGES = [
+      {
+        num: 1,
+        tag: `Data Integrity`,
+        title: `Preventing federal privacy codes from skewing numeric metrics`,
+        body: `Federal education datasets encode missing, not-applicable, and privacy-suppressed values as negative integers (−1, −2, and −3). Leaving those codes intact would artificially drag down district averages or corrupt per-pupil divisions. In Pandas, irrelevant columns were dropped, field names standardized, numeric columns cast properly, and all suppression codes replaced with true null values (NaN).`,
+        code: `# Replace federal suppression codes with true NaN
+df = df.replace([-1, -2, -3], np.nan)
+
+# Cast financial & outcome columns to numeric
+numeric_cols = [
+  'exp_current_instruction_total',
+  'exp_current_supp_serve_total',
+  'math_test_pct_prof_midpt',
+  'enrollment'
+]
+df[numeric_cols] = df[numeric_cols].apply(pd.to_numeric, errors='coerce')`
+      },
+      {
+        num: 2,
+        tag: `Feature Engineering`,
+        title: `Normalizing expenditures by student enrollment`,
+        body: `Raw district budgets favor large urban systems simply because they serve more students. Every expenditure stream is divided by enrollment to produce comparable per-pupil ratios for classroom instruction, support services, and total spending, alongside special-population shares.`,
+        code: `# Engineer per-pupil spending ratios
+df['instr_per_pupil'] = df['exp_current_instruction_total'] / df['enrollment']
+df['supp_per_pupil']  = df['exp_current_supp_serve_total'] / df['enrollment']
+df['total_per_pupil'] = df['exp_total'] / df['enrollment']`
+      },
+      {
+        num: 3,
+        tag: `Distribution & Trend Audit`,
+        title: `Comparing medians, IQRs, and within-group slopes`,
+        body: `Because extreme high-spending outliers—such as small districts with unique capital outlays—skew arithmetic averages, providers are filtered into Regular Local School Districts (n = 1,020 finance / 1,017 math) and Charter Agencies (n = 180 finance / 173 math) and evaluated via medians, interquartile ranges (IQR), and Pearson correlation slopes.`,
+        code: `# Summarize robust distributions by provider type
+summary = df.groupby('agency_type').agg(
+  instr_median=('instr_per_pupil', 'median'),
+  supp_median=('supp_per_pupil', 'median'),
+  total_median=('total_per_pupil', 'median'),
+  math_median=('math_test_pct_prof_midpt', 'median')
+)`
+      }
+    ];
+
+    const SPENDING_MODES = {
+      all: {
+        reg: `$14,115`,
+        char: `$9,800`,
+        diff: `+$4,315`,
+        title: `Funding does not simply “follow the student” equally`,
+        text: `Even after adjusting for enrollment size, regular local school districts spend substantially more per student in every measured category—+$1,686 more on classroom instruction (+32%), +$458 more on support services, and +$4,315 more overall. Click any category bar to inspect its breakdown.`
+      },
+      instruction: {
+        reg: `$7,018`,
+        char: `$5,332`,
+        diff: `+$1,686`,
+        title: `32% higher median classroom instruction spending`,
+        text: `Regular local districts invest a median of $7,018 per pupil directly into classroom instruction compared to $5,332 for charter agencies—a $1,686 per-student advantage (+32%).`
+      },
+      support: {
+        reg: `$4,248`,
+        char: `$3,790`,
+        diff: `+$458`,
+        title: `+$458 per student in support services`,
+        text: `Across student and administrative support services, regular local districts spend a median of $4,248 per pupil compared to $3,790 among charter agencies.`
+      },
+      total: {
+        reg: `$14,115`,
+        char: `$9,800`,
+        diff: `+$4,315`,
+        title: `+$4,315 per student in total expenditures`,
+        text: `Looking across total expenditures per pupil, regular local districts spend $14,115 at the median compared to $9,800 for charter agencies—a gap of $4,315 per student.`
+      }
+    };
+
+    const MATH_VIEWS = {
+      both: {
+        title: `Challenging the charter outperformance narrative`,
+        text: `Regular local districts achieve a 38.0% median math proficiency rate (IQR: 28%–48%), sitting 17 percentage points above the 21.0% median for charter agencies (IQR: 12%–32%). Most charter agencies cluster near the lower end of the scale—under 40%. Still, a 38% public-district median shows substantial room to grow in math across Texas.`
+      },
+      regular: {
+        title: `Regular Local Districts: 38.0% median (IQR: 28%–48%)`,
+        text: `Across 1,017 regular local school districts with reported math proficiency, the middle 50% fall between 28% and 48% proficiency with a 38.0% median—17 percentage points higher than charters, yet still below the 50% benchmark.`
+      },
+      charter: {
+        title: `Charter Agencies: 21.0% median (IQR: 12%–32%)`,
+        text: `Across 173 charter agencies with reported math proficiency, the middle 50% fall between 12% and 32% proficiency with a 21.0% median. Most charter agencies cluster near the lower end of the scale—under 40%.`
+      }
+    };
+
+    const TREND_VIEWS = {
+      both: {
+        title: `Higher spending alone does not automatically raise scores`,
+        text: `Regular districts cluster higher in both instructional spending (median $7,018) and math proficiency (IQR 28%–48%), whereas most charter agencies fall below 40% with a $5,332 median. Yet within each group, the flat-to-negative slopes (r = −0.09 and r = −0.28) prove that simply adding instructional dollars without auditing how funds reach classrooms does not guarantee higher math proficiency.`
+      },
+      regular: {
+        title: `Regular Districts: r = −0.09 (flat within-group slope)`,
+        text: `Within the 1,017 regular local districts, instructional spending per pupil shows a flat correlation (r = −0.09) with math proficiency around the audited median ($7,018, 38%) and IQR band (28%–48%).`
+      },
+      charter: {
+        title: `Charter Agencies: r = −0.28 (negative within-group slope)`,
+        text: `Within the 173 charter agencies, instructional spending per pupil shows a negative correlation (r = −0.28) with math proficiency around the audited median ($5,332, 21%) and IQR band (12%–32%).`
+      }
+    };
+
+    const DOMAIN_LENSES = [
+      {
+        id: 1,
+        kicker: `Domain 01 · Education Policy`,
+        title: `Benchmarking classroom dollars vs. overhead across districts`,
+        body: `State education agencies, school boards, and superintendents use per-pupil instructional versus support and capital ratios to evaluate whether public funds reach the classroom—and to flag districts where higher spending is not translating into math proficiency or graduation gains.`,
+        signals: [
+          { col: `exp_current_instruction_total ÷ enrollment`, desc: `Core classroom investment per student.` },
+          { col: `exp_current_supp_serve_total ÷ enrollment`, desc: `Student & administrative support capacity.` },
+          { col: `math_test_pct_prof_midpt`, desc: `District-level math achievement benchmark.` }
+        ]
+      },
+      {
+        id: 2,
+        kicker: `Domain 02 · EdTech & R&D Strategy`,
+        title: `Targeting instructional tools where math gaps are widest`,
+        body: `Product and human-centered AI teams use per-pupil instructional benchmarks and proficiency distributions to identify where classroom tools—such as assisted tutors, guided tutors, and homework helpers—can directly support math instruction rather than adding administrative overhead.`,
+        signals: [
+          { col: `math_test_pct_prof_midpt (IQR 12%–48%)`, desc: `Locates campuses below the 50% math proficiency benchmark.` },
+          { col: `exp_current_instruction_total ÷ enrollment`, desc: `Separates core classroom budgets from lumped capital outlays.` },
+          { col: `r = −0.09 / r = −0.28 slopes`, desc: `Confirms dollars alone require instructional tool validation.` }
+        ]
+      },
+      {
+        id: 3,
+        kicker: `Domain 03 · Grantmaking & Nonprofits`,
+        title: `Directing equitable support without mislabeling schools`,
+        body: `Philanthropic evaluators pair suppression-aware district records with qualitative context—such as teacher certification standards and curriculum priorities—so small, rural, and under-resourced communities receive classroom support rather than punitive labels.`,
+        signals: [
+          { col: `−3 privacy suppression codes`, desc: `Flags small and rural districts hidden in federal reporting.` },
+          { col: `SAIPE poverty coverage gap`, desc: `Documents why charter poverty cannot be directly benchmarked.` },
+          { col: `exp_total ÷ enrollment`, desc: `Prevents extreme capital outlays from skewing typical medians.` }
+        ]
+      },
+      {
+        id: 4,
+        kicker: `Domain 04 · Civic Data Journalism`,
+        title: `Testing voucher claims against audited pre-voucher baselines`,
+        body: `Public-interest reporters and transparency tools use medians, interquartile ranges, and explicit data-limitation notes to explain what 2019–2024 federal records prove—and what they do not prove—before statewide voucher policies shift public funding.`,
+        signals: [
+          { col: `Median & IQR over arithmetic mean`, desc: `Protects typical district reporting from capital-outlay outliers.` },
+          { col: `1,020 regular vs. 180 charter agencies`, desc: `Grounds statewide pre-voucher baseline comparisons.` },
+          { col: `17 percentage-point math gap`, desc: `Audits charter outperformance claims against EDFacts data.` }
+        ]
+      }
+    ];
+
+    function selectPipelineStage(stepNum) {
+      const stage = PIPELINE_STAGES.find(function (item) { return item.num === stepNum; });
+      if (!stage) return;
+
+      for (var i = 1; i <= 3; i++) {
+        var btn = document.getElementById('tab-stage-' + i);
+        if (btn) btn.setAttribute('aria-selected', i === stepNum ? 'true' : 'false');
+      }
+
+      var panel = document.getElementById('pipeline-detail-panel');
+      if (panel) panel.setAttribute('aria-labelledby', 'tab-stage-' + stepNum);
+
+      var tagEl = document.getElementById('stage-tag');
+      var titleEl = document.getElementById('stage-title');
+      var bodyEl = document.getElementById('stage-body');
+      var codeEl = document.getElementById('stage-code');
+
+      if (tagEl) tagEl.textContent = stage.tag;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (bodyEl) bodyEl.textContent = stage.body;
+      if (codeEl) codeEl.textContent = stage.code;
+    }
+
+    function selectSpendingCategory(mode) {
+      var data = SPENDING_MODES[mode];
+      if (!data) return;
+
+      var btnMap = {
+        all: 'fig1-btn-all',
+        instruction: 'fig1-btn-inst',
+        support: 'fig1-btn-supp',
+        total: 'fig1-btn-tot'
+      };
+      Object.keys(btnMap).forEach(function (key) {
+        var btn = document.getElementById(btnMap[key]);
+        if (btn) btn.setAttribute('aria-pressed', key === mode ? 'true' : 'false');
+      });
+
+      var groups = ['instruction', 'support', 'total'];
+      groups.forEach(function (grpName) {
+        var grp = document.getElementById('fig1-grp-' + grpName);
+        if (!grp) return;
+        if (mode === 'all' || mode === grpName) {
+          grp.classList.remove('svg-bar-dim');
+        } else {
+          grp.classList.add('svg-bar-dim');
+        }
+      });
+
+      var regEl = document.getElementById('fig1-reg-val');
+      var charEl = document.getElementById('fig1-char-val');
+      var diffEl = document.getElementById('fig1-diff-val');
+      var titleEl = document.getElementById('fig1-aside-title');
+      var textEl = document.getElementById('fig1-aside-text');
+
+      if (regEl) regEl.textContent = data.reg;
+      if (charEl) charEl.textContent = data.char;
+      if (diffEl) diffEl.textContent = data.diff;
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+    }
+
+    function selectMathView(view) {
+      var data = MATH_VIEWS[view];
+      if (!data) return;
+
+      var btnMap = {
+        both: 'fig2-btn-both',
+        regular: 'fig2-btn-reg',
+        charter: 'fig2-btn-char'
+      };
+      Object.keys(btnMap).forEach(function (key) {
+        var btn = document.getElementById(btnMap[key]);
+        if (btn) btn.setAttribute('aria-pressed', key === view ? 'true' : 'false');
+      });
+
+      var regGrp = document.getElementById('fig2-grp-regular');
+      var charGrp = document.getElementById('fig2-grp-charter');
+      var bracket = document.getElementById('fig2-gap-bracket');
+
+      if (regGrp) regGrp.style.opacity = (view === 'both' || view === 'regular') ? '1' : '0.2';
+      if (charGrp) charGrp.style.opacity = (view === 'both' || view === 'charter') ? '1' : '0.2';
+      if (bracket) bracket.style.opacity = (view === 'both') ? '1' : '0.2';
+
+      var titleEl = document.getElementById('fig2-aside-title');
+      var textEl = document.getElementById('fig2-aside-text');
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+    }
+
+    function selectTrendProvider(provider) {
+      var data = TREND_VIEWS[provider];
+      if (!data) return;
+
+      var btnMap = {
+        both: 'fig3-btn-both',
+        regular: 'fig3-btn-reg',
+        charter: 'fig3-btn-char'
+      };
+      Object.keys(btnMap).forEach(function (key) {
+        var btn = document.getElementById(btnMap[key]);
+        if (btn) btn.setAttribute('aria-pressed', key === provider ? 'true' : 'false');
+      });
+
+      var regGrp = document.getElementById('fig3-grp-regular');
+      var charGrp = document.getElementById('fig3-grp-charter');
+
+      if (regGrp) regGrp.style.opacity = (provider === 'both' || provider === 'regular') ? '1' : '0.16';
+      if (charGrp) charGrp.style.opacity = (provider === 'both' || provider === 'charter') ? '1' : '0.16';
+
+      var titleEl = document.getElementById('fig3-aside-title');
+      var textEl = document.getElementById('fig3-aside-text');
+      if (titleEl) titleEl.textContent = data.title;
+      if (textEl) textEl.textContent = data.text;
+    }
+
+    function selectDomain(domainId) {
+      var lens = DOMAIN_LENSES.find(function (item) { return item.id === domainId; });
+      if (!lens) return;
+
+      for (var i = 1; i <= 4; i++) {
+        var btn = document.getElementById('dom-btn-' + i);
+        if (btn) btn.setAttribute('aria-selected', i === domainId ? 'true' : 'false');
+      }
+
+      var panel = document.getElementById('domain-panel');
+      if (panel) panel.setAttribute('aria-labelledby', 'dom-btn-' + domainId);
+
+      var kickerEl = document.getElementById('dom-kicker');
+      var titleEl = document.getElementById('dom-title');
+      var bodyEl = document.getElementById('dom-body');
+      var signalsEl = document.getElementById('dom-signals');
+
+      if (kickerEl) kickerEl.textContent = lens.kicker;
+      if (titleEl) titleEl.textContent = lens.title;
+      if (bodyEl) bodyEl.textContent = lens.body;
+
+      if (signalsEl) {
+        signalsEl.innerHTML = '';
+        lens.signals.forEach(function (sig) {
+          var row = document.createElement('div');
+          row.className = 'signal-item';
+
+          var colSpan = document.createElement('span');
+          colSpan.className = 'signal-col';
+          colSpan.textContent = sig.col;
+
+          var descText = document.createTextNode(sig.desc);
+
+          row.appendChild(colSpan);
+          row.appendChild(descText);
+          signalsEl.appendChild(row);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

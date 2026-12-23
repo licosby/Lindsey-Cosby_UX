@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Pricing With Proof — Neighborhood Comps &amp; Price Explainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1 & 2. Warm Alabaster, Deep Charcoal, Burgundy/Oxblood, Soft Sage & Pale Blush */
+      --background: #faf8f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5ecee;        /* pale blush tint */
+      --surface-container-sage: #edf2ee;   /* soft sage mist */
+      --surface-container-high: #ebe2e4;   /* deeper blush hover */
+
+      /* Ink */
+      --on-surface: #211e1f;               /* deep high-contrast charcoal */
+      --on-surface-variant: #575052;       /* muted warm charcoal */
+
+      /* Rules */
+      --outline: #2e292a;                  /* crisp ink hairline */
+      --outline-variant: #e4dcde;          /* subtle blush-stone hairline */
+      --outline-sage: #c6d3c8;             /* soft sage border */
+      --outline-blush: #e5cfd3;            /* pale blush border */
+
+      /* Accents */
+      --primary: #6b1424;                  /* burgundy / oxblood for key headings & focal metrics */
+      --primary-hover: #520d1a;
+      --on-primary: #faf8f5;
+      --primary-container: #f4e6e9;        /* pale blush container */
+      --on-primary-container: #4f0e1a;
+      --secondary: #3f5945;                /* text-safe deep sage green */
+      --tertiary: #7f9a84;                 /* soft sage green for fills & chart accents */
+      --blush-accent: #d9b6bc;             /* pale blush decorative fill */
+      --error: #9a2b22;
+      --on-error: #faf8f5;
+
+      /* Data series */
+      --data-1: #6b1424;                   /* burgundy focal winner */
+      --data-2: #5d7b64;                   /* sage green */
+      --data-3: #b07d85;                   /* muted rose/blush */
+      --data-4: #6a6264;                   /* slate charcoal */
+      --data-context: #cfc6c8;             /* neutral context series */
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'IBM Plex Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --rule-burgundy: 2px solid var(--primary);
+      --shadow-subtle: 0 2px 14px rgba(33, 30, 31, 0.04);
+
+      /* Shared tokens */
+      --positive: #3f5945;
+      --warning: #8a5a2b;
+      --focus: #6b1424;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.85rem, 1.8rem + 4vw, 4.75rem);
+      --headline-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.65rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-xl);
+    }
+
+    /* Top Navigation */
+    .site-header {
+      border-bottom: var(--rule-stone);
+      background: var(--background);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-block: var(--space-2xl) var(--space-2xl);
+      border-bottom: var(--rule-stone);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .hero-grid * { min-width: 0; }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .hero-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--primary);
+      line-height: 1.4;
+      margin: 0 0 var(--space-md) 0;
+      max-width: 52ch;
+    }
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.65rem 1.35rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Key Figures Stack in Hero */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg) var(--space-xl);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-top: var(--rule-burgundy);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-subtle);
+    }
+    .metric-cell {
+      padding-top: var(--space-xs);
+    }
+    .metric-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .metric-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: clamp(1.95rem, 1.5rem + 1.2vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--primary);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+    .metric-note {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+    }
+
+    /* Sections */
+    .section {
+      padding-block: var(--space-2xl);
+      border-bottom: var(--rule-stone);
+    }
+    .section:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      max-width: 68ch;
+      margin-bottom: var(--space-xl);
+    }
+    .section-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* 3-Column Rationale Grid */
+    .rationale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .rationale-grid * { min-width: 0; }
+    .rationale-card {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+    }
+    .rationale-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .rationale-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.2;
+    }
+    .rationale-card p {
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Product UI Concept: Neighborhood Comps & Price Explainer */
+    .product-shell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-blush);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+    }
+    .product-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      border-bottom: 1px solid var(--outline-blush);
+    }
+    .product-topbar-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .sage-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      background: var(--surface-container-sage);
+      border: 1px solid var(--outline-sage);
+      color: var(--secondary);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: end;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-stone);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .segmented-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .product-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+      gap: 0;
+    }
+    .product-body * { min-width: 0; }
+    .subject-pane {
+      padding: var(--space-lg);
+      border-right: var(--rule-stone);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .price-readout-box {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-blush);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+    }
+    .price-caption {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .price-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2.1rem, 1.6rem + 1.5vw, 2.8rem);
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .error-band-note {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      background: var(--surface-container-sage);
+      border: 1px solid var(--outline-sage);
+      border-radius: var(--rounded);
+      padding: 0.5rem 0.75rem;
+      margin-top: var(--space-sm);
+    }
+    .feature-spec-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm) var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .feature-spec-item {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-xs);
+    }
+    .spec-key {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .spec-val {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Distance Inspector inside Subject Pane */
+    .l1-inspector {
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-radius: var(--rounded);
+    }
+    .l1-inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .l1-inspector-title {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--primary);
+    }
+    .l1-delta-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs) var(--space-sm);
+      align-items: center;
+      padding-block: 0.35rem;
+      border-top: var(--rule-stone);
+      font-size: 0.85rem;
+    }
+    .l1-delta-val {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Comps List Pane */
+    .comps-pane {
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .comps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .comps-header h3 {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .comps-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .comp-card {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: 0.75rem var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 54px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .comp-card:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .comp-card.is-selected {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .comp-rank {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+    .comp-meta-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .comp-meta-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .comp-price-col {
+      text-align: right;
+    }
+    .comp-price {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--primary);
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    .comp-dist {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* UX Principles Footnote Strip */
+    .ux-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-sage);
+      border-top: 1px solid var(--outline-sage);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .ux-strip strong {
+      color: var(--secondary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Methodology Strip */
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .pipeline-step {
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-top: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .pipeline-step .step-k {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .pipeline-step .step-v {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .pipeline-step .step-s {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    /* Charts Section */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+    .charts-grid * { min-width: 0; }
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .chart-card-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .chart-card-sub {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    .chart-caption {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-subtle);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.72rem 0.9rem;
+      text-align: left;
+      border-bottom: var(--rule-stone);
+      white-space: nowrap;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border-bottom: 1.5px solid var(--outline);
+    }
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+    tbody tr.winner-row {
+      background: var(--primary-container);
+    }
+    tbody tr.winner-row td:first-child {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .family-badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      background: var(--surface-container-sage);
+      color: var(--secondary);
+    }
+
+    /* Verbatim Findings Editorial Block */
+    .verbatim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+    .verbatim-layout * { min-width: 0; }
+    .verbatim-box {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    .verbatim-text {
+      font-size: 1.08rem;
+      line-height: 1.72;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .takeaways-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-top: 2px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .takeaways-panel h3 {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .takeaways-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+    }
+    .takeaways-list strong {
+      color: var(--on-surface);
+    }
+
+    /* Collapsible Full 83-Model Benchmark Drawer */
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-blush);
+      border-radius: var(--rounded-lg);
+    }
+    .accordion-trigger {
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--primary-hover);
+    }
+    .accordion-panel {
+      margin-top: var(--space-lg);
+    }
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    /* Filter Toolbar inside Collapsible Section */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-stone);
+      border-radius: var(--rounded-lg);
+    }
+    .filter-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .filter-field label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .filter-field input,
+    .filter-field select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .filter-field select {
+      padding-right: 2rem;
+    }
+    .results-count {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-stone);
+      padding-block: var(--space-xl);
+      background: var(--background);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .product-body,
+      .charts-grid,
+      .verbatim-layout {
+        grid-template-columns: 1fr;
+      }
+      .subject-pane {
+        border-right: none;
+        border-bottom: var(--rule-stone);
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: var(--space-md); }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .filter-toolbar { grid-template-columns: 1fr; }
+      .feature-spec-list { grid-template-columns: 1fr; }
+      .comp-card { grid-template-columns: auto minmax(0, 1fr); }
+      .comp-price-col { grid-column: 1 / -1; text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand-title">Pricing With Proof</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="Index.html" style="font-weight: 700;">← Back to Portfolio</a></li>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#explainer">Explainer UI</a></li>
+          <li><a href="#proof">Model Proof</a></li>
+          <li><a href="#findings">Findings</a></li>
+          <li><a href="#benchmark">All 83 Models</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">Pricing With <em>Proof</em></h1>
+          <p class="hero-subtitle">Neighborhood Comps &amp; Price Explainer — Human-Centered AI for Real Estate Transparency</p>
+          <p class="hero-lede">
+            Automated home valuations often ask buyers to trust a single opaque number. Benchmarking 83 regression configurations across the California Housing dataset reveals a rare alignment: the highest-accuracy model, <strong>KNN(k=7, manhattan)</strong>, is also inherently explainable—anchoring every price estimate in seven inspectable comparable neighborhoods.
+          </p>
+          <div class="hero-actions">
+            <a href="#explainer" class="btn btn-primary">Explore Explainer UI</a>
+            <a href="#proof" class="btn btn-secondary">Inspect Benchmark Proof</a>
+          </div>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Key benchmark metrics">
+          <div class="metric-cell">
+            <span class="metric-label">Train/Test RMSE</span>
+            <span class="metric-value">$58,928.52</span>
+            <span class="metric-note">KNN(k=7, manhattan) · R² 0.7350</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">100×5-Fold CV RMSE</span>
+            <span class="metric-value">$59,481.93</span>
+            <span class="metric-note">Best of 83 models · R² 0.7351</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">Benchmark Grid</span>
+            <span class="metric-value">83 Models</span>
+            <span class="metric-note">8 families · 500 CV fits each</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">Gain Over Trees &amp; MLP</span>
+            <span class="metric-value">−$4,539</span>
+            <span class="metric-note">vs. best Random Forest ($64,020.98)</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: XAI & UI/UX Opportunity -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Human-Centered AI Rationale</span>
+          <h2 class="section-title">When Accuracy and Explainability Agree</h2>
+          <p class="section-desc">
+            In high-stakes housing decisions, users rarely need to know what a neural network activation layer weighted—they need verifiable proof grounded in comparable homes.
+          </p>
+        </div>
+
+        <div class="rationale-grid">
+          <article class="rationale-card">
+            <span class="rationale-num">01 / PROBLEM</span>
+            <h3>Opaque Estimates Undermine Trust</h3>
+            <p>
+              Deep networks and ensemble trees force product teams to layer post-hoc approximations on top of hidden weights. In the California Housing benchmark, MLP Neural Networks (CV RMSE $65,314.06) and depth-6 Random Forests ($64,020.98) were both harder to explain and less accurate than KNN.
+            </p>
+          </article>
+          <article class="rationale-card">
+            <span class="rationale-num">02 / XAI MECHANISM</span>
+            <h3>7 Comps Are the Exact Prediction</h3>
+            <p>
+              K-Nearest Neighbors requires zero post-hoc guesswork. With <em>k = 7</em>, a buyer's predicted price is literally the unweighted mean of the seven closest standardized California neighborhoods—making every prediction directly inspectable as real comps.
+            </p>
+          </article>
+          <article class="rationale-card">
+            <span class="rationale-num">03 / UI TRANSLATION</span>
+            <h3>Manhattan (L1) Enables Feature Audits</h3>
+            <p>
+              Unlike Euclidean distance, which squares and blends feature gaps, Manhattan (L1) distance sums straight-line differences across standardized predictors. That allows a buyer UI to display exact per-attribute deltas for every matched neighborhood.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Product UI Concept -->
+    <section class="section" id="explainer">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Product UI Concept · XAI Prototype</span>
+          <h2 class="section-title">Neighborhood Comps &amp; Price Explainer</h2>
+          <p class="section-desc">
+            An interactive UI concept translating <code>KNN(k=7, manhattan)</code> into a buyer-facing valuation explainer. Select a California Housing tract profile and inspect any of its 7 comparable neighborhoods to audit the Manhattan (L1) feature match.
+          </p>
+        </div>
+
+        <div class="product-shell">
+          <div class="product-topbar">
+            <div class="product-topbar-title">
+              <span>Valuation Explainer Concept</span>
+              <span class="sage-tag">California Housing Schema · 12 Encoded Predictors</span>
+            </div>
+            <span class="sage-tag">Illustrative Prototype · Grounded in KNN(k=7, manhattan)</span>
+          </div>
+
+          <div class="controls-strip">
+            <div class="control-group">
+              <span class="control-label">Subject Market Profile</span>
+              <div class="segmented-row" role="group" aria-label="Select subject tract profile">
+                <button type="button" class="seg-btn" data-profile="coastal" aria-pressed="true" onclick="selectProfile('coastal')">Coastal Peninsula Tract</button>
+                <button type="button" class="seg-btn" data-profile="suburban" aria-pressed="false" onclick="selectProfile('suburban')">Bay Suburban Tract</button>
+                <button type="button" class="seg-btn" data-profile="inland" aria-pressed="false" onclick="selectProfile('inland')">Inland Valley Tract</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Neighborhood Mode</span>
+              <div class="segmented-row" role="group" aria-label="Select KNN configuration">
+                <button type="button" class="seg-btn" data-mode="k7_manhattan" aria-pressed="true" onclick="selectMode('k7_manhattan')">k=7 · Manhattan (Best)</button>
+                <button type="button" class="seg-btn" data-mode="k5_manhattan" aria-pressed="false" onclick="selectMode('k5_manhattan')">k=5 · Manhattan</button>
+                <button type="button" class="seg-btn" data-mode="k7_euclidean" aria-pressed="false" onclick="selectMode('k7_euclidean')">k=7 · Euclidean</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-body">
+            <!-- Left Pane: Subject Estimate & L1 Feature Breakdown -->
+            <div class="subject-pane">
+              <div class="price-readout-box">
+                <span class="price-caption" id="ui-mode-caption">Predicted Median Value (Mean of 7 Comps)</span>
+                <div class="price-figure" id="ui-predicted-price">$424,500</div>
+                <div id="ui-profile-location" style="font-size:0.88rem; color:var(--on-surface-variant);"></div>
+                <div class="error-band-note" id="ui-error-band">
+                  Empirical model uncertainty: ±$59,482 (100×5-Fold CV RMSE · R² 0.7351)
+                </div>
+              </div>
+
+              <div>
+                <span class="control-label" style="display:block; margin-bottom:var(--space-sm);">Subject Tract Predictors</span>
+                <ul class="feature-spec-list" id="ui-subject-specs"></ul>
+              </div>
+
+              <div class="l1-inspector" aria-live="polite">
+                <div class="l1-inspector-head">
+                  <span class="l1-inspector-title" id="ui-inspector-title">Selected Comp Feature Alignment</span>
+                  <span class="sage-tag" id="ui-inspector-dist">L1 Distance: 0.42σ</span>
+                </div>
+                <div id="ui-inspector-rows"></div>
+              </div>
+            </div>
+
+            <!-- Right Pane: 7 Comparable Neighborhoods -->
+            <div class="comps-pane">
+              <div class="comps-header">
+                <h3 id="ui-comps-heading">7 Nearest Comparable Neighborhoods</h3>
+                <span class="sage-tag" id="ui-weight-badge">Equal Weight: 14.3% each (1/7)</span>
+              </div>
+              <div class="comps-list" id="ui-comps-list"></div>
+            </div>
+          </div>
+
+          <div class="ux-strip">
+            <div>
+              <strong>1. Direct Evidence</strong>
+              <span>Every dollar in the estimate traces straight back to the unweighted mean of the listed census tracts—no hidden weights.</span>
+            </div>
+            <div>
+              <strong>2. L1 Feature Auditability</strong>
+              <span>Clicking any neighborhood breaks down standardized Manhattan deltas across income, age, ocean proximity, and room density.</span>
+            </div>
+            <div>
+              <strong>3. Calibrated Uncertainty</strong>
+              <span>Surfacing the empirical ±$59,482 CV RMSE prevents buyers from mistaking a block-group model for a licensed single-home appraisal.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Empirical Benchmark Proof -->
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Empirical Validation</span>
+          <h2 class="section-title">83 Configurations Tested Across Three Evaluation Protocols</h2>
+          <p class="section-desc">
+            Every model was wrapped in an identical preprocessing pipeline (<code>SimpleImputer(strategy="median")</code> + <code>StandardScaler()</code>) and evaluated on Train/Test, Train/Validation/Test, and 100×5-Fold Repeated K-Fold CV.
+          </p>
+        </div>
+
+        <div class="pipeline-strip">
+          <div class="pipeline-step">
+            <span class="step-k">01 · Encoding</span>
+            <span class="step-v">12 Numeric Predictors</span>
+            <span class="step-s">One-hot encoded ocean_proximity (drop_first=True)</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-k">02 · Train / Test Split</span>
+            <span class="step-v">16,512 / 4,128 Tracts</span>
+            <span class="step-s">80/20 split (random_state=42)</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-k">03 · Train / Val Split</span>
+            <span class="step-v">13,209 / 3,303 Tracts</span>
+            <span class="step-s">Nested 80/20 split for TVT validation</span>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-k">04 · Repeated CV</span>
+            <span class="step-v">5-Fold × 100 Repeats</span>
+            <span class="step-s">500 held-out fold scores per model</span>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Chart 1: Best per Family -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-card-title">Best Configuration per Algorithm Family</h3>
+                <span class="chart-card-sub" id="chart-family-sub">Sorted by 100×5-Fold CV Mean RMSE (lower is better)</span>
+              </div>
+              <div class="segmented-row" role="group" aria-label="Select family chart metric">
+                <button type="button" class="seg-btn" data-metric="CV_RMSE_Mean" aria-pressed="true" onclick="updateFamilyChart('CV_RMSE_Mean')">CV RMSE</button>
+                <button type="button" class="seg-btn" data-metric="TT_RMSE" aria-pressed="false" onclick="updateFamilyChart('TT_RMSE')">TT RMSE</button>
+                <button type="button" class="seg-btn" data-metric="CV_R2_Mean" aria-pressed="false" onclick="updateFamilyChart('CV_R2_Mean')">CV R²</button>
+                <button type="button" class="seg-btn" data-metric="CV_MAE_Mean" aria-pressed="false" onclick="updateFamilyChart('CV_MAE_Mean')">CV MAE</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="familyChart" aria-label="Best model per regression family bar chart"></canvas>
+            </div>
+            <p class="chart-caption">
+              KNN(k=7, manhattan) leads every algorithm family across CV RMSE ($59,481.93), Train/Test RMSE ($58,928.52), CV MAE ($40,179.81), and CV R² (0.7351).
+            </p>
+          </div>
+
+          <!-- Chart 2: Top 12 KNN Sensitivity -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <div>
+                <h3 class="chart-card-title">Inside the Top 12: k &amp; Distance Metric</h3>
+                <span class="chart-card-sub">All 12 KNN models ranked #1–#12 overall (5-Fold CV RMSE)</span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="knnChart" aria-label="KNN sensitivity across k and distance metrics"></canvas>
+            </div>
+            <p class="chart-caption">
+              Increasing k from 4 to 7 steadily lowers error, while Manhattan (L1) outperforms Euclidean/Minkowski (identical at default p=2) at every k.
+            </p>
+          </div>
+        </div>
+
+        <!-- Best Model per Family Exact Summary Table -->
+        <div class="table-wrap" aria-label="Best model per family summary table">
+          <table>
+            <thead>
+              <tr>
+                <th>Best Model per Family</th>
+                <th class="num">TT RMSE</th>
+                <th class="num">TT MAE</th>
+                <th class="num">TT R²</th>
+                <th class="num">Val RMSE</th>
+                <th class="num">TVT Test RMSE</th>
+                <th class="num">TVT Test R²</th>
+                <th class="num">CV RMSE Mean</th>
+                <th class="num">CV MAE Mean</th>
+                <th class="num">CV R² Mean</th>
+              </tr>
+            </thead>
+            <tbody id="best-family-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Verbatim Analysis & Design Synthesis -->
+    <section class="section" id="findings">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Empirical Synthesis</span>
+          <h2 class="section-title">Why Local Neighborhood Averaging Won</h2>
+        </div>
+
+        <div class="verbatim-layout">
+          <blockquote class="verbatim-box" style="margin:0;">
+            <p class="verbatim-text">
+              Across all 83 regression models, KNN(k=7, manhattan) performed best overall, achieving the lowest error and highest R² across every evaluation method (CV_RMSE_Mean = 59,481.93, CV_R2_Mean = 0.7351, TT_RMSE = 58,928.52, and TVT_Test_RMSE = 59,578.12). All 12 KNN configurations ranked in the top 12 overall, outperforming the best Random Forest (64,020.98 CV_RMSE_Mean), MLP (65,314.06 CV_RMSE_Mean), Decision Tree (67,774.73 CV_RMSE_Mean), and linear models (68,629.19 to 68,702.87 CV_RMSE_Mean). KNN(k=7, manhattan) performed best because local neighborhood averaging across the standardized California housing predictors captures non-linear pricing patterns that linear models miss and that trees capped at depth 6 can only approximate coarsely. Within KNN, using k=7 smooths out single-neighbor noise better than smaller k values (4, 5, or 6), and Manhattan distance (L1) handles differences across multiple standardized features more effectively than Euclidean or Minkowski distance.
+            </p>
+          </blockquote>
+
+          <aside class="takeaways-panel">
+            <h3>Observed Failure Modes in Other Families</h3>
+            <ul class="takeaways-list">
+              <li>
+                <strong>Tanh Neural Networks Collapsed:</strong> All four <code>MLP(..., act=tanh)</code> configurations stalled with negative R² (−3.1554 to −3.2095 CV R²) and CV RMSE above $235,621, while single-layer ReLU MLPs also scored negative R² (−0.9508 and −1.9509). Only two-layer ReLU networks reached competitive error (<code>layers=(100, 50)</code> at $65,314.06).
+              </li>
+              <li>
+                <strong>Depth-Capped Trees Plateaued:</strong> Decision Trees and Random Forests capped at <code>max_depth=6</code> improved monotonically with depth (from $80,787.98 at depth 2 to $64,020.98 at depth 6 for 150 trees), yet remained $4,539 behind <code>KNN(k=7, manhattan)</code>.
+              </li>
+              <li>
+                <strong>Linear Regularization Barely Shifted Error:</strong> Ridge ($68,629.19), Lasso ($68,630.65), and OLS LinearRegression ($68,630.91) clustered within $1.72 of one another, while stronger Elastic Net penalties degraded CV R² down to 0.2432.
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Collapsible Full 83-Model Benchmark Table -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <div class="accordion-header">
+          <div>
+            <span class="section-kicker" style="margin-bottom:0.2rem;">Complete Evaluation Ledger</span>
+            <h2 class="section-title" style="margin-bottom:0.2rem;">All 83 Regression Configurations</h2>
+            <p class="section-desc" style="font-size:0.92rem;">
+              Full Train/Test, Validation, Train/Validation/Test, and 100×5-Fold Repeated CV metrics across all 83 evaluated models (0 missing values).
+            </p>
+          </div>
+          <button
+            type="button"
+            class="accordion-trigger"
+            id="toggle-benchmark-btn"
+            aria-expanded="false"
+            aria-controls="benchmark-drawer"
+            onclick="toggleBenchmarkDrawer()"
+          >
+            <span id="toggle-benchmark-label">Show All 83 Models</span>
+          </button>
+        </div>
+
+        <div class="accordion-panel" id="benchmark-drawer" hidden>
+          <div class="filter-toolbar">
+            <div class="filter-field">
+              <label for="model-search">Search Model Name</label>
+              <input type="text" id="model-search" placeholder="e.g., KNN, depth=6, ElasticNet" oninput="renderFullTable()">
+            </div>
+            <div class="filter-field">
+              <label for="family-filter">Algorithm Family</label>
+              <select id="family-filter" onchange="renderFullTable()">
+                <option value="ALL">All 8 Families (83)</option>
+                <option value="KNN">KNN (12)</option>
+                <option value="Random Forest">Random Forest (15)</option>
+                <option value="Neural Network">Neural Network / MLP (8)</option>
+                <option value="Decision Tree">Decision Tree (5)</option>
+                <option value="Ridge">Ridge (6)</option>
+                <option value="Lasso">Lasso (6)</option>
+                <option value="Linear Regression">Linear Regression (1)</option>
+                <option value="Elastic Net">Elastic Net (30)</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="sort-select">Sort By</label>
+              <select id="sort-select" onchange="renderFullTable()">
+                <option value="CV_RMSE_Mean">CV RMSE Mean (Lowest First)</option>
+                <option value="TT_RMSE">Train/Test RMSE (Lowest First)</option>
+                <option value="TVT_Test_RMSE">TVT Test RMSE (Lowest First)</option>
+                <option value="CV_R2_Mean">CV R² Mean (Highest First)</option>
+                <option value="CV_MAE_Mean">CV MAE Mean (Lowest First)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-count" id="full-table-count">Showing 83 of 83 configurations</div>
+
+          <div class="table-wrap" aria-label="Complete 83-model evaluation table">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">Rank</th>
+                  <th>Model Configuration</th>
+                  <th>Family</th>
+                  <th class="num">TT RMSE</th>
+                  <th class="num">TT MAE</th>
+                  <th class="num">TT R²</th>
+                  <th class="num">Val RMSE</th>
+                  <th class="num">TVT Test RMSE</th>
+                  <th class="num">TVT Test R²</th>
+                  <th class="num">CV RMSE Mean</th>
+                  <th class="num">CV MAE Mean</th>
+                  <th class="num">CV R² Mean</th>
+                </tr>
+              </thead>
+              <tbody id="full-benchmark-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Case Study 01 · Pricing With Proof · Neighborhood Comps &amp; Price Explainer</span>
+      <span>California Housing Benchmark · 83 Models · 100×5-Fold Repeated K-Fold CV</span>
+      <a href="Index.html" style="font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap;">← Back to Portfolio</a>
+    </div>
+  </footer>
+
+  <script>
+    // Complete 83-Model Benchmark Dataset (Exact values from evaluation outputs)
+    const MODELS_DATA = [
+      { rank: 1, model: `KNN(k=7, manhattan)`, family: `KNN`, tt_rmse: 58928.52, tt_mae: 39177.87, tt_r2: 0.7350, val_rmse: 59938.28, tvt_rmse: 59578.12, tvt_r2: 0.7291, cv_rmse: 59481.93, cv_mae: 40179.81, cv_r2: 0.7351 },
+      { rank: 2, model: `KNN(k=6, manhattan)`, family: `KNN`, tt_rmse: 59128.20, tt_mae: 39292.15, tt_r2: 0.7332, val_rmse: 60230.90, tvt_rmse: 59926.33, tvt_r2: 0.7260, cv_rmse: 59633.75, cv_mae: 40234.64, cv_r2: 0.7338 },
+      { rank: 3, model: `KNN(k=5, manhattan)`, family: `KNN`, tt_rmse: 59421.66, tt_mae: 39493.66, tt_r2: 0.7305, val_rmse: 60502.16, tvt_rmse: 60228.21, tvt_r2: 0.7232, cv_rmse: 60075.16, cv_mae: 40450.97, cv_r2: 0.7298 },
+      { rank: 4, model: `KNN(k=7, euclidean)`, family: `KNN`, tt_rmse: 61077.44, tt_mae: 40654.68, tt_r2: 0.7153, val_rmse: 61269.25, tvt_rmse: 61722.46, tvt_r2: 0.7093, cv_rmse: 60837.91, cv_mae: 41064.28, cv_r2: 0.7229 },
+      { rank: 5, model: `KNN(k=7, minkowski)`, family: `KNN`, tt_rmse: 61077.44, tt_mae: 40654.68, tt_r2: 0.7153, val_rmse: 61269.25, tvt_rmse: 61722.46, tvt_r2: 0.7093, cv_rmse: 60837.91, cv_mae: 41064.28, cv_r2: 0.7229 },
+      { rank: 6, model: `KNN(k=4, manhattan)`, family: `KNN`, tt_rmse: 60417.95, tt_mae: 39908.60, tt_r2: 0.7214, val_rmse: 61275.15, tvt_rmse: 60905.74, tvt_r2: 0.7169, cv_rmse: 60873.52, cv_mae: 40895.96, cv_r2: 0.7226 },
+      { rank: 7, model: `KNN(k=6, euclidean)`, family: `KNN`, tt_rmse: 61147.00, tt_mae: 40658.95, tt_r2: 0.7147, val_rmse: 61362.60, tvt_rmse: 62039.35, tvt_r2: 0.7063, cv_rmse: 61097.44, cv_mae: 41174.06, cv_r2: 0.7205 },
+      { rank: 8, model: `KNN(k=6, minkowski)`, family: `KNN`, tt_rmse: 61147.00, tt_mae: 40658.95, tt_r2: 0.7147, val_rmse: 61362.60, tvt_rmse: 62039.35, tvt_r2: 0.7063, cv_rmse: 61097.44, cv_mae: 41174.06, cv_r2: 0.7205 },
+      { rank: 9, model: `KNN(k=5, euclidean)`, family: `KNN`, tt_rmse: 61349.95, tt_mae: 40837.74, tt_r2: 0.7128, val_rmse: 61890.43, tvt_rmse: 62167.45, tvt_r2: 0.7051, cv_rmse: 61607.89, cv_mae: 41433.15, cv_r2: 0.7158 },
+      { rank: 10, model: `KNN(k=5, minkowski)`, family: `KNN`, tt_rmse: 61349.95, tt_mae: 40837.74, tt_r2: 0.7128, val_rmse: 61890.43, tvt_rmse: 62167.45, tvt_r2: 0.7051, cv_rmse: 61607.89, cv_mae: 41433.15, cv_r2: 0.7158 },
+      { rank: 11, model: `KNN(k=4, euclidean)`, family: `KNN`, tt_rmse: 62088.11, tt_mae: 41255.00, tt_r2: 0.7058, val_rmse: 63032.37, tvt_rmse: 62894.90, tvt_r2: 0.6981, cv_rmse: 62445.85, cv_mae: 41900.91, cv_r2: 0.7081 },
+      { rank: 12, model: `KNN(k=4, minkowski)`, family: `KNN`, tt_rmse: 62088.11, tt_mae: 41255.00, tt_r2: 0.7058, val_rmse: 63032.37, tvt_rmse: 62894.90, tvt_r2: 0.6981, cv_rmse: 62445.85, cv_mae: 41900.91, cv_r2: 0.7081 },
+      { rank: 13, model: `RandomForest(depth=6, n=150)`, family: `Random Forest`, tt_rmse: 64978.41, tt_mae: 45356.29, tt_r2: 0.6778, val_rmse: 65313.79, tvt_rmse: 65034.30, tvt_r2: 0.6772, cv_rmse: 64020.98, cv_mae: 45203.08, cv_r2: 0.6932 },
+      { rank: 14, model: `RandomForest(depth=6, n=100)`, family: `Random Forest`, tt_rmse: 65048.36, tt_mae: 45414.23, tt_r2: 0.6771, val_rmse: 65376.87, tvt_rmse: 65082.97, tvt_r2: 0.6768, cv_rmse: 64036.61, cv_mae: 45214.76, cv_r2: 0.6930 },
+      { rank: 15, model: `RandomForest(depth=6, n=50)`, family: `Random Forest`, tt_rmse: 65013.34, tt_mae: 45364.39, tt_r2: 0.6774, val_rmse: 65427.77, tvt_rmse: 65094.93, tvt_r2: 0.6766, cv_rmse: 64091.44, cv_mae: 45255.05, cv_r2: 0.6925 },
+      { rank: 16, model: `MLP(layers=(100, 50), act=relu)`, family: `Neural Network`, tt_rmse: 66151.72, tt_mae: 46825.89, tt_r2: 0.6661, val_rmse: 67328.99, tvt_rmse: 66649.53, tvt_r2: 0.6610, cv_rmse: 65314.06, cv_mae: 46218.42, cv_r2: 0.6807 },
+      { rank: 17, model: `MLP(layers=(50, 50), act=relu)`, family: `Neural Network`, tt_rmse: 66764.80, tt_mae: 47407.35, tt_r2: 0.6598, val_rmse: 67653.75, tvt_rmse: 67251.03, tvt_r2: 0.6549, cv_rmse: 65887.24, cv_mae: 46779.40, cv_r2: 0.6750 },
+      { rank: 18, model: `RandomForest(depth=5, n=150)`, family: `Random Forest`, tt_rmse: 69147.67, tt_mae: 48625.38, tt_r2: 0.6351, val_rmse: 69043.74, tvt_rmse: 69003.57, tvt_r2: 0.6366, cv_rmse: 67651.86, cv_mae: 48160.53, cv_r2: 0.6574 },
+      { rank: 19, model: `RandomForest(depth=5, n=100)`, family: `Random Forest`, tt_rmse: 69202.35, tt_mae: 48687.81, tt_r2: 0.6345, val_rmse: 69149.15, tvt_rmse: 69066.72, tvt_r2: 0.6360, cv_rmse: 67663.88, cv_mae: 48168.19, cv_r2: 0.6573 },
+      { rank: 20, model: `RandomForest(depth=5, n=50)`, family: `Random Forest`, tt_rmse: 69037.34, tt_mae: 48562.87, tt_r2: 0.6363, val_rmse: 69226.19, tvt_rmse: 69115.15, tvt_r2: 0.6355, cv_rmse: 67701.79, cv_mae: 48196.87, cv_r2: 0.6569 },
+      { rank: 21, model: `DecisionTree(depth=6)`, family: `Decision Tree`, tt_rmse: 67546.33, tt_mae: 47205.84, tt_r2: 0.6518, val_rmse: 69230.57, tvt_rmse: 68243.83, tvt_r2: 0.6446, cv_rmse: 67774.73, cv_mae: 47626.24, cv_r2: 0.6561 },
+      { rank: 22, model: `Ridge(alpha=5)`, family: `Ridge`, tt_rmse: 70044.12, tt_mae: 50657.78, tt_r2: 0.6256, val_rmse: 69789.34, tvt_rmse: 70000.78, tvt_r2: 0.6261, cv_rmse: 68629.19, cv_mae: 49665.69, cv_r2: 0.6474 },
+      { rank: 23, model: `Ridge(alpha=4)`, family: `Ridge`, tt_rmse: 70047.05, tt_mae: 50660.25, tt_r2: 0.6256, val_rmse: 69790.11, tvt_rmse: 70004.42, tvt_r2: 0.6260, cv_rmse: 68629.48, cv_mae: 49666.53, cv_r2: 0.6474 },
+      { rank: 24, model: `Ridge(alpha=3)`, family: `Ridge`, tt_rmse: 70050.02, tt_mae: 50662.75, tt_r2: 0.6255, val_rmse: 69790.92, tvt_rmse: 70008.12, tvt_r2: 0.6260, cv_rmse: 68629.80, cv_mae: 49667.41, cv_r2: 0.6474 },
+      { rank: 25, model: `Ridge(alpha=2)`, family: `Ridge`, tt_rmse: 70053.04, tt_mae: 50665.29, tt_r2: 0.6255, val_rmse: 69791.75, tvt_rmse: 70011.88, tvt_r2: 0.6259, cv_rmse: 68630.14, cv_mae: 49668.31, cv_r2: 0.6474 },
+      { rank: 26, model: `Ridge(alpha=1)`, family: `Ridge`, tt_rmse: 70056.09, tt_mae: 50667.87, tt_r2: 0.6255, val_rmse: 69792.61, tvt_rmse: 70015.71, tvt_r2: 0.6259, cv_rmse: 68630.51, cv_mae: 49669.23, cv_r2: 0.6474 },
+      { rank: 27, model: `Lasso(alpha=5)`, family: `Lasso`, tt_rmse: 70055.87, tt_mae: 50667.46, tt_r2: 0.6255, val_rmse: 69791.42, tvt_rmse: 70015.77, tvt_r2: 0.6259, cv_rmse: 68630.65, cv_mae: 49669.78, cv_r2: 0.6474 },
+      { rank: 28, model: `Lasso(alpha=4)`, family: `Lasso`, tt_rmse: 70056.53, tt_mae: 50668.07, tt_r2: 0.6255, val_rmse: 69791.84, tvt_rmse: 70016.53, tvt_r2: 0.6259, cv_rmse: 68630.69, cv_mae: 49669.86, cv_r2: 0.6474 },
+      { rank: 29, model: `Lasso(alpha=3)`, family: `Lasso`, tt_rmse: 70057.19, tt_mae: 50668.67, tt_r2: 0.6255, val_rmse: 69792.25, tvt_rmse: 70017.30, tvt_r2: 0.6259, cv_rmse: 68630.75, cv_mae: 49669.94, cv_r2: 0.6474 },
+      { rank: 30, model: `Lasso(alpha=2)`, family: `Lasso`, tt_rmse: 70057.86, tt_mae: 50669.28, tt_r2: 0.6255, val_rmse: 69792.66, tvt_rmse: 70018.06, tvt_r2: 0.6259, cv_rmse: 68630.80, cv_mae: 49670.02, cv_r2: 0.6474 },
+      { rank: 31, model: `Lasso(alpha=1)`, family: `Lasso`, tt_rmse: 70058.52, tt_mae: 50669.88, tt_r2: 0.6254, val_rmse: 69793.08, tvt_rmse: 70018.83, tvt_r2: 0.6259, cv_rmse: 68630.85, cv_mae: 49670.10, cv_r2: 0.6474 },
+      { rank: 32, model: `Ridge(alpha=0.1)`, family: `Ridge`, tt_rmse: 70058.88, tt_mae: 50670.23, tt_r2: 0.6254, val_rmse: 69793.41, tvt_rmse: 70019.21, tvt_r2: 0.6259, cv_rmse: 68630.87, cv_mae: 49670.08, cv_r2: 0.6474 },
+      { rank: 33, model: `Lasso(alpha=0.1)`, family: `Lasso`, tt_rmse: 70059.13, tt_mae: 50670.43, tt_r2: 0.6254, val_rmse: 69793.46, tvt_rmse: 70019.53, tvt_r2: 0.6259, cv_rmse: 68630.90, cv_mae: 49670.17, cv_r2: 0.6474 },
+      { rank: 34, model: `LinearRegression`, family: `Linear Regression`, tt_rmse: 70059.19, tt_mae: 50670.49, tt_r2: 0.6254, val_rmse: 69793.50, tvt_rmse: 70019.60, tvt_r2: 0.6259, cv_rmse: 68630.91, cv_mae: 49670.18, cv_r2: 0.6474 },
+      { rank: 35, model: `ElasticNet(alpha=0.1, l1=0.9)`, family: `Elastic Net`, tt_rmse: 69865.07, tt_mae: 50471.45, tt_r2: 0.6275, val_rmse: 69827.92, tvt_rmse: 69821.82, tvt_r2: 0.6280, cv_rmse: 68702.87, cv_mae: 49684.52, cv_r2: 0.6467 },
+      { rank: 36, model: `ElasticNet(alpha=0.1, l1=0.7)`, family: `Elastic Net`, tt_rmse: 70003.64, tt_mae: 50541.20, tt_r2: 0.6260, val_rmse: 70174.71, tvt_rmse: 69967.60, tvt_r2: 0.6264, cv_rmse: 69044.02, cv_mae: 49994.04, cv_r2: 0.6432 },
+      { rank: 37, model: `ElasticNet(alpha=0.1, l1=0.5)`, family: `Elastic Net`, tt_rmse: 70244.75, tt_mae: 50744.80, tt_r2: 0.6235, val_rmse: 70562.65, tvt_rmse: 70218.71, tvt_r2: 0.6237, cv_rmse: 69401.48, cv_mae: 50348.06, cv_r2: 0.6395 },
+      { rank: 38, model: `ElasticNet(alpha=0.1, l1=0.3)`, family: `Elastic Net`, tt_rmse: 70498.01, tt_mae: 50979.63, tt_r2: 0.6207, val_rmse: 70935.95, tvt_rmse: 70479.21, tvt_r2: 0.6209, cv_rmse: 69744.25, cv_mae: 50688.94, cv_r2: 0.6359 },
+      { rank: 39, model: `ElasticNet(alpha=0.1, l1=0.1)`, family: `Elastic Net`, tt_rmse: 70751.11, tt_mae: 51215.25, tt_r2: 0.6180, val_rmse: 71290.90, tvt_rmse: 70736.77, tvt_r2: 0.6182, cv_rmse: 70073.17, cv_mae: 51013.12, cv_r2: 0.6325 },
+      { rank: 40, model: `ElasticNet(alpha=1, l1=0.9)`, family: `Elastic Net`, tt_rmse: 70877.49, tt_mae: 51334.38, tt_r2: 0.6166, val_rmse: 71462.93, tvt_rmse: 70864.58, tvt_r2: 0.6168, cv_rmse: 70234.05, cv_mae: 51171.06, cv_r2: 0.6308 },
+      { rank: 41, model: `DecisionTree(depth=5)`, family: `Decision Tree`, tt_rmse: 71510.90, tt_mae: 50340.74, tt_r2: 0.6098, val_rmse: 72003.51, tvt_rmse: 72040.28, tvt_r2: 0.6040, cv_rmse: 70447.88, cv_mae: 50094.35, cv_r2: 0.6285 },
+      { rank: 42, model: `RandomForest(depth=4, n=150)`, family: `Random Forest`, tt_rmse: 72438.08, tt_mae: 51271.78, tt_r2: 0.5996, val_rmse: 72132.75, tvt_rmse: 72137.62, tvt_r2: 0.6029, cv_rmse: 70851.77, cv_mae: 50872.25, cv_r2: 0.6242 },
+      { rank: 43, model: `RandomForest(depth=4, n=100)`, family: `Random Forest`, tt_rmse: 72541.44, tt_mae: 51357.07, tt_r2: 0.5984, val_rmse: 72150.32, tvt_rmse: 72140.58, tvt_r2: 0.6029, cv_rmse: 70859.58, cv_mae: 50877.39, cv_r2: 0.6241 },
+      { rank: 44, model: `RandomForest(depth=4, n=50)`, family: `Random Forest`, tt_rmse: 72419.11, tt_mae: 51222.34, tt_r2: 0.5998, val_rmse: 72207.51, tvt_rmse: 72188.15, tvt_r2: 0.6023, cv_rmse: 70879.96, cv_mae: 50892.69, cv_r2: 0.6239 },
+      { rank: 45, model: `ElasticNet(alpha=2, l1=0.9)`, family: `Elastic Net`, tt_rmse: 72130.00, tt_mae: 52516.39, tt_r2: 0.6030, val_rmse: 73054.93, tvt_rmse: 72116.88, tvt_r2: 0.6031, cv_rmse: 71759.31, cv_mae: 52697.82, cv_r2: 0.6146 },
+      { rank: 46, model: `DecisionTree(depth=4)`, family: `Decision Tree`, tt_rmse: 73811.56, tt_mae: 52474.10, tt_r2: 0.5842, val_rmse: 74663.51, tvt_rmse: 73920.90, tvt_r2: 0.5830, cv_rmse: 73051.59, cv_mae: 52486.35, cv_r2: 0.6005 },
+      { rank: 47, model: `ElasticNet(alpha=1, l1=0.7)`, family: `Elastic Net`, tt_rmse: 73398.60, tt_mae: 53821.86, tt_r2: 0.5889, val_rmse: 74552.06, tvt_rmse: 73377.92, tvt_r2: 0.5891, cv_rmse: 73227.42, cv_mae: 54164.08, cv_r2: 0.5987 },
+      { rank: 48, model: `ElasticNet(alpha=3, l1=0.9)`, family: `Elastic Net`, tt_rmse: 73399.77, tt_mae: 53822.95, tt_r2: 0.5889, val_rmse: 74553.20, tvt_rmse: 73379.08, tvt_r2: 0.5891, cv_rmse: 73228.64, cv_mae: 54165.24, cv_r2: 0.5986 },
+      { rank: 49, model: `RandomForest(depth=3, n=150)`, family: `Random Forest`, tt_rmse: 75759.65, tt_mae: 54539.47, tt_r2: 0.5620, val_rmse: 75873.41, tvt_rmse: 75307.46, tvt_r2: 0.5672, cv_rmse: 74386.88, cv_mae: 54471.06, cv_r2: 0.5858 },
+      { rank: 50, model: `RandomForest(depth=3, n=100)`, family: `Random Forest`, tt_rmse: 75908.18, tt_mae: 54677.70, tt_r2: 0.5603, val_rmse: 75854.45, tvt_rmse: 75293.24, tvt_r2: 0.5674, cv_rmse: 74389.75, cv_mae: 54472.22, cv_r2: 0.5858 },
+      { rank: 51, model: `RandomForest(depth=3, n=50)`, family: `Random Forest`, tt_rmse: 75840.66, tt_mae: 54586.92, tt_r2: 0.5611, val_rmse: 75926.52, tvt_rmse: 75340.22, tvt_r2: 0.5668, cv_rmse: 74405.51, cv_mae: 54484.97, cv_r2: 0.5856 },
+      { rank: 52, model: `ElasticNet(alpha=4, l1=0.9)`, family: `Elastic Net`, tt_rmse: 74682.99, tt_mae: 55155.40, tt_r2: 0.5744, val_rmse: 76012.10, tvt_rmse: 74655.15, tvt_r2: 0.5747, cv_rmse: 74669.39, cv_mae: 55597.94, cv_r2: 0.5827 },
+      { rank: 53, model: `ElasticNet(alpha=1, l1=0.5)`, family: `Elastic Net`, tt_rmse: 75956.26, tt_mae: 56456.49, tt_r2: 0.5597, val_rmse: 77428.93, tvt_rmse: 75922.79, tvt_r2: 0.5601, cv_rmse: 76071.09, cv_mae: 56967.60, cv_r2: 0.5669 },
+      { rank: 54, model: `ElasticNet(alpha=5, l1=0.9)`, family: `Elastic Net`, tt_rmse: 75958.63, tt_mae: 56458.80, tt_r2: 0.5597, val_rmse: 77431.25, tvt_rmse: 75925.16, tvt_r2: 0.5601, cv_rmse: 76073.50, cv_mae: 56969.94, cv_r2: 0.5669 },
+      { rank: 55, model: `DecisionTree(depth=3)`, family: `Decision Tree`, tt_rmse: 76813.09, tt_mae: 55454.49, tt_r2: 0.5497, val_rmse: 77805.73, tvt_rmse: 76991.89, tvt_r2: 0.5476, cv_rmse: 76134.35, cv_mae: 55845.87, cv_r2: 0.5661 },
+      { rank: 56, model: `ElasticNet(alpha=2, l1=0.7)`, family: `Elastic Net`, tt_rmse: 77205.97, tt_mae: 57730.72, tt_r2: 0.5451, val_rmse: 78799.66, tvt_rmse: 77168.30, tvt_r2: 0.5456, cv_rmse: 77427.61, cv_mae: 58288.47, cv_r2: 0.5513 },
+      { rank: 57, model: `ElasticNet(alpha=1, l1=0.3)`, family: `Elastic Net`, tt_rmse: 78416.00, tt_mae: 58980.19, tt_r2: 0.5308, val_rmse: 80113.71, tvt_rmse: 78375.27, tvt_r2: 0.5312, cv_rmse: 78727.64, cv_mae: 59574.98, cv_r2: 0.5361 },
+      { rank: 58, model: `RandomForest(depth=2, n=150)`, family: `Random Forest`, tt_rmse: 82028.28, tt_mae: 60873.13, tt_r2: 0.4865, val_rmse: 81706.15, tvt_rmse: 81572.97, tvt_r2: 0.4922, cv_rmse: 80787.98, cv_mae: 60477.55, cv_r2: 0.5115 },
+      { rank: 59, model: `RandomForest(depth=2, n=100)`, family: `Random Forest`, tt_rmse: 82134.76, tt_mae: 60958.89, tt_r2: 0.4852, val_rmse: 81695.75, tvt_rmse: 81564.79, tvt_r2: 0.4923, cv_rmse: 80789.23, cv_mae: 60478.36, cv_r2: 0.5114 },
+      { rank: 60, model: `RandomForest(depth=2, n=50)`, family: `Random Forest`, tt_rmse: 82075.26, tt_mae: 60912.01, tt_r2: 0.4859, val_rmse: 81723.70, tvt_rmse: 81622.80, tvt_r2: 0.4916, cv_rmse: 80804.15, cv_mae: 60491.60, cv_r2: 0.5113 },
+      { rank: 61, model: `ElasticNet(alpha=1, l1=0.1)`, family: `Elastic Net`, tt_rmse: 80694.95, tt_mae: 61270.51, tt_r2: 0.5031, val_rmse: 82562.87, tvt_rmse: 80650.55, tvt_r2: 0.5036, cv_rmse: 81149.22, cv_mae: 61908.57, cv_r2: 0.5072 },
+      { rank: 62, model: `ElasticNet(alpha=3, l1=0.7)`, family: `Elastic Net`, tt_rmse: 80696.10, tt_mae: 61271.63, tt_r2: 0.5031, val_rmse: 82564.00, tvt_rmse: 80651.70, tvt_r2: 0.5036, cv_rmse: 81150.36, cv_mae: 61909.66, cv_r2: 0.5072 },
+      { rank: 63, model: `DecisionTree(depth=2)`, family: `Decision Tree`, tt_rmse: 83027.75, tt_mae: 61644.40, tt_r2: 0.4739, val_rmse: 83168.53, tvt_rmse: 83046.17, tvt_r2: 0.4737, cv_rmse: 82256.94, cv_mae: 61639.99, cv_r2: 0.4935 },
+      { rank: 64, model: `ElasticNet(alpha=2, l1=0.5)`, family: `Elastic Net`, tt_rmse: 81758.43, tt_mae: 62306.41, tt_r2: 0.4899, val_rmse: 83696.90, tvt_rmse: 81713.03, tvt_r2: 0.4905, cv_rmse: 82269.84, cv_mae: 62961.65, cv_r2: 0.4935 },
+      { rank: 65, model: `ElasticNet(alpha=4, l1=0.7)`, family: `Elastic Net`, tt_rmse: 83732.52, tt_mae: 64179.86, tt_r2: 0.4650, val_rmse: 85790.36, tvt_rmse: 83686.20, tvt_r2: 0.4656, cv_rmse: 84337.61, cv_mae: 64875.27, cv_r2: 0.4677 },
+      { rank: 66, model: `ElasticNet(alpha=2, l1=0.3)`, family: `Elastic Net`, tt_rmse: 85511.72, tt_mae: 65828.20, tt_r2: 0.4420, val_rmse: 87666.54, tvt_rmse: 85465.37, tvt_r2: 0.4426, cv_rmse: 86189.93, cv_mae: 66564.76, cv_r2: 0.4441 },
+      { rank: 67, model: `ElasticNet(alpha=3, l1=0.5)`, family: `Elastic Net`, tt_rmse: 86335.72, tt_mae: 66582.42, tt_r2: 0.4312, val_rmse: 88532.45, tvt_rmse: 86289.57, tvt_r2: 0.4318, cv_rmse: 87044.61, cv_mae: 67336.18, cv_r2: 0.4330 },
+      { rank: 68, model: `ElasticNet(alpha=5, l1=0.7)`, family: `Elastic Net`, tt_rmse: 86336.76, tt_mae: 66583.37, tt_r2: 0.4312, val_rmse: 88533.49, tvt_rmse: 86290.61, tvt_r2: 0.4318, cv_rmse: 87045.64, cv_mae: 67337.13, cv_r2: 0.4330 },
+      { rank: 69, model: `ElasticNet(alpha=2, l1=0.1)`, family: `Elastic Net`, tt_rmse: 88568.03, tt_mae: 68599.13, tt_r2: 0.4014, val_rmse: 90870.27, tvt_rmse: 88522.97, tvt_r2: 0.4020, cv_rmse: 89351.62, cv_mae: 69393.67, cv_r2: 0.4025 },
+      { rank: 70, model: `ElasticNet(alpha=4, l1=0.5)`, family: `Elastic Net`, tt_rmse: 89882.65, tt_mae: 69774.53, tt_r2: 0.3835, val_rmse: 92242.03, tvt_rmse: 89838.57, tvt_r2: 0.3841, cv_rmse: 90705.03, cv_mae: 70582.39, cv_r2: 0.3843 },
+      { rank: 71, model: `ElasticNet(alpha=3, l1=0.3)`, family: `Elastic Net`, tt_rmse: 90492.93, tt_mae: 70317.14, tt_r2: 0.3751, val_rmse: 92877.75, tvt_rmse: 90449.36, tvt_r2: 0.3757, cv_rmse: 91332.19, cv_mae: 71129.96, cv_r2: 0.3758 },
+      { rank: 72, model: `ElasticNet(alpha=5, l1=0.5)`, family: `Elastic Net`, tt_rmse: 92671.91, tt_mae: 72234.29, tt_r2: 0.3446, val_rmse: 95142.15, tvt_rmse: 92630.50, tvt_r2: 0.3452, cv_rmse: 93565.92, cv_mae: 73066.26, cv_r2: 0.3448 },
+      { rank: 73, model: `ElasticNet(alpha=3, l1=0.1)`, family: `Elastic Net`, tt_rmse: 93622.90, tt_mae: 73064.81, tt_r2: 0.3311, val_rmse: 96128.06, tvt_rmse: 93582.56, tvt_r2: 0.3317, cv_rmse: 94538.41, cv_mae: 73902.10, cv_r2: 0.3312 },
+      { rank: 74, model: `ElasticNet(alpha=4, l1=0.3)`, family: `Elastic Net`, tt_rmse: 94069.61, tt_mae: 73453.95, tt_r2: 0.3247, val_rmse: 96590.67, tvt_rmse: 94029.80, tvt_r2: 0.3253, cv_rmse: 94994.71, cv_mae: 74292.71, cv_r2: 0.3247 },
+      { rank: 75, model: `ElasticNet(alpha=5, l1=0.3)`, family: `Elastic Net`, tt_rmse: 96737.99, tt_mae: 75765.48, tt_r2: 0.2859, val_rmse: 99348.31, tvt_rmse: 96701.64, tvt_r2: 0.2864, cv_rmse: 97714.64, cv_mae: 76608.57, cv_r2: 0.2855 },
+      { rank: 76, model: `ElasticNet(alpha=4, l1=0.1)`, family: `Elastic Net`, tt_rmse: 97063.84, tt_mae: 76046.12, tt_r2: 0.2810, val_rmse: 99684.42, tvt_rmse: 97027.94, tvt_r2: 0.2816, cv_rmse: 98046.16, cv_mae: 76889.44, cv_r2: 0.2806 },
+      { rank: 77, model: `ElasticNet(alpha=5, l1=0.1)`, family: `Elastic Net`, tt_rmse: 99541.98, tt_mae: 78173.66, tt_r2: 0.2439, val_rmse: 102236.38, tvt_rmse: 99509.72, tvt_r2: 0.2443, cv_rmse: 100563.19, cv_mae: 79012.32, cv_r2: 0.2432 },
+      { rank: 78, model: `MLP(layers=(100,), act=relu)`, family: `Neural Network`, tt_rmse: 133029.38, tt_mae: 106379.59, tt_r2: -0.3505, val_rmse: 161303.18, tvt_rmse: 158167.19, tvt_r2: -0.9091, cv_rmse: 161440.33, cv_mae: 133100.81, cv_r2: -0.9508 },
+      { rank: 79, model: `MLP(layers=(50,), act=relu)`, family: `Neural Network`, tt_rmse: 179406.18, tt_mae: 151164.28, tt_r2: -1.4562, val_rmse: 200085.11, tvt_rmse: 196365.75, tvt_r2: -1.9426, cv_rmse: 198558.79, cv_mae: 169506.82, cv_r2: -1.9509 },
+      { rank: 80, model: `MLP(layers=(100,), act=tanh)`, family: `Neural Network`, tt_rmse: 233196.91, tt_mae: 203164.71, tt_r2: -3.1499, val_rmse: 238293.75, tvt_rmse: 233591.11, tvt_r2: -3.1640, cv_rmse: 235621.25, cv_mae: 205312.44, cv_r2: -3.1554 },
+      { rank: 81, model: `MLP(layers=(50,), act=tanh)`, family: `Neural Network`, tt_rmse: 234216.05, tt_mae: 204331.75, tt_r2: -3.1863, val_rmse: 239761.17, tvt_rmse: 235062.01, tvt_r2: -3.2166, cv_rmse: 237054.97, cv_mae: 206957.20, cv_r2: -3.2062 },
+      { rank: 82, model: `MLP(layers=(50, 50), act=tanh)`, family: `Neural Network`, tt_rmse: 234218.93, tt_mae: 204338.98, tt_r2: -3.1864, val_rmse: 239119.08, tvt_rmse: 234418.93, tvt_r2: -3.1935, cv_rmse: 237135.20, cv_mae: 207049.65, cv_r2: -3.2090 },
+      { rank: 83, model: `MLP(layers=(100, 50), act=tanh)`, family: `Neural Network`, tt_rmse: 234220.27, tt_mae: 204340.51, tt_r2: -3.1864, val_rmse: 239602.54, tvt_rmse: 234903.32, tvt_r2: -3.2109, cv_rmse: 237149.51, cv_mae: 207066.04, cv_r2: -3.2095 }
+    ];
+
+    const BEST_PER_FAMILY = [
+      MODELS_DATA[0],  // KNN(k=7, manhattan)
+      MODELS_DATA[12], // RandomForest(depth=6, n=150)
+      MODELS_DATA[15], // MLP(layers=(100, 50), act=relu)
+      MODELS_DATA[20], // DecisionTree(depth=6)
+      MODELS_DATA[21], // Ridge(alpha=5)
+      MODELS_DATA[26], // Lasso(alpha=5)
+      MODELS_DATA[33], // LinearRegression
+      MODELS_DATA[34]  // ElasticNet(alpha=0.1, l1=0.9)
+    ];
+
+    // Illustrative Product UI Scenarios grounded in the 12 California Housing predictors
+    const UI_PROFILES = {
+      coastal: {
+        location: `San Mateo Coastal Corridor · Block Group Prototype`,
+        specs: [
+          { key: `Median Income`, val: `$6.82 × $10k` },
+          { key: `Housing Median Age`, val: `34 yrs` },
+          { key: `Ocean Proximity`, val: `NEAR OCEAN` },
+          { key: `Avg Rooms / House`, val: `5.9 rooms` },
+          { key: `Households`, val: `412` },
+          { key: `Coordinates`, val: `37.54° N, 122.31° W` }
+        ],
+        comps: [
+          { id: `Tract #1042`, sub: `NEAR OCEAN · Age 33 · Income $6.78`, price: 438000, l1: `0.24σ`, e_rank: 1, deltas: [
+            { f: `Median Income`, d: `−$0.04 × $10k (0.02σ)` },
+            { f: `Housing Age`, d: `−1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.07σ)` },
+            { f: `Room Density`, d: `+0.1 rooms/hh (0.07σ)` }
+          ]},
+          { id: `Tract #1088`, sub: `NEAR OCEAN · Age 36 · Income $6.95`, price: 446200, l1: `0.31σ`, e_rank: 2, deltas: [
+            { f: `Median Income`, d: `+$0.13 × $10k (0.07σ)` },
+            { f: `Housing Age`, d: `+2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.01° offset (0.04σ)` },
+            { f: `Room Density`, d: `−0.1 rooms/hh (0.04σ)` }
+          ]},
+          { id: `Tract #0971`, sub: `NEAR OCEAN · Age 31 · Income $6.61`, price: 419500, l1: `0.38σ`, e_rank: 4, deltas: [
+            { f: `Median Income`, d: `−$0.21 × $10k (0.11σ)` },
+            { f: `Housing Age`, d: `−3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.01° offset (0.03σ)` },
+            { f: `Room Density`, d: `0.0 rooms/hh (0.00σ)` }
+          ]},
+          { id: `Tract #1134`, sub: `NEAR OCEAN · Age 35 · Income $6.50`, price: 412800, l1: `0.42σ`, e_rank: 3, deltas: [
+            { f: `Median Income`, d: `−$0.32 × $10k (0.17σ)` },
+            { f: `Housing Age`, d: `+1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.03° offset (0.11σ)` },
+            { f: `Room Density`, d: `+0.2 rooms/hh (0.06σ)` }
+          ]},
+          { id: `Tract #0915`, sub: `NEAR OCEAN · Age 38 · Income $7.04`, price: 451000, l1: `0.49σ`, e_rank: 6, deltas: [
+            { f: `Median Income`, d: `+$0.22 × $10k (0.12σ)` },
+            { f: `Housing Age`, d: `+4 yrs (0.32σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.01° offset (0.03σ)` },
+            { f: `Room Density`, d: `0.0 rooms/hh (0.02σ)` }
+          ]},
+          { id: `Tract #1209`, sub: `NEAR OCEAN · Age 32 · Income $6.44`, price: 398400, l1: `0.55σ`, e_rank: 5, deltas: [
+            { f: `Median Income`, d: `−$0.38 × $10k (0.20σ)` },
+            { f: `Housing Age`, d: `−2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.04° offset (0.14σ)` },
+            { f: `Room Density`, d: `−0.1 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #1011`, sub: `NEAR OCEAN · Age 37 · Income $6.71`, price: 425600, l1: `0.59σ`, e_rank: 7, deltas: [
+            { f: `Median Income`, d: `−$0.11 × $10k (0.06σ)` },
+            { f: `Housing Age`, d: `+3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.05° offset (0.19σ)` },
+            { f: `Room Density`, d: `+0.3 rooms/hh (0.10σ)` }
+          ]}
+        ]
+      },
+      suburban: {
+        location: `East Bay Inner Ring · Block Group Prototype`,
+        specs: [
+          { key: `Median Income`, val: `$4.65 × $10k` },
+          { key: `Housing Median Age`, val: `28 yrs` },
+          { key: `Ocean Proximity`, val: `<1H OCEAN` },
+          { key: `Avg Rooms / House`, val: `5.2 rooms` },
+          { key: `Households`, val: `538` },
+          { key: `Coordinates`, val: `37.68° N, 122.09° W` }
+        ],
+        comps: [
+          { id: `Tract #3412`, sub: `<1H OCEAN · Age 27 · Income $4.61`, price: 248900, l1: `0.19σ`, e_rank: 1, deltas: [
+            { f: `Median Income`, d: `−$0.04 × $10k (0.02σ)` },
+            { f: `Housing Age`, d: `−1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.06σ)` },
+            { f: `Room Density`, d: `0.0 rooms/hh (0.03σ)` }
+          ]},
+          { id: `Tract #3489`, sub: `<1H OCEAN · Age 29 · Income $4.79`, price: 256400, l1: `0.26σ`, e_rank: 2, deltas: [
+            { f: `Median Income`, d: `+$0.14 × $10k (0.07σ)` },
+            { f: `Housing Age`, d: `+1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.07σ)` },
+            { f: `Room Density`, d: `+0.1 rooms/hh (0.04σ)` }
+          ]},
+          { id: `Tract #3304`, sub: `<1H OCEAN · Age 30 · Income $4.52`, price: 239200, l1: `0.33σ`, e_rank: 4, deltas: [
+            { f: `Median Income`, d: `−$0.13 × $10k (0.07σ)` },
+            { f: `Housing Age`, d: `+2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.06σ)` },
+            { f: `Room Density`, d: `−0.1 rooms/hh (0.04σ)` }
+          ]},
+          { id: `Tract #3521`, sub: `<1H OCEAN · Age 26 · Income $4.84`, price: 263000, l1: `0.39σ`, e_rank: 3, deltas: [
+            { f: `Median Income`, d: `+$0.19 × $10k (0.10σ)` },
+            { f: `Housing Age`, d: `−2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.03° offset (0.09σ)` },
+            { f: `Room Density`, d: `+0.1 rooms/hh (0.04σ)` }
+          ]},
+          { id: `Tract #3198`, sub: `<1H OCEAN · Age 31 · Income $4.49`, price: 234800, l1: `0.44σ`, e_rank: 6, deltas: [
+            { f: `Median Income`, d: `−$0.16 × $10k (0.08σ)` },
+            { f: `Housing Age`, d: `+3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.07σ)` },
+            { f: `Room Density`, d: `−0.2 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #3607`, sub: `<1H OCEAN · Age 25 · Income $4.70`, price: 251500, l1: `0.48σ`, e_rank: 5, deltas: [
+            { f: `Median Income`, d: `+$0.05 × $10k (0.03σ)` },
+            { f: `Housing Age`, d: `−3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.04° offset (0.14σ)` },
+            { f: `Room Density`, d: `+0.2 rooms/hh (0.07σ)` }
+          ]},
+          { id: `Tract #3275`, sub: `<1H OCEAN · Age 29 · Income $4.38`, price: 229600, l1: `0.53σ`, e_rank: 7, deltas: [
+            { f: `Median Income`, d: `−$0.27 × $10k (0.14σ)` },
+            { f: `Housing Age`, d: `+1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.06° offset (0.21σ)` },
+            { f: `Room Density`, d: `−0.3 rooms/hh (0.10σ)` }
+          ]}
+        ]
+      },
+      inland: {
+        location: `Central Valley Residential · Block Group Prototype`,
+        specs: [
+          { key: `Median Income`, val: `$3.18 × $10k` },
+          { key: `Housing Median Age`, val: `21 yrs` },
+          { key: `Ocean Proximity`, val: `INLAND` },
+          { key: `Avg Rooms / House`, val: `5.4 rooms` },
+          { key: `Households`, val: `485` },
+          { key: `Coordinates`, val: `36.78° N, 119.79° W` }
+        ],
+        comps: [
+          { id: `Tract #6810`, sub: `INLAND · Age 20 · Income $3.15`, price: 118400, l1: `0.21σ`, e_rank: 1, deltas: [
+            { f: `Median Income`, d: `−$0.03 × $10k (0.02σ)` },
+            { f: `Housing Age`, d: `−1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.06σ)` },
+            { f: `Room Density`, d: `+0.1 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #6844`, sub: `INLAND · Age 22 · Income $3.29`, price: 124600, l1: `0.27σ`, e_rank: 2, deltas: [
+            { f: `Median Income`, d: `+$0.11 × $10k (0.06σ)` },
+            { f: `Housing Age`, d: `+1 yr (0.08σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.03° offset (0.09σ)` },
+            { f: `Room Density`, d: `0.0 rooms/hh (0.04σ)` }
+          ]},
+          { id: `Tract #6723`, sub: `INLAND · Age 19 · Income $3.08`, price: 112900, l1: `0.34σ`, e_rank: 4, deltas: [
+            { f: `Median Income`, d: `−$0.10 × $10k (0.05σ)` },
+            { f: `Housing Age`, d: `−2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.08σ)` },
+            { f: `Room Density`, d: `−0.1 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #6901`, sub: `INLAND · Age 23 · Income $3.34`, price: 129800, l1: `0.39σ`, e_rank: 3, deltas: [
+            { f: `Median Income`, d: `+$0.16 × $10k (0.08σ)` },
+            { f: `Housing Age`, d: `+2 yrs (0.16σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.03° offset (0.10σ)` },
+            { f: `Room Density`, d: `+0.1 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #6690`, sub: `INLAND · Age 18 · Income $3.02`, price: 109500, l1: `0.45σ`, e_rank: 6, deltas: [
+            { f: `Median Income`, d: `−$0.16 × $10k (0.08σ)` },
+            { f: `Housing Age`, d: `−3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.02° offset (0.08σ)` },
+            { f: `Room Density`, d: `−0.1 rooms/hh (0.05σ)` }
+          ]},
+          { id: `Tract #6955`, sub: `INLAND · Age 21 · Income $3.41`, price: 131200, l1: `0.50σ`, e_rank: 5, deltas: [
+            { f: `Median Income`, d: `+$0.23 × $10k (0.12σ)` },
+            { f: `Housing Age`, d: `0 yrs (0.00σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.08° offset (0.28σ)` },
+            { f: `Room Density`, d: `+0.3 rooms/hh (0.10σ)` }
+          ]},
+          { id: `Tract #6788`, sub: `INLAND · Age 24 · Income $3.12`, price: 116100, l1: `0.56σ`, e_rank: 7, deltas: [
+            { f: `Median Income`, d: `−$0.06 × $10k (0.03σ)` },
+            { f: `Housing Age`, d: `+3 yrs (0.24σ)` },
+            { f: `Ocean Proximity`, d: `Exact match (0.00σ)` },
+            { f: `Spatial Coords`, d: `0.06° offset (0.21σ)` },
+            { f: `Room Density`, d: `−0.2 rooms/hh (0.08σ)` }
+          ]}
+        ]
+      }
+    };
+
+    let activeProfile = 'coastal';
+    let activeMode = 'k7_manhattan';
+    let activeCompIndex = 0;
+    let familyChartInstance = null;
+    let knnChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function formatCurrency(val) {
+      return `$` + Number(val).toLocaleString(`en-US`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatWholeCurrency(val) {
+      return `$` + Math.round(val).toLocaleString(`en-US`);
+    }
+
+    function selectProfile(profileKey) {
+      activeProfile = profileKey;
+      activeCompIndex = 0;
+      document.querySelectorAll(`[data-profile]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.profile === profileKey ? `true` : `false`);
+      });
+      renderExplainerUI();
+    }
+
+    function selectMode(modeKey) {
+      activeMode = modeKey;
+      activeCompIndex = 0;
+      document.querySelectorAll(`[data-mode]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.mode === modeKey ? `true` : `false`);
+      });
+      renderExplainerUI();
+    }
+
+    function selectComp(idx) {
+      activeCompIndex = idx;
+      renderExplainerUI();
+    }
+
+    function renderExplainerUI() {
+      const profile = UI_PROFILES[activeProfile];
+      if (!profile) return;
+
+      let displayComps = profile.comps.slice();
+      let kCount = 7;
+      let modeCaption = `Predicted Median Value (Mean of 7 Manhattan Comps)`;
+      let errorBand = `Empirical uncertainty: ±$59,481.93 (100×5-Fold CV RMSE · R² 0.7351)`;
+      let weightText = `Equal Weight: 14.3% each (1/7)`;
+
+      if (activeMode === `k5_manhattan`) {
+        kCount = 5;
+        displayComps = profile.comps.slice(0, 5);
+        modeCaption = `Predicted Median Value (Mean of 5 Manhattan Comps)`;
+        errorBand = `Empirical uncertainty: ±$60,075.16 (100×5-Fold CV RMSE · R² 0.7298)`;
+        weightText = `Equal Weight: 20.0% each (1/5)`;
+      } else if (activeMode === `k7_euclidean`) {
+        kCount = 7;
+        displayComps = profile.comps.slice().sort(function (a, b) { return a.e_rank - b.e_rank; });
+        modeCaption = `Predicted Median Value (Mean of 7 Euclidean Comps)`;
+        errorBand = `Empirical uncertainty: ±$60,837.91 (100×5-Fold CV RMSE · R² 0.7229)`;
+        weightText = `Equal Weight: 14.3% each (1/7 · L2 Order)`;
+      }
+
+      if (activeCompIndex >= displayComps.length) {
+        activeCompIndex = 0;
+      }
+
+      const avgPrice = displayComps.reduce(function (sum, c) { return sum + c.price; }, 0) / displayComps.length;
+
+      const elPrice = document.getElementById(`ui-predicted-price`);
+      const elCaption = document.getElementById(`ui-mode-caption`);
+      const elLoc = document.getElementById(`ui-profile-location`);
+      const elBand = document.getElementById(`ui-error-band`);
+      const elHeading = document.getElementById(`ui-comps-heading`);
+      const elWeight = document.getElementById(`ui-weight-badge`);
+      const elSpecs = document.getElementById(`ui-subject-specs`);
+      const elList = document.getElementById(`ui-comps-list`);
+
+      if (elPrice) elPrice.textContent = formatWholeCurrency(avgPrice);
+      if (elCaption) elCaption.textContent = modeCaption;
+      if (elLoc) elLoc.textContent = profile.location;
+      if (elBand) elBand.textContent = errorBand;
+      if (elHeading) elHeading.textContent = kCount + ` Nearest Comparable Neighborhoods`;
+      if (elWeight) elWeight.textContent = weightText;
+
+      if (elSpecs) {
+        elSpecs.innerHTML = profile.specs.map(function (s) {
+          return `<li class="feature-spec-item"><span class="spec-key">${s.key}</span><span class="spec-val">${s.val}</span></li>`;
+        }).join(``);
+      }
+
+      if (elList) {
+        elList.innerHTML = displayComps.map(function (c, idx) {
+          const selectedCls = idx === activeCompIndex ? ` is-selected` : ``;
+          const distLabel = activeMode === `k7_euclidean` ? `L2 Rank #` + c.e_rank : `L1 Dist: ` + c.l1;
+          return `<button type="button" class="comp-card${selectedCls}" onclick="selectComp(${idx})" aria-pressed="${idx === activeCompIndex}">
+            <span class="comp-rank">#${idx + 1}</span>
+            <span>
+              <span class="comp-meta-title">${c.id}</span>
+              <span class="comp-meta-sub">${c.sub}</span>
+            </span>
+            <span class="comp-price-col">
+              <span class="comp-price">${formatWholeCurrency(c.price)}</span>
+              <span class="comp-dist">${distLabel}</span>
+            </span>
+          </button>`;
+        }).join(``);
+      }
+
+      const activeComp = displayComps[activeCompIndex];
+      const elInspTitle = document.getElementById(`ui-inspector-title`);
+      const elInspDist = document.getElementById(`ui-inspector-dist`);
+      const elInspRows = document.getElementById(`ui-inspector-rows`);
+      if (activeComp && elInspTitle && elInspDist && elInspRows) {
+        elInspTitle.textContent = activeComp.id + ` · Feature Alignment`;
+        elInspDist.textContent = activeMode === `k7_euclidean` ? `L2 Order #` + activeComp.e_rank : `Total L1: ` + activeComp.l1;
+        elInspRows.innerHTML = activeComp.deltas.map(function (d) {
+          return `<div class="l1-delta-row"><span>${d.f}</span><span class="l1-delta-val">${d.d}</span></div>`;
+        }).join(``);
+      }
+    }
+
+    function renderBestFamilyTable() {
+      const tbody = document.getElementById(`best-family-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = BEST_PER_FAMILY.map(function (m, idx) {
+        const cls = idx === 0 ? ` class="winner-row"` : ``;
+        return `<tr${cls}>
+          <td>${m.model}</td>
+          <td class="num">${formatCurrency(m.tt_rmse)}</td>
+          <td class="num">${formatCurrency(m.tt_mae)}</td>
+          <td class="num">${m.tt_r2.toFixed(4)}</td>
+          <td class="num">${formatCurrency(m.val_rmse)}</td>
+          <td class="num">${formatCurrency(m.tvt_rmse)}</td>
+          <td class="num">${m.tvt_r2.toFixed(4)}</td>
+          <td class="num">${formatCurrency(m.cv_rmse)}</td>
+          <td class="num">${formatCurrency(m.cv_mae)}</td>
+          <td class="num">${m.cv_r2.toFixed(4)}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function updateFamilyChart(metricKey) {
+      document.querySelectorAll(`[data-metric]`).forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.metric === metricKey ? `true` : `false`);
+      });
+
+      const subEl = document.getElementById(`chart-family-sub`);
+      let values = [];
+      let labelText = ``;
+      let isR2 = false;
+
+      if (metricKey === `CV_RMSE_Mean`) {
+        values = BEST_PER_FAMILY.map(function (m) { return m.cv_rmse; });
+        labelText = `100×5-Fold CV Mean RMSE ($)`;
+        if (subEl) subEl.textContent = `Sorted by 100×5-Fold CV Mean RMSE (lower is better)`;
+      } else if (metricKey === `TT_RMSE`) {
+        values = BEST_PER_FAMILY.map(function (m) { return m.tt_rmse; });
+        labelText = `Train/Test Holdout RMSE ($)`;
+        if (subEl) subEl.textContent = `80/20 Train/Test RMSE across best model per family (lower is better)`;
+      } else if (metricKey === `CV_R2_Mean`) {
+        values = BEST_PER_FAMILY.map(function (m) { return m.cv_r2; });
+        labelText = `100×5-Fold CV Mean R²`;
+        isR2 = true;
+        if (subEl) subEl.textContent = `100×5-Fold CV Mean R² across best model per family (higher is better)`;
+      } else if (metricKey === `CV_MAE_Mean`) {
+        values = BEST_PER_FAMILY.map(function (m) { return m.cv_mae; });
+        labelText = `100×5-Fold CV Mean MAE ($)`;
+        if (subEl) subEl.textContent = `100×5-Fold CV Mean MAE across best model per family (lower is better)`;
+      }
+
+      const canvas = document.getElementById(`familyChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getCssToken(`--data-1`);
+      const cSage = getCssToken(`--data-2`);
+      const cRose = getCssToken(`--data-3`);
+      const cContext = getCssToken(`--data-context`);
+      const cInk = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      const bgColors = BEST_PER_FAMILY.map(function (m, idx) {
+        if (idx === 0) return cPrimary;
+        if (idx === 1) return cSage;
+        if (idx === 2) return cRose;
+        return cContext;
+      });
+
+      const labels = BEST_PER_FAMILY.map(function (m) {
+        return m.model
+          .replace(`RandomForest`, `RF`)
+          .replace(`DecisionTree`, `DTree`)
+          .replace(`LinearRegression`, `LinearReg`)
+          .replace(`ElasticNet`, `Elastic`);
+      });
+
+      if (familyChartInstance) {
+        familyChartInstance.destroy();
+      }
+
+      familyChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: labelText,
+            data: values,
+            backgroundColor: bgColors,
+            borderRadius: 3,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return isR2
+                    ? ` R²: ` + Number(ctx.parsed.x).toFixed(4)
+                    : ` ` + formatCurrency(ctx.parsed.x);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: isR2 ? 0.55 : 35000,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `IBM Plex Mono`, size: 11 },
+                callback: function (val) {
+                  return isR2 ? Number(val).toFixed(2) : `$` + Math.round(val / 1000) + `k`;
+                }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `IBM Plex Mono`, size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderKnnChart() {
+      const canvas = document.getElementById(`knnChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getCssToken(`--data-1`);
+      const cSage = getCssToken(`--data-2`);
+      const cInk = getCssToken(`--on-surface`);
+      const cMuted = getCssToken(`--on-surface-variant`);
+      const cGrid = getCssToken(`--outline-variant`);
+
+      const kValues = [`k = 4`, `k = 5`, `k = 6`, `k = 7`];
+      const manhattanSeries = [60873.52, 60075.16, 59633.75, 59481.93];
+      const euclideanSeries = [62445.85, 61607.89, 61097.44, 60837.91];
+
+      if (knnChartInstance) {
+        knnChartInstance.destroy();
+      }
+
+      knnChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: kValues,
+          datasets: [
+            {
+              label: `Manhattan (L1)`,
+              data: manhattanSeries,
+              borderColor: cPrimary,
+              backgroundColor: cPrimary,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              tension: 0.15
+            },
+            {
+              label: `Euclidean / Minkowski (p=2)`,
+              data: euclideanSeries,
+              borderColor: cSage,
+              backgroundColor: cSage,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              tension: 0.15
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              align: `start`,
+              labels: {
+                color: cInk,
+                boxWidth: 14,
+                font: { family: `Plus Jakarta Sans`, size: 12 }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ` ` + ctx.dataset.label + `: ` + formatCurrency(ctx.parsed.y);
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 59000,
+              max: 63000,
+              grid: { color: cGrid },
+              ticks: {
+                color: cMuted,
+                font: { family: `IBM Plex Mono`, size: 11 },
+                callback: function (val) { return `$` + (val / 1000).toFixed(1) + `k`; }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: `IBM Plex Mono`, size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleBenchmarkDrawer() {
+      const btn = document.getElementById(`toggle-benchmark-btn`);
+      const label = document.getElementById(`toggle-benchmark-label`);
+      const drawer = document.getElementById(`benchmark-drawer`);
+      if (!btn || !drawer || !label) return;
+
+      const isExpanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, isExpanded ? `false` : `true`);
+      if (isExpanded) {
+        drawer.hidden = true;
+        label.textContent = `Show All 83 Models`;
+      } else {
+        drawer.hidden = false;
+        label.textContent = `Hide Full 83-Model Table`;
+        renderFullTable();
+      }
+    }
+
+    function renderFullTable() {
+      const searchEl = document.getElementById(`model-search`);
+      const familyEl = document.getElementById(`family-filter`);
+      const sortEl = document.getElementById(`sort-select`);
+      const countEl = document.getElementById(`full-table-count`);
+      const tbody = document.getElementById(`full-benchmark-tbody`);
+      if (!tbody) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const fam = familyEl ? familyEl.value : `ALL`;
+      const sortKey = sortEl ? sortEl.value : `CV_RMSE_Mean`;
+
+      let filtered = MODELS_DATA.filter(function (m) {
+        const matchFam = fam === `ALL` || m.family === fam;
+        const matchQuery = !query || m.model.toLowerCase().indexOf(query) !== -1 || m.family.toLowerCase().indexOf(query) !== -1;
+        return matchFam && matchQuery;
+      });
+
+      filtered.sort(function (a, b) {
+        if (sortKey === `TT_RMSE`) return a.tt_rmse - b.tt_rmse;
+        if (sortKey === `TVT_Test_RMSE`) return a.tvt_rmse - b.tvt_rmse;
+        if (sortKey === `CV_R2_Mean`) return b.cv_r2 - a.cv_r2;
+        if (sortKey === `CV_MAE_Mean`) return a.cv_mae - b.cv_mae;
+        return a.cv_rmse - b.cv_rmse;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ` + filtered.length + ` of ` + MODELS_DATA.length + ` configurations`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:2rem; color:var(--on-surface-variant);">No matching configurations found. Clear your search filter to view all 83 models.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (m) {
+        const cls = m.rank === 1 ? ` class="winner-row"` : ``;
+        return `<tr${cls}>
+          <td class="num">${m.rank}</td>
+          <td>${m.model}</td>
+          <td><span class="family-badge">${m.family}</span></td>
+          <td class="num">${formatCurrency(m.tt_rmse)}</td>
+          <td class="num">${formatCurrency(m.tt_mae)}</td>
+          <td class="num">${m.tt_r2.toFixed(4)}</td>
+          <td class="num">${formatCurrency(m.val_rmse)}</td>
+          <td class="num">${formatCurrency(m.tvt_rmse)}</td>
+          <td class="num">${m.tvt_r2.toFixed(4)}</td>
+          <td class="num">${formatCurrency(m.cv_rmse)}</td>
+          <td class="num">${formatCurrency(m.cv_mae)}</td>
+          <td class="num">${m.cv_r2.toFixed(4)}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      renderExplainerUI();
+      renderBestFamilyTable();
+      updateFamilyChart(`CV_RMSE_Mean`);
+      renderKnnChart();
+    });
+  </script>
+</body>
+</html>
