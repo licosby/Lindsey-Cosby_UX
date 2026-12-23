@@ -2,9 +2,9 @@
 
 Portfolio showcasing high-stakes hardware HMIs, explainable clinical AI interfaces, local-first smart-home systems, and empirical ML/data case studies.
 
-**Live Portfolio:** `[Add your live Netlify URL here after deploy]`  
+**Live Portfolio:** [Lindsey-Cosby-Portfolio](https://lindsey-cosby-portfolio.netlify.app)
 **Email:** [lindsey.cosby.ux@gmail.com](mailto:lindsey.cosby.ux@gmail.com)  
-**GitHub:** [[suspicious link removed]]([suspicious link removed])  
+**GitHub:** [github.com/licosby](https://github.com/licosby)
 **LinkedIn:** [linkedin.com/in/lindsey-cosby-a41293458](https://www.linkedin.com/in/lindsey-cosby-a41293458/)
 
 ---
