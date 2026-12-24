@@ -603,6 +603,122 @@
       gap: var(--space-xs);
     }
 
+    .resume-drawer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .resume-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs) var(--space-md);
+      margin-top: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .resume-contact-row a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .resume-contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-section {
+      margin-top: var(--space-lg);
+    }
+
+    .resume-section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-sm);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .resume-summary-lead {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    .resume-edu-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+    }
+
+    .resume-item-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .resume-item-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .resume-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs) var(--space-md);
+      margin-bottom: 0.25rem;
+    }
+
+    .resume-item-head h5 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    .resume-item-meta {
+      margin: 0 0 var(--space-sm);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .resume-item-meta a {
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .resume-item-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-item-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
     /* Section framing */
     .section-block {
       padding-block: var(--space-2xl);
@@ -1377,9 +1493,9 @@
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-resume-summary" aria-expanded="false" aria-controls="resume-summary-drawer" onclick="toggleResumeSummary()">
                     Open Summary
                   </button>
-                  <button type="button" class="btn btn-ghost btn-sm" onclick="downloadResumePdf()">
+                  <a href="https://drive.google.com/uc?export=download&amp;id=1dnyRLAidFFeJpE60wCxL8yFWKWYEjFLd" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" onclick="handleResumeDownloadClick()">
                     Download PDF
-                  </button>
+                  </a>
                 </div>
               </div>
               <p id="pdf-status-msg" class="screen-caption" style="margin-top: var(--space-xs);" aria-live="polite"></p>
@@ -1489,31 +1605,136 @@
           <div id="resume-summary-drawer" class="resume-drawer" aria-label="Interactive Resume Summary">
             <div class="card-top-row">
               <div>
-                <p class="kicker" style="margin-bottom: 2px;">Executive Resume Summary</p>
-                <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.35rem; margin: 0;">Lindsey Cosby — UX/UI Designer &amp; Human-Centered AI Specialist</h2>
+                <p class="kicker" style="margin-bottom: 2px;">Resume Summary · Updated 2026</p>
+                <h2 style="font-family: var(--font-headline); font-weight: 800; font-size: 1.35rem; margin: 0;">Lindsey Cosby — Human-Centered AI &amp; Computing Applications</h2>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResumeSummary()">Close Summary</button>
+              <div class="resume-drawer-actions">
+                <a href="https://drive.google.com/file/d/1dnyRLAidFFeJpE60wCxL8yFWKWYEjFLd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">View PDF ↗</a>
+                <a href="https://drive.google.com/uc?export=download&amp;id=1dnyRLAidFFeJpE60wCxL8yFWKWYEjFLd" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" onclick="handleResumeDownloadClick()">Download PDF</a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleResumeSummary()">Close Summary</button>
+              </div>
             </div>
-            <div class="resume-grid">
+
+            <div class="resume-contact-row" aria-label="Resume contact information">
+              <span>The Woodlands, TX</span>
+              <span><a href="mailto:lindsey.cosby.ux@gmail.com">lindsey.cosby.ux@gmail.com</a></span>
+              <span>832-840-7946</span>
+              <span>LinkedIn: <a href="https://www.linkedin.com/in/lindsey-cosby-a41293458/" target="_blank" rel="noopener noreferrer">Lindsey Cosby ↗</a></span>
+              <span>GitHub: <a href="https://github.com/licosby" target="_blank" rel="noopener noreferrer">Licosby ↗</a></span>
+              <span>Portfolio: <a href="https://lindsey-cosby-portfolio.netlify.app" target="_blank" rel="noopener noreferrer">Lindsey Cosby Portfolio ↗</a></span>
+            </div>
+
+            <div class="resume-section">
+              <h4 class="resume-section-heading">Professional Summary</h4>
+              <p class="resume-summary-lead">
+                Dual-major undergraduate in <strong>Human-Centered Artificial Intelligence and Computing Applications</strong> (GPA: 3.88 / 4.00, expected Dec 2027) designing and building full-lifecycle software, accessible hardware HMIs, and explainable AI systems across React, TypeScript, JavaScript, and Python. Experienced in modular component architecture, GitHub Actions CI/CD, empirical machine learning benchmarking, and critically reviewing and validating AI-assisted code for correctness, safety, and human oversight.
+              </p>
+            </div>
+
+            <div class="resume-grid" style="margin-top: var(--space-lg);">
               <div class="resume-col">
-                <h4>Focus &amp; Target Role</h4>
-                <p>Designing high-stakes hardware HMIs, clinical &amp; explainable AI interfaces, and accessible local-first systems. Seeking a <strong>UX/UI Design</strong> or <strong>Human-Centered AI internship</strong> leading to a full-time role.</p>
+                <h4>Education</h4>
+                <div class="resume-edu-row">
+                  <strong style="color: var(--on-surface);">Texas Tech University</strong>
+                  <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--on-surface-variant);">Expected Dec 2027 · GPA: 3.88 / 4.00</span>
+                </div>
+                <p style="margin-top: 0.2rem; font-style: italic;">Dual B.S. in Human-Centered Artificial Intelligence &amp; Computing Applications</p>
+                <p style="margin-top: 0.45rem;"><strong>Relevant Coursework:</strong> Programming Logic in HCAI, Data Intelligence of HCAI, Practical Stats in HCAI, Fundamentals of Human-Centered AI Models, Computing Applications Tech I &amp; II</p>
               </div>
               <div class="resume-col">
-                <h4>Design &amp; Engineering Stack</h4>
+                <h4>Technical Skills</h4>
                 <ul>
-                  <li><strong>Prototyping &amp; Systems:</strong> Figma, WCAG AAA contrast, tactile &amp; hardware-software ergonomics</li>
-                  <li><strong>Data &amp; ML Audits:</strong> Python, scikit-learn, pandas, numpy, matplotlib (100×5-Fold CV)</li>
-                  <li><strong>Frontend Builds:</strong> HTML5/CSS3, React, TypeScript, Vite, Tailwind CSS</li>
+                  <li><strong>Languages &amp; Web:</strong> Python, TypeScript, JavaScript, React, HTML/CSS, Tailwind CSS, Vite</li>
+                  <li><strong>Engineering &amp; Tools:</strong> Data Structures &amp; Algorithms, Object-Oriented Design (OOD), Software Development Lifecycle (SDLC), Git, GitHub Actions CI/CD, Technical Documentation, Figma, WCAG AAA Accessibility</li>
+                  <li><strong>AI, Data &amp; ML:</strong> AI-Assisted Development, AI Code Validation &amp; Verification, Explainable AI (XAI), scikit-learn, pandas, NumPy, matplotlib, NoSQL Databases, SQLite</li>
                 </ul>
               </div>
-              <div class="resume-col">
-                <h4>Selected Shipped Work</h4>
-                <ul>
-                  <li><strong>DignityMeds:</strong> Bent-walnut medication HMI, RAM-only edge CV, SMART on FHIR</li>
-                  <li><strong>HCAI Compliance Assistant:</strong> NIST AI RMF / ISO 42001 / TJC risk &amp; edge governance</li>
-                  <li><strong>OrbitPad | Hestia OS:</strong> Air-gapped 7-zone wall console, HearthNote plain-English audit log</li>
-                </ul>
+            </div>
+
+            <div class="resume-section">
+              <h4 class="resume-section-heading">Live Deployed Systems &amp; Software Projects</h4>
+              <div class="resume-item-list">
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>HCAI Compliance Assistant — Clinical &amp; Edge AI Governance Platform</h5>
+                  </div>
+                  <p class="resume-item-meta">
+                    <strong>Stack:</strong> React, TypeScript, Vite, GitHub Actions ·
+                    <a href="https://hcaicompliantassistant.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a> ·
+                    <a href="https://github.com/licosby/AI-Guide-for-Medical-Staff" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                  </p>
+                  <ul>
+                    <li>Engineered and deployed a modular React and TypeScript application featuring a Treatment Plan Analyzer, Risk-to-Human Calculator, Explainability Viewer, and Safe-AI Decision Tree.</li>
+                    <li>Implemented deterministic risk scoring (2.4 baseline score; 1H / 2M / 1L severity breakdown) with transparent reasoning paths, mandatory human-in-the-loop verification checkpoints, and SIEM-ready JSON audit exports aligned with NIST AI RMF 1.0, ISO/IEC 42001, and The Joint Commission (TJC).</li>
+                    <li>Configured GitHub Actions CI/CD pipelines for automated dependency installation, strict TypeScript type-checking, and production bundle verification using synthetic zero-PHI test datasets.</li>
+                    <li>Applied AI-assisted development tools to accelerate component refactoring while manually reviewing, debugging, and validating generated code against architectural and safety requirements.</li>
+                  </ul>
+                </div>
+
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>OrbitPad | Hestia OS — Air-Gapped Smart-Home Wall Console</h5>
+                  </div>
+                  <p class="resume-item-meta">
+                    <strong>Stack:</strong> React, TypeScript, Tailwind CSS, HTML/CSS ·
+                    <a href="https://hestiaos.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a> ·
+                    <a href="https://github.com/licosby/OrbitPad" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                  </p>
+                  <ul>
+                    <li>Designed and deployed a local-first system prototype with 0 KB outbound cloud traffic, managing 7 uniform room panels, privacy zones (permanently camera-free bathrooms and bedrooms), LAN push-to-talk intercom, and user permissions.</li>
+                    <li>Built HearthNote, a searchable plain-English audit log with deterministic state transitions and physical wall-switch priority so users can inspect, verify, and troubleshoot automated actions in real time.</li>
+                  </ul>
+                </div>
+
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>DignityMeds — Countertop Medication Station HMI</h5>
+                  </div>
+                  <p class="resume-item-meta">
+                    <strong>Stack:</strong> React, TypeScript, Tailwind CSS, HTML/CSS, SQLite ·
+                    <a href="https://dignity-meds.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a> ·
+                    <a href="https://github.com/licosby/dignity_Meds" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                  </p>
+                  <ul>
+                    <li>Developed a high-contrast, fault-tolerant hardware interface prototype (WCAG AAA, 28pt+ typography, trilingual EN / ES / 中文 controls) supporting a 28-dose rotary hopper with solenoid lockouts, 48-hour battery backup, local SQLite storage, and RAM-only optical verification.</li>
+                    <li>Structured modular UI components, SMART on FHIR local refill triage queues, and technical documentation for predictable, accessible operation in home-care and clinical environments.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="resume-section">
+              <h4 class="resume-section-heading">Quantitative &amp; Explainable AI Case Studies</h4>
+              <div class="resume-item-list">
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>Pricing With Proof — Regression &amp; Neighborhood Comps Explainer</h5>
+                  </div>
+                  <ul>
+                    <li>Built leakage-free preprocessing pipelines (SimpleImputer + StandardScaler) across 12 standardized numeric predictors on California housing tracts (16,512 train / 4,128 test), benchmarking 83 regression models via 100×5-Fold cross-validation.</li>
+                    <li>Identified KNN(k=7, manhattan) as the top-performing model ($59,481.93 CV RMSE, R² 0.7351, outperforming the best Random Forest by $4,539.05), exposing exact L1 feature deltas across 7 inspectable comparable tracts.</li>
+                  </ul>
+                </div>
+
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>Stroke Risk Triage — Leakage-Free Clinical Decision Support</h5>
+                  </div>
+                  <ul>
+                    <li>Decomposed 70,000 clinical records (56,000 train / 14,000 test) across Age and 15 binary symptoms, removing target leakage and benchmarking 83 classifiers using 100×5-Fold stratified cross-validation.</li>
+                    <li>Achieved 1.0000 CV Accuracy and AUC with LogisticRegression and 0.9064 CV Accuracy / 0.9463 CV Recall with KNN(k=7, euclidean), pairing symptom-level attribution with tunable alert threshold (τ) controls to balance missed risk against alert fatigue.</li>
+                  </ul>
+                </div>
+
+                <div class="resume-item-card">
+                  <div class="resume-item-head">
+                    <h5>Texas K–12 Resource Allocation &amp; Equity Audit (2019–2024) — Pre-Voucher Policy &amp; Finance Study</h5>
+                  </div>
+                  <ul>
+                    <li>Normalized Urban Institute Education Data Portal per-pupil finance and EDFacts math proficiency medians across 1,200 Texas agencies (1,020 regular school districts and 180 charter agencies; n=1,017 regular vs. n=173 charter analyzed).</li>
+                    <li>Quantified a +$1,686 median instruction spending gap per pupil ($7,018 vs. $5,332) and a +17-point math proficiency median advantage (38% vs. 21%) for regular districts while documenting flat-to-negative within-group spending correlations (r = −0.09 and r = −0.28).</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -2411,85 +2632,10 @@
       if (pill) filterGallery(pill, project);
     }
 
-    function buildResumePdfBlob() {
-      const lines = [
-        'LINDSEY COSBY — UX & UI DESIGNER',
-        'Human-Centered AI, Hardware HMIs & Local-First Systems',
-        'Email: lindsey.cosby.ux@gmail.com | GitHub: https://github.com/licosby',
-        'LinkedIn: https://www.linkedin.com/in/lindsey-cosby-a41293458/',
-        '',
-        'TARGET ROLE',
-        'UX/UI Design or Human-Centered AI Internship leading to Full-Time Role',
-        '',
-        'LIVE DEPLOYED MVPS',
-        '- DignityMeds (dignity-meds.netlify.app): Bent-walnut medication station HMI,',
-        '  10.1" WCAG AAA touchscreen, downward RAM-only optical inspection, SMART on FHIR.',
-        '- HCAI Compliance Assistant (hcaicompliantassistant.netlify.app): Deterministic risk',
-        '  scoring, Safe-AI Decision Tree, NIST AI RMF / ISO 42001 / TJC & HP Wolf Edge AI.',
-        '- OrbitPad | Hestia OS (hestiaos.netlify.app): Air-gapped 0 KB cloud smart-home wall',
-        '  console, 7 uniform room panels, LAN PTT intercom, HearthNote audit log.',
-        '',
-        'QUANTITATIVE DATA & XAI CASE STUDIES',
-        '- Pricing With Proof: 83 regression configs (100x5 CV); KNN(k=7, manhattan)',
-        '  achieved $59,481.93 CV RMSE (R2 0.7351) with 7 inspectable neighborhood comps.',
-        '- Stroke Risk Triage: 70,000 records, 83 classifiers; 1.0000 Linear CV AUC and',
-        '  KNN(k=7, euclidean) 0.9463 CV Recall with threshold (tau) alert-fatigue UI.',
-        '- Texas K-12 Equity Audit (2019-2024): 1,020 districts vs 180 charter agencies;',
-        '  +$1,686/pupil instruction gap, +17 pts math median, r=-0.09 / r=-0.28 slopes.',
-        '',
-        'WORKFLOW & TOOLKIT',
-        'Figma prototyping | Python (scikit-learn, pandas, numpy, matplotlib) |',
-        'HTML5, CSS3, React, TypeScript, Vite, Tailwind CSS | WCAG AAA & Zero-PHI Design'
-      ];
-
-      function escPdf(s) {
-        return s.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-      }
-
-      let stream = 'BT\n/F1 15 Tf\n54 745 Td\n(' + escPdf(lines[0]) + ') Tj\n/F1 10 Tf\n0 -18 Td\n';
-      for (let i = 1; i < lines.length; i++) {
-        stream += '(' + escPdf(lines[i]) + ') Tj\n0 -14 Td\n';
-      }
-      stream += 'ET';
-
-      const objects = [
-        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
-        '4 0 obj\n<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream\nendobj\n',
-        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n'
-      ];
-
-      let pdf = '%PDF-1.4\n';
-      const offsets = [0];
-      for (let i = 0; i < objects.length; i++) {
-        offsets.push(pdf.length);
-        pdf += objects[i];
-      }
-      const xrefPos = pdf.length;
-      pdf += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n';
-      for (let i = 1; i < offsets.length; i++) {
-        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
-      }
-      pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
-      return new Blob([pdf], { type: 'application/pdf' });
-    }
-
-    function downloadResumePdf() {
+    function handleResumeDownloadClick() {
       const statusEl = document.getElementById('pdf-status-msg');
-      try {
-        const blob = buildResumePdfBlob();
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'Lindsey_Cosby_Resume.pdf';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-        if (statusEl) statusEl.textContent = `Downloaded Lindsey_Cosby_Resume.pdf (single-page formatted summary).`;
-      } catch (err) {
-        if (statusEl) statusEl.textContent = `PDF download unavailable in this viewer; use Open Summary to view all credentials inline.`;
+      if (statusEl) {
+        statusEl.textContent = 'Opening resume PDF download from Google Drive…';
       }
     }
 
